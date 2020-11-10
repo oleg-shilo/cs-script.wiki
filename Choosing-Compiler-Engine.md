@@ -80,7 +80,7 @@ CodeDom is all about dynamically emitting the assemblies defined by collection o
 
 <u>_***Disdvantages***_</u>
 
-* C# 6 syntax for scripts is not available out of box. It is hard to believe but Microsoft did not released [C# 6 compiler with .NET 4.6](https://csscriptsource.codeplex.com/wikipage?title=.NET%204.6%20Support). Though the work around is relatively simple. You just need to provide the path to the custom compiler for C# 6. If you have _CS-Script_ present then it is only a single line of code: 
+* C# 6 syntax for scripts is not available out of box. It is hard to believe but Microsoft did not released [C# 7+ compiler with .NET 4.6](https://github.com/oleg-shilo/cs-script/wiki/C%23-7-support-%28hosted%29). Though the work around is relatively simple. You just need to provide the path to the custom compiler for C# 6. If you have _CS-Script_ present then it is only a single line of code: 
 ```C#
     CSScript.GlobalSettings.UseAlternativeCompiler = 
                         "%CSSCRIPT_DIR%\Lib\CSSCodeProvider.v4.6.dll"; 
