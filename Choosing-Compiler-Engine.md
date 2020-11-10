@@ -109,16 +109,16 @@ Mono is a true in-memory compiler. Fast, mature, reliable. The native interface 
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.Roslyn; 
 ```
 
-Roslyn is another true in-memory compiler. It is fast (code evaluation only) and has a reasonably comfortable native interface, which is anyway normalized by the common CSScript.Evaluator. The biggest problem of Roslyn is that it is still not out of beta (v1.2.0-beta-20151211-01).
+Roslyn is another true in-memory compiler. It is fast (code evaluation only) and has a reasonably comfortable native interface, which is anyway normalized by the common CSScript.Evaluator. 
 
 <u>_***Advantages***_</u>
 
 * It is fast. Practically as fast as Mono.
-* Support C# 6 syntax straight out of box.
+* Support C# 7+ syntax straight out of box.
+* It is the only compiler available on .NET5/Core runtime. 
 
 <u>_***Disadvantages***_</u>
 
-* It is still in development. Its native interface can change any time and break _CS-Script_ integration. To address this _CS-Script_ is distributed with the full set of Roslyn assemblies.
 * It is heavy. 
   * The very first call to can take up to 5 seconds to initialize the compiler infrastructure.
   * You need to reference 6.5M of 8 assemblies in total(included in _CS-Script_ distro).
