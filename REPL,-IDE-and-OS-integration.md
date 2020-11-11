@@ -14,11 +14,15 @@ CS-Script integration with Visual studio comes in two forms.
 
 _Shell extensions_ 
 
-If you have CS-Script installed (e.g. with Chocolatey) you can just open any script file in visual Studio with CS-Script specific shell context menu:
-
+If you want to be able to open any script file in visual Studio with CS-Script specific shell context menu you can use "Shell-X" for that. Just install it from Choco:
+```
+choco install shell-x
+```
+And then configure it to handle *.cs files by copying the content of the `<CS-Scrip>\lib\ShellExtensions\Template` folder to the `C:\Users\<user>\AppData\Roaming\shell-x\cs\01.CS-Script`folder. This will create `CS-Script` menu item in your explorer when you right-click any *.cs file.
+ 
 ![image](https://raw.githubusercontent.com/oleg-shilo/cs-script/master/Source/wiki/images/shell_ext.png) 
 
-Though you will need to install Windows Explorer extension [Shell-X](https://github.com/oleg-shilo/shell-x) (e.g. `choco install shell-x`)  
+- _[Shell-X](https://github.com/oleg-shilo/shell-x) was a part of CS-Script installation for quite some time but now it is an individual product for generic Windows Explorer extensions. If you need to delete old version of shell extensions (installed with the old version of CS-Script) then you can do it by executing `<CS-Scrip>\lib\ShellExtensions\Template\CS-Script\uninstall.bat` file_
 
 The script file will not be just loaded in VS but the appropriate project infrastructure will be created on the fly. Thus you will be able to take advantage of the full power of VS and edit, execute and debug your script as any other C# code.
 

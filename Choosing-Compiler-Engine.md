@@ -59,6 +59,9 @@ This page is dedicated to the detailed analysis of the all aspects of hosting ma
 <sub>5 - supported only assembly referencing and probing directories but no any other directives (no multi file scripting)<br/></sub>
 <sub>6 - supported via IEvaluator Extension methods<br/></sub> 
         
+_Note, when debugging with eavaluators, you need to enable generation of debug symbols explicitly:_<br>
+`CSScript.EvaluatorConfig.DebugBuild = true;`
+            
 ### CodeDom compiler
 ```C#
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.CodeDom;
@@ -77,7 +80,7 @@ CodeDom is all about dynamically emitting the assemblies defined by collection o
 
 <u>_***Disdvantages***_</u>
 
-* C# 6 syntax for scripts is not available out of box. It is hard to believe but Microsoft did not released [C# 6 compiler with .NET 4.6](https://csscriptsource.codeplex.com/wikipage?title=.NET%204.6%20Support). Though the work around is relatively simple. You just need to provide the path to teh  Instead they delegated compiling to custom compiler for C# 6. If you have _CS-Script_ present then it is only a single line of code: 
+* C# 6 syntax for scripts is not available out of box. It is hard to believe but Microsoft did not released [C# 7+ compiler with .NET 4.6](https://github.com/oleg-shilo/cs-script/wiki/C%23-7-support-%28hosted%29). Though the work around is relatively simple. You just need to provide the path to the custom compiler for C# 6. If you have _CS-Script_ present then it is only a single line of code: 
 ```C#
     CSScript.GlobalSettings.UseAlternativeCompiler = 
                         "%CSSCRIPT_DIR%\Lib\CSSCodeProvider.v4.6.dll"; 
@@ -99,7 +102,6 @@ Mono is a true in-memory compiler. Fast, mature, reliable. The native interface 
 
 <u>_***Disadvantages***_</u>
 * Mono evaluator supports only a single source code module thus CS-Script code directives `//css_include` and `//css_import` have no effect on script execution.
-* The compiled scripts are in-memory assemblies. Meaning that they cannot be debugged. There is no any work around.
 * Mono Evaluator doesn't support C# 6 syntax (at least v4.0.0.0). There is no any work around.
 
 ### Roslyn compiler
@@ -107,16 +109,16 @@ Mono is a true in-memory compiler. Fast, mature, reliable. The native interface 
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.Roslyn; 
 ```
 
-Roslyn is another true in-memory compiler. It is fast (code evaluation only) and has a reasonably comfortable native interface, which is anyway normalized by the common CSScript.Evaluator. The biggest problem of Roslyn is that it is still not out of beta (v1.2.0-beta-20151211-01).
+Roslyn is another true in-memory compiler. It is fast (code evaluation only) and has a reasonably comfortable native interface, which is anyway normalized by the common CSScript.Evaluator. 
 
 <u>_***Advantages***_</u>
 
 * It is fast. Practically as fast as Mono.
-* Support C# 6 syntax straight out of box.
+* Support C# 7+ syntax straight out of box.
+* It is the only compiler available on .NET5/Core runtime. 
 
 <u>_***Disadvantages***_</u>
 
-* It is still in development. Its native interface can change any time and break _CS-Script_ integration. To address this _CS-Script_ is distributed with the full set of Roslyn assemblies.
 * It is heavy. 
   * The very first call to can take up to 5 seconds to initialize the compiler infrastructure.
   * You need to reference 6.5M of 8 assemblies in total(included in _CS-Script_ distro).
@@ -128,4 +130,4 @@ Roslyn is another true in-memory compiler. It is fast (code evaluation only) and
 * All script types are compiled as nested classes.
 * Everything (e.g. class code) is compiled as a nested class with the parent class name "Submission#N" and the number-sign makes it extremely difficult to reference the type from other scripts
 
-Read this [discussion](https://github.com/oleg-shilo/cs-script/issues/91), which can give you ideas for the scripting performancec onsiderations. 
+Read this [discussion](https://github.com/oleg-shilo/cs-script/issues/91), which can give you ideas for the scripting performance considerations. 
