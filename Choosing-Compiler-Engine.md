@@ -80,11 +80,19 @@ CodeDom is all about dynamically emitting the assemblies defined by collection o
 
 <u>_***Disdvantages***_</u>
 
-* C# 6 syntax for scripts is not available out of box. It is hard to believe but Microsoft did not released [C# 7+ compiler with .NET 4.6](https://github.com/oleg-shilo/cs-script/wiki/C%23-7-support-%28hosted%29). Though the work around is relatively simple. You just need to provide the path to the custom compiler for C# 6. If you have _CS-Script_ present then it is only a single line of code: 
-```C#
-    CSScript.GlobalSettings.UseAlternativeCompiler = 
-                        "%CSSCRIPT_DIR%\Lib\CSSCodeProvider.v4.6.dll"; 
-```
+* C# script syntax out of box is only available as C# 5. It is hard to believe but Microsoft does not ship latest compilers with .NET. Though the work around is relatively simple. You just need to provide the path to the custom compiler for C# 5+. If you have _CS-Script_ present then it is only a few lines of code: 
+  
+  See [C# 7 support (hosted)](https://github.com/oleg-shilo/cs-script/wiki/C%23-7-support-%28hosted%29) for details.
+ 
+  ```C#
+  static void SetupRoslyn()
+  {
+      var localDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+
+      CSScript.GlobalSettings.UseAlternativeCompiler = Path.Combine(localDir, "CSSRoslynProvider.dll");
+      CSScript.GlobalSettings.RoslynDir = Environment.ExpandEnvironmentVariables(@"%USERPROFILE%\.nuget\packages\Microsoft.Net.Compilers\2.2.0\tools");
+  }
+  ```
 * CodeDom provides a compiler-as-service experience but under the hood it does create some temporary files and these IO operations do not go unnoticed for the  performance. This makes CodeDom the slowest of all three compilers. Automatic caching partially compensates the performance loses.
 
 ### Mono compiler
