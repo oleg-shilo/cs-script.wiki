@@ -48,7 +48,7 @@ This page is dedicated to the detailed analysis of the all aspects of hosting ma
 | Performance (remote) | good                | very good      | poor<sup>1</sup>       |
 | Performance (local)  | good/excellent<sup>2</sup> | very good      | very good<sup>3</sup>  |
 | Debugging            | yes                 | no             | yes              |
-| C# 6 support         | yes<sup>4</sup>            | no             | yes             |
+| C# 6 (and above) support         | yes<sup>4</sup>            | no             | yes             |
 | CS-Script directives | yes                 | no<sup>5</sup>        | no<sup>5</sup>         |
 | Unloading support    | full                | partial<sup>6</sup>   | partial<sup>6</sup>    |
 
