@@ -1,7 +1,7 @@
-_Note this page describes how to enable C# 7 support for hosted script execution._ 
+_Note this page describes how to enable C# 6 (and above) support for hosted script execution._ 
 
 ## Usage - CS-Script.Evaluator
-If you want to use C#7 syntax in your scripts you can just add `CS-Script.bin` or `CS-Script` (comes with code samples) to your project and you are ready to go. Though you will be have to use Roslyn evaluator for all your scripts:
+If you want to use C# lversion atest syntax in your scripts you can just add `CS-Script.bin` or `CS-Script` (comes with code samples) to your project and you are ready to go. Though you will be have to use Roslyn evaluator for all your scripts:
 ```C#
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.Roslyn; 
 ...
@@ -27,7 +27,7 @@ Depending on your VS settings it can add the package as project reference or as 
 
 ![](https://raw.githubusercontent.com/oleg-shilo/cs-script/master/Source/wiki/images/vs_nuget.gif)
 
-In both cases NuGet does not copy the compilers in your build (Release/Debug) folder thus you need carefully instruct CS-Script where to find Roslyn compilers (C#7 compiler). 
+In both cases NuGet does not copy the compilers in your build (Release/Debug) folder thus you need carefully instruct CS-Script where to find Roslyn compilers. 
 
 ### packages.config
 
