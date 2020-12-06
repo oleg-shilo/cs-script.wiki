@@ -1,4 +1,4 @@
-_Note this page describes how to enable C# 7 support for standalone script execution (CLI)._ 
+_Note this page describes how to enable C# 7 (and above) support for standalone script execution (CLI)._ 
 
 ## Usage
 Starting from v3.25.0 CS-Script does support execution of C# 7.0 scripts. 
