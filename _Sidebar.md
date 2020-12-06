@@ -2,10 +2,10 @@
 * [[Home]]
 * [[CS Script Overview]]
 * [[Hosted Script Execution]]
+  * [C# latest syntax support](https://github.com/oleg-shilo/cs-script/wiki/C%23-latest-syntax-support-(hosted))
   * [[Choosing Compiler Engine]]
-  * [[C# 7 support (hosted)]]
-* [[Standalone Script Execution]]  
-  * [[C# 7 support]]
+* [[CLI Script Execution]]  
+  * [C# latest syntax support](https://github.com/oleg-shilo/cs-script/wiki/C%23-latest-syntax-support-(CLI))
   * [[CS-Script on Linux]]
   * [[CLI - User Guide]]
   * [[x86 vs x64|Hosting control]]
