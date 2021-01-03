@@ -1,7 +1,3 @@
-_The content in this article is valid but it is still under construction..._
-
----
-
 # Support for .NET 5 roadmap
 
 ## History
@@ -57,24 +53,49 @@ The majority of development for .NET 5 is done and the most impactful side-effec
 
 ## _Runtime and deployment architecture_
 
-### Compilation engine models for CS-Script
+### CS-Script CLI
 
-#### CS-Script CLI
+_Platform: .NET FX_
+The right version of _csc.exe_ needs to be deployed outside of .NET Runtime deployment by bringing Roslyn packed tools (_csc.exe_). Possible, but very challenging.
+
+Though when achieved the compilation is very fast due to the fact that Roslyn team provided csc.exe hot-loading (pre-loading) solution via _VBCSCompiler.exe_.
 
 ![ ](res/distro_cli_structure.net-framework.png)
+
+---
+_Platform: .NET Core_
+A very easy convenient approach. Relying on the _dotnet.exe_ provides ultimate flexibility and power. The downside is that there is no any hot-loading solution for _dotnet.exe_ thus **the first** compilation of a script can take anything between 5-10 seconds depending on a PC spec.
+
+Deployment wise, it's an excellent approach as _dotnet.exe_ is deployed with every distribution of .NET Core.
+
 ![ ](res/distro_cli_structure.net-core.png)
+
+---
+_Platform: .NET 5_
+Combines both _csc.exe_ and _dotnet.exe_ configurable compilers. 
+
+DotNet engine comes unchanged from CS-Script.Core solution. However implementing CodeDOM is a challenge as hot-loading for _csc.exe_ is not in .NET 5. It is quite frustrating as the hot-loading infrastructure (_VBCSCompiler.exe_) is still there but it just either disabled or broken. Thus CS-Script comes with its own _csc.exe_ hot-loading equivalent (_build.dll_).
+
 ![ ](res/distro_cli_structure.net-5.png)
 
+---
 
-#### Hosting CS-Script (class library)
+### Hosting CS-Script (class library)
 
+_Platform: .NET FX_
 CS-Script for .NET FX provides two API interfaces: _CSScript.Native_ and _CSScript.Evaluator_:
 
 ![ ](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/distro_structure.net-framework.png)
 
-CS-Script.Core for .NET Core relies only ob Roslyn compilation engine:
+---
+
+_Platform: .NET Core_
+CS-Script.Core for .NET Core relies only on Roslyn compilation engine:
 ![ ](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/distro_structure.net-core.png)
 
+---
+
+_Platform: .NET 5_
 And CS-Script NET 5 will drop _CSScript.Native_ but extends _CSScript.Evaluator_ with CodeDOM engine.
 ![ ](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/distro_structure.net-5.png)
 
