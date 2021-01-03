@@ -55,9 +55,18 @@ Of course his can impact your products/solutions. And if you do not care about C
 
 The majority of development for .NET 5 is done and the most impactful side-effect of relying on Roslyn compilers (performance) has been already fully addressed. The further release candidates will become available ~Jan 2021.  
 
-## _Runtime support technical details_
+## _Runtime and deployment architecture_
 
-### Compilation engine models for CS-Script hosting scenarios (class library)
+### Compilation engine models for CS-Script
+
+#### CS-Script CLI
+
+![ ](res/distro_cli_structure.net-framework.png)
+![ ](res/distro_cli_structure.net-core.png)
+![ ](res/distro_cli_structure.net-5.png)
+
+
+#### Hosting CS-Script (class library)
 
 CS-Script for .NET FX provides two API interfaces: _CSScript.Native_ and _CSScript.Evaluator_:
 
