@@ -20,7 +20,7 @@ This also means that CS-Script needs to make the matching move again. Thus in 20
 
 ![_](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/roadmap.png)
 
-## What is going to change
+## _What is going to change_
 
 Similarly to .NET the CS-Script will effectively stop evolving its .NET FX editing and provide access to the most valuable old functionality via the current _Evaluator_ interface that was introduced in CS-Script.Core. This means that CS-Script will support script execution on both target platforms .NET Core and .NET FX through the same codebase and the same binaries (curtesy of .NET 5 bridging).
 
@@ -50,6 +50,94 @@ Of course his can impact your products/solutions. And if you do not care about C
 **IMPORTANT: Please make no mistake of assuming that dropping decommissioning CS-Script direct support for .NET FX is a pure CS-Script decision. It's not. Simply if the whole .NET movement decided to drom .NET FX and focus on more beneficial development direction, the CS-Script has no choice but to follow the move. Which is a very beneficial move anyway.**  
 
 The majority of development for .NET 5 is done and the most impactful side-effect of relying on Roslyn compilers (performance) has been already fully addressed. The further release candidates will become available ~Jan 2021.  
+
+
+## _.NET 5 support release phases_
+
+_**RC-1 - Core features**_
+  Status: [Released Aug 22, 2020](https://github.com/oleg-shilo/cs-script.core/releases/tag/v1.4.1.0-preview)
+
+- [x] Build for .NET 5.0.100-preview.7.20366.6
+  
+---
+
+_**RC-2 - Extended features**_
+  Status: [Released Oct 19, 2020](https://github.com/oleg-shilo/cs-script.core/releases/tag/v1.4.2.0)
+
+- [x] Build for .NET5 5.0.100-rc.2.20479.15
+- _CLI_
+  - [x] Implemented `//css_winapp` for WinForm and WPF applications
+  - [x] Added `-new:toplevel` CLI parameter
+  - [x] Added support for `-vscode` switch to open script in visual studio
+  - [x] Added support for `-vs` switch to open script folder in visual studio code
+  - [x] Added support for top-level statements (new classless script approach)
+  - [x] Added CLI switch `-profile` for testing script loading performance
+  - [x] Added CLI `-speed` for compiler performance testing
+  - [x] Extended CLI switch `-new` to cover all .NET application types.
+
+---
+
+_**RC-3 - CodeDOM support for CLI and CSScriptLib**_
+  Status: _pending_
+
+- [x] Build for .NET 5.0.101 (public release)
+- _CLI_
+  - [x] `LoadFrom` is globally replaced with `LoadFile` (to avoid CLR-backed asm memory caching)
+  - [x] Implemented hot-loading for csc engine in standalone mode. First cut
+  - [x] Normalized all `\n` and `\r\n` CLI output by using `Environment.NewLine`  
+  - [x] Add config setting for using of csc builder
+  - [x] Added reporting using of incompatible csc compiler for scripts requiring XAML compilation
+  - [x] implemented deployment of build server
+- _CSScriptLib_
+  - [x] Completed `CSScript.Evaluator.CodeDom` interface.
+  - [x] Implemented transparent hosting of CSScriptLib in .NET-Framework and .NET-Core
+  - [x] Removed dependency on Roslyn for pure CodeDom evaluator use-case
+  - [x] added sample with downloading the latest C# compiler
+  - [x] Implemented probing for default C#5 compiler when hosted on .NET Framework.
+
+---
+
+_**RC-4 - Stabilization release**_
+  Status: _planing_
+
+- [ ] Extending u-testing to cover new features
+- [ ] Major code refactoring
+- [ ] Complete code inline documentation
+- [ ] Linux hosting verification
+- [ ] . . .
+
+---
+
+_**Public release**_
+  STatus: _planing_
+
+- [ ] Choco release hosting
+- [ ] Linux deployment
+- [ ] Extend CSSCRIPT_INC content with .NET 5 compatible samples and templates:
+  - [ ] cmd.cs
+  - [ ] envar.cs
+  - [ ] webapi.cs
+  - [ ] tray_app.cs
+  - [ ] . . .
+
+_**SDK release**_
+  Status: _planing_
+
+- [ ] VSCode extension
+- [ ] Notepad++ plugin
+- [ ] Sublime Text 3 plugin
+- [ ] Visual Studio plugin
+
+_**Product Infrastructure**_
+  Status: _planing_
+
+- [ ] Preserve legacy codebase (`cs-script`)
+- [ ] Preserve legacy codebase (`cs-script.core`)
+- [ ] Move repositories `cs-script.core` `->` `cs-script`
+- [ ] Update `cs-script` WIKI
+  - [ ] Tutorials
+  - [ ] Samples
+  - [ ] Arch-details
 
 ## _Runtime and deployment architecture_
 
