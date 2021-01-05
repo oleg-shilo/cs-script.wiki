@@ -93,6 +93,7 @@ _**RC-3 - CodeDOM support for CLI and CSScriptLib**_
   - [x] Implemented transparent hosting of CSScriptLib in .NET-Framework and .NET-Core
   - [x] Removed dependency on Roslyn for pure CodeDom evaluator use-case
   - [x] added sample with downloading the latest C# compiler
+  - [x] added passing compiler options
   - [x] Implemented probing for default C#5 compiler when hosted on .NET Framework.
   - [x] Extending u-testing to cover new `Evaluator` features (CSScriptLib.dll)
 ---
