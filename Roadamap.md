@@ -1,5 +1,7 @@
 # Support for .NET 5
 
+_First .NET5 release: https://github.com/oleg-shilo/cs-script.core/releases/tag/v2.0.0.0_
+
 ## History
 
 From the beginning of .NET it every release was distributed with the full set of compilers included in deployment of the runtime. The only exception from that was _.NET for Compact Framework_ (if anyone remembers what it is 😄).
@@ -78,7 +80,7 @@ _**RC-2 - Extended features**_
 ---
 
 _**RC-3 - CodeDOM support for CLI and CSScriptLib**_
-  Status: _pending_
+  Status: _done_
 
 - [x] Build for .NET 5.0.101 (public release)
 - _CLI_
@@ -99,27 +101,36 @@ _**RC-3 - CodeDOM support for CLI and CSScriptLib**_
 ---
 
 _**RC-4 - Stabilization release**_
-  Status: _planing_
+  Status: _done_
 
-- [ ] Extending u-testing to cover new CLI features 
-- [ ] Major code refactoring
-- [ ] Complete code inline documentation
-- [ ] Linux hosting verification
-- [ ] . . .
+- [x] Extending u-testing to cover new CLI features 
+- [x] Major code refactoring
+- [x] Complete code inline documentation
+- [x] Linux hosting verification
 
 ---
 
-_**Public release**_
-  STatus: _planing_
+_**Public release as CS-Script.Core**_
+  Status: _done https://github.com/oleg-shilo/cs-script.core/releases/tag/v2.0.0.0_
+- [x] Choco release hosting
+- [x] Linux deployment
 
-- [ ] Choco release hosting
-- [ ] Linux deployment
+_**Public re-release as CS-Script**_
+Status: _pending_
+
+[ ] Moving hosting from https://github.com/oleg-shilo/cs-script.core to https://github.com/oleg-shilo/cs-script
+[ ] Republishing `CS-Script.Core v2.0.0.0` as `CS-Script v4.0.0.0`
+
+
+_**Extending distro samples**_
 - [ ] Extend CSSCRIPT_INC content with .NET 5 compatible samples and templates:
   - [ ] cmd.cs
   - [ ] envar.cs
   - [ ] webapi.cs
   - [ ] tray_app.cs
   - [ ] . . .
+
+
 
 _**SDK release**_
   Status: _planing_
