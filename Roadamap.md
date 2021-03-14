@@ -7,6 +7,8 @@
 ---
 # Support for .NET 5
 
+_First .NET5 release: https://github.com/oleg-shilo/cs-script.core/releases/tag/v2.0.0.0_
+
 ## History
 
 From the beginning of .NET it every release was distributed with the full set of compilers included in deployment of the runtime. The only exception from that was _.NET for Compact Framework_ (if anyone remembers what it is 😄).
@@ -100,8 +102,9 @@ _**RC-3 - CodeDOM support for CLI and CSScriptLib**_
   - [x] Implemented transparent hosting of CSScriptLib in .NET-Framework and .NET-Core
   - [x] Removed dependency on Roslyn for pure CodeDom evaluator use-case
   - [x] added sample with downloading the latest C# compiler
+  - [x] added passing compiler options
   - [x] Implemented probing for default C#5 compiler when hosted on .NET Framework.
-
+  - [x] Extending u-testing to cover new `Evaluator` features (CSScriptLib.dll)
 ---
 
 _**RC-4 - Stabilization release**_
@@ -116,7 +119,14 @@ _**RC-4 - Stabilization release**_
 
 _**Public release**_
   Status: [Released (as CS-Script.Core) 28 Feb 2021](https://github.com/oleg-shilo/cs-script.core/releases/tag/v2.0.0.0)
+_**Public re-release as CS-Script**_
+Status: _pending_
 
+[ ] Moving hosting from https://github.com/oleg-shilo/cs-script.core to https://github.com/oleg-shilo/cs-script
+[ ] Republishing `CS-Script.Core v2.0.0.0` as `CS-Script v4.0.0.0`
+
+
+_**Extending distro samples**_
 - [x] Choco release hosting
 - [x] Linux deployment
 
@@ -130,6 +140,8 @@ _**Codebase maturing Release**_
   - [ ] webapi.cs
   - [ ] tray_app.cs
   - [ ] . . .
+
+
 
 _**SDK release**_
   Status: _planing_
