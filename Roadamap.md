@@ -1,3 +1,10 @@
+<table style="font-size: 0.7em;font-style: italic;">
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
+<tr> <td>Review/update status: </td> <td><span style="color: red;">pending</span></td> </tr>
+</table>
+
+---
 # Support for .NET 5
 
 ## History
@@ -78,7 +85,7 @@ _**RC-2 - Extended features**_
 ---
 
 _**RC-3 - CodeDOM support for CLI and CSScriptLib**_
-  Status: _pending_
+  Status: [Released 6 Jan, 2021](https://github.com/oleg-shilo/cs-script.core/releases/tag/v1.4.3.0-.NET5-RC3)
 
 - [x] Build for .NET 5.0.101 (public release)
 - _CLI_
@@ -98,21 +105,25 @@ _**RC-3 - CodeDOM support for CLI and CSScriptLib**_
 ---
 
 _**RC-4 - Stabilization release**_
-  Status: _planing_
+  Status: [Released 10 Jan 2021](https://github.com/oleg-shilo/cs-script.core/releases/tag/v1.4.4-NET5-RC4)
 
-- [ ] Extending u-testing to cover new features
-- [ ] Major code refactoring
-- [ ] Complete code inline documentation
-- [ ] Linux hosting verification
-- [ ] . . .
+- [x] Extending u-testing to cover new features
+- [x] Complete code inline documentation
+- [x] Linux hosting verification
+- [x] Misc new features
 
 ---
 
 _**Public release**_
-  STatus: _planing_
+  Status: [Released (as CS-Script.Core) 28 Feb 2021](https://github.com/oleg-shilo/cs-script.core/releases/tag/v2.0.0.0)
 
-- [ ] Choco release hosting
-- [ ] Linux deployment
+- [x] Choco release hosting
+- [x] Linux deployment
+
+_**Codebase maturing Release**_
+  Status: _planing_
+
+- [ ] Major code refactoring
 - [ ] Extend CSSCRIPT_INC content with .NET 5 compatible samples and templates:
   - [ ] cmd.cs
   - [ ] envar.cs
@@ -123,7 +134,7 @@ _**Public release**_
 _**SDK release**_
   Status: _planing_
 
-- [ ] VSCode extension
+- [x] VSCode extension
 - [ ] Notepad++ plugin
 - [ ] Sublime Text 3 plugin
 - [ ] Visual Studio plugin
@@ -131,8 +142,8 @@ _**SDK release**_
 _**Product Infrastructure**_
   Status: _planing_
 
-- [ ] Preserve legacy codebase (`cs-script`)
-- [ ] Preserve legacy codebase (`cs-script.core`)
+- [x] Preserve legacy codebase (`cs-script`)
+- [x] Preserve legacy codebase (`cs-script.core`)
 - [ ] Move repositories `cs-script.core` `->` `cs-script`
 - [ ] Update `cs-script` WIKI
   - [ ] Tutorials

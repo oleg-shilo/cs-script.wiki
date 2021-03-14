@@ -1,3 +1,10 @@
+<table style="font-size: 0.7em;font-style: italic;">
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">partial</span></td> </tr>
+<tr> <td>Review/update status: </td> <td><span style="color: red;">pending</span></td> </tr>
+</table>
+
+---
 # Objective
 The script engine is a small runtime environment and as such it has some characteristics, which may be accessed/analysed at runtime from the script code itself (reflection). The most important aspects are the name/location of the script file itself and the compiled script assembly. While it may seem to be a trivial task in some cases it can be challenging. For example `Assembly.GetExecutingAssembly().Location` will always be `null` if the script is executed as _in-memory_ assembly (setting in css_config.xml). 
 

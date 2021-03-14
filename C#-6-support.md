@@ -1,3 +1,10 @@
+<table style="font-size: 0.7em;font-style: italic;">
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">partial</span></td> </tr>
+<tr> <td>Review/update status: </td> <td><span style="color: red;">pending</span></td> </tr>
+</table>
+
+---
 # Support for C# 6 syntax
 _Note this page describes how to enable C# 6 support for standalone script execution. For the script hosting scenarios please see [[Hosted Script Execution]]._
 

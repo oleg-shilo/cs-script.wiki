@@ -1,3 +1,10 @@
+<table style="font-size: 0.7em;font-style: italic;">
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">partial</span></td> </tr>
+<tr> <td>Review/update status: </td> <td><span style="color: red;">pending</span></td> </tr>
+</table>
+
+---
 C# code executed with CS-Script can be extremely performant. However certain execution scenarios can lead to the situations when all benefits of compiled execution offered by CS-Script are completely lost. 
 
 The next two sections explain the internals of the script execution and also provide the guidance on how to chose the best most optimized and most maintainable execution model.  

@@ -1,3 +1,10 @@
+<table style="font-size: 0.7em;font-style: italic;">
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">partial</span></td> </tr>
+<tr> <td>Review/update status: </td> <td><span style="color: red;">pending</span></td> </tr>
+</table>
+
+---
 # Hosting control
 
 When it comes to the controlling what hosting runtime is to be used for the script execution it can be tricky. The script launcher (engine) is a managed application and as such it will adhere to the CLR version it was compiled against. CS-Script allows user to specify the desired hosting options directly in the script and the script engine can dynamically relaunch the script under the desired CLR. The hosting code directive is `//css_host` and it is documented here: https://www.cs-script.net/cs-script/help-legacy/hosting_control.html
