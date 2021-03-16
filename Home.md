@@ -43,61 +43,122 @@ At this site you will find:
 
 The [documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview) is an excellent starting point for exploring CS-Script features. But if you want just to dive in then jump to the [How-to](howto.md) guide.
 
-CS-Script comes in two forms: CLI for stand alone execution and a class library for hosting script engine in applications.
-CLI can be installed from Choco (or [Releases](https://github.com/oleg-shilo/cs-script/releases)). And Nuget package (class library) from https://www.nuget.org/packages/CS-Script.
+CS-Script comes in two forms: CLI for stand alone execution and a class library for hosting script engine in applications. Thank .NET 5 transparent runtime target model both CLI and hosting script engine support script execution on both .NET Core and .NET Framework runtimes.
+
+CLI can be installed from Choco (or [Releases](https://github.com/oleg-shilo/cs-script/releases)). See Deployment section below). Nuget package (class library) from [https://www.nuget.org](https://www.nuget.org/packages/CS-Script).
 
 Hosting samples can be found [here](https://github.com/oleg-shilo/cs-script.core/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs).
 
-<u>**How to build binaries**</u>
+#### CS-Script CLI 
+
+Documentation: [CLI](CLI-Script-Execution.md), [CLI User-guide](CLI---User-Guide.md)
+
+CLI (`cscs.exe` or `css`) delivers Python inspired user experience when you can import (include) multiple scripts, reference assemblies and NuGet packages.
+
+_Create a script (e.g. console app):_
+```ps
+css -new:console my_script.cs
+```
+_run the script:_
+```ps
+css my_script.cs
+```
+The script itself is a plain-vanilla C#. It uses only a handful of custom directives ('//css_*') that are encoded as C# comments so the script can still be used with non-scripting tools (e.g. IDEs). This is a sample of the script that imports another script, references an assembly and a NuGet package:
+
+```C#
+//css_inc web_api_host.cs
+//css_ref media_server.dll
+//css_nuget Newtonsoft.Json
+
+using System;
+
+WebApi.SimpleHost(args)
+      .StartAsConosle("http://localhost:8080");
+```
+
+You can access CS-Script specific syntax help topics via CLI:
+
+```ps
+css -syntax
+```
+
+#### Hosting CS-Script engine
+
+Documentation: [Hosted Script Execution](Hosted-Script-Execution.md), [Samples](https://github.com/oleg-shilo/cs-script.core/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs)
+
+CS-Script can be hosted by any CLR application. The best way to bring scripting in your application is to add the corresponding NuGet package to your .NET project:
+```ps
+Install-Package CS-Script
+```
+
+After that you can execute either scripts with a complete class definitions:
+
+```C#
+ICalc calc = CSScript.Evaluator
+                     .LoadCode<ICalc>(@"using System;
+                                        public class Script : ICalc
+                                        {
+                                            public int Sum(int a, int b)
+                                            {
+                                                return a+b;
+                                            }
+                                        }");
+
+int result = calc.Sum(1, 2);
+```
+
+Or scripts with simple code fragments:
+
+```C#
+dynamic script = CSScript.Evaluator
+                         .LoadMethod(@"int Product(int a, int b)
+                                       {
+                                           return a * b;
+                                       }");
+
+int result = script.Product(3, 2);
+```
+
+
+
+### How to build
+
 Source code includes `src\1.build-binaries.cmd`, which builds all CS-Script binaries.
 
-It also includes VS2019 solution for building script engine executable and the class library assemblies to allow more convenient debugging, troubleshooting.  
+It also includes VS2019 solution for building script engine executable and the class library assemblies to allow more convenient debugging, troubleshooting.
 
+### Deployment
 
-              ???????
+#### CLI
 
-
-
-
-<u>**How to install CS-Script on Windows**</u>    
-You can download the package from the Downloads page and deploy the package content manually (the procedure is described at the end of this section). Alternatively you can use Chocolatey, which is a preferred way of installing.  
-
-Chocolatey is the repository for the Windows software packages. Chocolatey NuGet is a Machine Package Manager, somewhat like apt-get, but built with Windows in mind. 
-It is also the source repository of the OneGet package manager of Windows 10.
-
-CS-Script can be installed with the following command:
-
+_**Ubuntu (terminal)**_
 ```
-C:\> choco install cs-script
+repo=https://github.com/oleg-shilo/cs-script.core/releases/download/v2.0.0.0/; file=cs-script_2.0-0.deb; rm $file; wget $repo$file; sudo dpkg -i $file
+```
+_**Windows (choco)**_
+```
+choco install cs-script 
 ```
 Read more on Chocolatey and how to enable it on your version of windows here: https://chocolatey.org/ 
 
-Note, by default support for C# 6.0 is disabled. Instructions on how to enable it can be found here: [[C#6.0 support]]
+_**Manual**_
+Just unpack the corresponding 7z file from [Releases](https://github.com/oleg-shilo/cs-script/releases) page and start using the script engine executable `cscs`.
 
-How to host script engine in the application.
+If you prefer you can build a shim exe `css` for an easy launch of the script engine process: 
+```
+cscs -self-exe
+```
+The same shim/symbolic link is created if you are installing the CS-Script as a package.
 
-You can use Visual Studio console application project and [NuGet package](https://www.nuget.org/packages/CS-Script/) as the starting point. 
+#### NuGet Package (class library)
+
+You can  host script engine in any .NET application. 
+
+You can use Visual Studio console application project and [NuGet package](https://www.nuget.org/packages/CS-Script/) as the starting point.
 
 ```
 PM> Install-Package CS-Script
 ```
-After installing the package the VS project will include the scripting.cs file containing the samples for all supported hosting scenarios.
-
-_Manual installation_
-
-Using Chocolatey is a preferred delivery machanizm for CS-Script. The reason is simple. It allows avoiding manual downloading which can lead to silent sneaky disabling of the downloaded content by latest Windows security features. Though you may still have your reasons for the manual installation.
-
-The first step is to download the package and extract the binaries. Be careful there is a huge chance that Windows will silently lock your package and its extracted content preventing it from running. The simplest way to avoid it is to use 7Zip client.
-
-After that you can continue by executing css_config.exe, which does the install. 
-
-Well it's is not truly an "install". CS-Script only needs a few environment variables to be set and a config file created. Even if this is not done it will not prevent you from using CS-Script. The absence of the config file will trigger the use of the defaults and not having envars may not necessarily affect your experience. Thus if for whatever reason you cannot/don't want to execute css_config you can do the rest of install manually as well:
-
-1. Add &lt;cs-script&gt; directory (folder with cscs.exe) into your system PATH
-2. Add CSSCRIPT_DIR envvar with value "&lt;cs-script&gt;"
-
-That is it.
-
-If you still want to use config file then you can create it (<cs-script>\css_config..xml) and use the default content from here: https://github.com/oleg-shilo/cs-script/blob/master/Source/css_config.default.xml
+The hosting samples can be found here: https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs 
 
  
