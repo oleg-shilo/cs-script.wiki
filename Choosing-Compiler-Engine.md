@@ -93,6 +93,8 @@ This section is contains the detailed analysis of the aspects of compiler engine
 
 ### CS-Script CLI
 
+![](res/engines.cli.png)
+
 | Features                                      | dotnet  | csc                   | roslyn                |
 | --------------------------------------------- | ------- | --------------------- | --------------------- |
 | Performance<br>(first execution)<sup>1</sup>  | poor    | excellent<sup>2</sup> | very good<sup>3</sup> |
@@ -107,10 +109,12 @@ This section is contains the detailed analysis of the aspects of compiler engine
 _<sub>1 - The execution of the script that was just created or modified.<br></sub>
  <sub>2 - The `csc.exe` based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17001 (can be overwritten via environment variable CSS_BUILDSERVER_CSC_PORT)<br/></sub>
  <sub>3 - The Roslyn based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17002 (can be overwritten via environment variable CSS_BUILDSERVER_ROSLYN_PORT)<br/></sub>
- <sub>4 - Any execution that is not "first execution" while CS-Script caching is enabled (see CLI `-c`).<br/></sub>
+ <sub>4 - Any execution that is not "first execution" while CS-Script caching is enabled (see CLI `-c`). It's enabled by default.<br/></sub>
  <sub>5 - Roslyn API does not allow multi module scripting thus CS-Script merges multiple script into a single script. This can potentially lead to C# syntax errors (e.g. namespaces collisions).<br/></sub>_
 
 ### Hosting CS-Script (CSScriptLib.dll)
+
+![](res/engines.hosting.png)
 
 | Features                       | EvaluatorEngine.CodeDom | EvaluatorEngine.Roslyn |
 | ------------------------------ | ----------------------- | ---------------------- |
@@ -118,7 +122,7 @@ _<sub>1 - The execution of the script that was just created or modified.<br></su
 | Namespace declarations allowed | yes                     | no                     |
 | Need SDK installed             | yes                     | no                     |
 
-_<sub>1 - If your scripting scenario involves executing the same script(s) again and again you can improve performance up tro the compiled code level by enabling caching (disabled by default):
+_<sub>1 - If your scripting scenario involves executing the same script(s) again and again you can improve performance up to the level of the compiled assembly by enabling caching. Caching is disabled by default.
 </sub>_
 ```C#
 CSScript.Evaluator
@@ -126,6 +130,44 @@ CSScript.Evaluator
         .LoadMethod(<script code>);
 ```
 
------ / / -----
+### Pros and Cons
 
-_... in progress ..._
+#### DotNet 
+
+_Pros_
+
+- It is the most flexible engine. It is tunneling the script compilation to the .NET _builder_ `dotnet.exe` meaning that the script can be defined the same way as any application typ supported by .NET 5 and higher (e.g.5). It can even be a WPF application implemented as a script. 
+
+_Cons_
+
+- Slow to start up. Caching solves the problem but if your script is frequently changed the the startup penalty will be paid every time you change something in your script.
+- Requires .NET 5 SDK to be installed on the target system.
+
+#### csc/CodeDom
+
+_Pros_
+
+- It is quite flexible as as it is tunneling the script compilation to the C# compiler `csc.exe`.
+- It is very fast to load.
+  Note: Requires _csc_ out-of-process compiling service running.
+  It starts on the first execution of a scripts and remains active till the OS restarts. It is CS-Script own equivalent of `VBCSCompiler.exe` (hot-start `csc.exe` launcher) that was available in .NET Framework but sadly is broken in .NET5.
+
+_Cons_
+
+- Cannot compile XAML (WPF scripts).
+- Requires .NET 5 SDK to be installed on the target system.
+
+#### csc/CodeDom
+
+_Pros_
+
+- It is the only engine that does not require SDK installed. .NET 5 runtime is fully sufficient to run the scripts.
+- It is very fast to load.
+  Note: Requires _roslyn_ out-of-process compiling service running.
+  It starts on the first execution of a scripts and remains active till the OS restarts. It is conceptually similar to `VBCSCompiler.exe` as it simply ensures hot-start launching `cscs.exe` (another instance of CS-Script process) that uses Roslyn compiler to compile the scripts into assemblies.
+
+_Cons_
+
+- Cannot reference Nuget packages.
+- Requires special considerations when importing other scripts into the master script as they are simply merged together. This may lead to the collisions of the `using <namespace>;` statements.  
+- Declaring namespaces is prohibited by the underlying Roslyn compiler.
