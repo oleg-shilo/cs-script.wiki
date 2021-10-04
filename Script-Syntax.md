@@ -48,7 +48,7 @@ The script engine also always defines special compiler conditional symbol `CS_SC
   #endif
 ```
 
-The script engine also defines another conditional symbol `NETCORE` to allow user to distinguish between executions
+The script engine also defines another conditional symbol `NETCORE` to allow users to distinguish between executions
 under .NET (full) and .NET Core
 
 ---
@@ -67,7 +67,7 @@ This directive is used to include one script into another one. It is a logical e
 directive is a full but more convenient equivalent of `//css_import <file>, preserve_main;`
 
 If a relative file path is specified with a single-dot prefix it will be automatically converted into the absolute
-path with respect to the location of the file containing the directive being resolved. Otherwise it will be resolved
+path with respect to the location of the file containing the directive being resolved. Otherwise, it will be resolved
 with respect to the process current directory.
 
 If for whatever reason it is preferred to always resolve path expression with respect to the parent script location
@@ -77,9 +77,9 @@ you can configure the script engine to do it with the following command:
    cscs -config:set:ResolveRelativeFromParentScriptLocation = true
 ```
 
-Note, if you use wildcard in the imported script name (e.g. *_build.cs) the directive will only import from the first
+Note, if you use a wildcard in the imported script name (e.g. *_build.cs) the directive will only import from the first
 probing directory where the matching file(s) is found. Be careful with the wide wildcard as '*.cs' as they may lead to
-unpredictable behavior. For example they may match everything from the very first probing directory, which is
+unpredictable behaviour. For example, they may match everything from the very first probing directory, which is
 typically a current directory. Using more specific wildcards is arguably more practical (e.g. 'utils/*.cs',
 '*Helper.cs', './*.cs')
 
@@ -97,13 +97,13 @@ full name (or file name only).
  
 `file`            - name of a script file to be imported at compile-time.
 `<preserve_main>` - do not rename 'static Main'
-`oldName`         - name of a namespace to be renamed during importing
-`newName`         - new name of a namespace to be renamed during importing
+`oldName`         - the name of a namespace to be renamed during importing
+`newName`         - the new name of a namespace to be renamed during importing
 
 _**This directive is available for both CLI and hosted script execution**_
 
 This directive is used to inject one script into another at compile time. Thus code from one script can be exercised
-in another one.'Rename' clause can appear in the directive multiple times.
+in another one. 'Rename' clause can appear in the directive multiple times.
 
 ---
 
@@ -114,12 +114,12 @@ in another one.'Rename' clause can appear in the directive multiple times.
 Downloads/Installs the NuGet package. It also automatically references the downloaded package assemblies.
 Note: The directive switches need to be in the order as above.
  
-By default the package is not downloaded again if it was already downloaded.
+By default, the package is not downloaded again if it was already downloaded.
 If no version is specified then the highest downloaded version (if any) will be used.
 Referencing the downloaded packages can only handle simple dependency scenarios when all downloaded assemblies are to
 be referenced.
 You should use '-noref' switch and reference assemblies manually for all other cases. For example multiple assemblies
-with the same file name that target different CLRs (e.g. v3.5 vs v4.0) in the same package.
+with the same file name that targets different CLRs (e.g. v3.5 vs v4.0) in the same package.
 Switches:
 
 ```txt
@@ -127,7 +127,7 @@ Switches:
                   You can use 'css_nuget' environment variable for further referencing package content (e.g. //css_dir
                   %css_nuget%\WixSharp\**)
  -force[:delay] - switch to force individual packages downloading even when they were already downloaded.
-                  You can optionally specify delay for the next forced downloading by number of seconds since last
+                  You can optionally specify a delay for the next forced downloading by the number of seconds since last
                   download.
                   '-force:3600' will delay it for one hour. This option is useful for preventing frequent download
                   interruptions during active script development.
@@ -146,10 +146,10 @@ Example: //css_nuget cs-script;
 
 `//css_args arg0[,arg1]..[,argN];`
  
-Embedded script arguments. The both script and engine arguments are allowed except "/noconfig" engine command switch.
+Embedded script arguments. Both script and engine arguments are allowed except "/noconfig" engine command switch.
 Example: `//css_args -dbg, -inmem;`
-This directive will always force script engine to execute the script in debug mode.
-Note: the arguments must be coma separated.
+This directive will always force the script engine to execute the script in debug mode.
+Note: the arguments must be comma separated.
 
 ---
 
@@ -168,7 +168,7 @@ settings').
 
 Note if you use wildcard in the referenced assembly name (e.g. socket.*.dll) the directive will only reference from
 the first probing directory where the matching file(s) is found. Be careful with the wide wildcard as '*.dll' as they
-may lead to unpredictable behavior. For example they may match everything from the very first probing directory, which
+may lead to unpredictable behaviour. For example, they may match everything from the very first probing directory, which
 is typically a current directory. Using more specific wildcards is arguably more practical (e.g. 'utils/*.dll',
 '*Helper.dll', './*.dll')
  
@@ -183,7 +183,7 @@ Alias - `//css_pc`
 
 This directive is used to specify the CS-Script precompilers to be loaded and exercised against script at run time
 just before compiling it. Precompilers are typically used to alter the script coder before the execution. Thus
-CS-Script uses built-in precompiler to decorate classless scripts executed with -autoclass switch.
+CS-Script uses a built-in precompiler to decorate classless scripts executed with -autoclass switch.
 (see https://www.cs-script.net/cs-script/help-legacy/precompilers.html
 
 ---
@@ -215,7 +215,7 @@ Alias - `//css_winapp`
 
 Adds search directories required for running WinForm and WPF scripts.
 Note: you need to use `csws.exe` engine to run WPF scripts.
-Alternatively you can set environment variable 'CSS_WINAPP' to non empty value and css.exe shim will redirect the execution to the `csws.exe` executable.
+Alternatively, you can set the environment variable 'CSS_WINAPP' to a non-empty value and css.exe shim will redirect the execution to the `csws.exe` executable.
 
 ---
 
@@ -267,7 +267,7 @@ The convention for the classless (auto-class) code structure is as follows:
 - optional user code that is not a subject of auto-class decoration(see
 https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class)
 
-A special case of auto-class use case is a free style C# code that has no entry point 'main' at all:
+A special case of auto-class use case is a freestyle C# code that has no entry point 'main' at all:
 
 ```C#
     //css_autoclass freestyle
@@ -276,15 +276,15 @@ A special case of auto-class use case is a free style C# code that has no entry 
     Console.WriteLine(Environment.Version);
 ```
 
-Since it's problematic to reliable auto-detect free style auto-classes, they must be defined with the special parameter 'freestyle' after the '//css_ac' directive
+Since it's problematic to reliable auto-detect freestyle auto-classes, they must be defined with the special parameter 'freestyle' after the '//css_ac' directive
  
-By default CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class closing bracket to the end. This may have an unintended effect as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases it may be undesired for just a few scenarios.
-For example, any class containing method extensions must be a top level static class, what conflicts with the auto-class decoration algorithm.
+By default, CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class closing bracket to the end. This may have an unintended effect as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases it may be undesired for just a few scenarios.
+For example, any class containing method extensions must be a top-level static class, which conflicts with the auto-class decoration algorithm.
 
 An additional '//css_autoclass_end' ('//css_ac_end') directive can be used to solve this problem.
 
 It's nothing else but a marker indicating the end of the code that needs to be decorated as (wrapped into) an auto-class.
-This directive allows defining top level static classes in the class-less scripts, which is required for implementing extension methods.
+This directive allows defining top-level static classes in the class-less scripts, which is required for implementing extension methods.
 
 ```C# 
  //css_ac
@@ -314,8 +314,8 @@ This directive allows defining top level static classes in the class-less script
  
 Alias - `//css_res`
 `file`     - name of the compiled resource file (.resources) to be used with the script.
-           Alternatively it can be the name of the XML resource file (.resx) that will be compiled on-fly.
-`out_file` - Optional name of the compiled resource file (.resources) to be generated form the .resx input.If not supplied then the compiled file will have the same name as the input file but the file extension '.resx' changed to '.resources'.
+           Alternatively, it can be the name of the XML resource file (.resx) that will be compiled on-fly.
+`out_file` - Optional name of the compiled resource file (.resources) to be generated from the .resx input.If not supplied then the compiled file will have the same name as the input file but the file extension '.resx' changed to '.resources'.
  
 This directive is used to reference resource file for script.
  Example: //css_res Scripting.Form1.resources;
@@ -330,8 +330,8 @@ This directive is used to reference resource file for script.
  
 `options` - options string.
  
-This directive is used to pass compiler options string directly to the language specific CLR compiler.
-Note: charecter `;` in compiler options interferes with `//css_...` directives so try to avoid it. Thus use `-d:DEBUG -d:NET4` instead of `-d:DEBUG;NET4`
+This directive is used to pass compiler options string directly to the language-specific CLR compiler.
+Note: character `;` in compiler options interferes with `//css_...` directives so try to avoid it. Thus use `-d:DEBUG -d:NET4` instead of `-d:DEBUG;NET4`
 
 Example: 
 `//css_co /d:TRACE` passes `/d:TRACE` option to C# compiler
@@ -351,9 +351,9 @@ This directive is used to select compiler services for building a script into an
 
   - csc    - use `csc.exe`.
   This compiler shows much better performance. Though it is not suitable for WPF scripts.
-  This feature is conceptually similar to the VBCSCompiler.exe build server, which is not available in in .NET5/.NET-Core. Even though available on .NET-Fx (Roslyn).
-  Using this option can in order of magnitude improve compilation speed. However it's not suitable for compiling WPF scripts because csc.exe cannot compile XAML.
-  While this feature useful it will be deprecated when .NET5+ starts distributing its own properly working build server VBCSCompiler.exe. 
+  This feature is conceptually similar to the VBCSCompiler.exe build server, which is not available in .NET5/.NET-Core. Even though available on .NET-Fx (Roslyn).
+  Using this option can in order of magnitude improve compilation speed. However, it's not suitable for compiling WPF scripts because csc.exe cannot compile XAML.
+  While this feature is useful it will be deprecated when .NET5+ starts distributing its own properly working build server VBCSCompiler.exe. 
 
 Example: 
  `//css_engine csc`
@@ -367,7 +367,7 @@ Example:
 Alias - `//css_ignore_ns`
 `namespace` - name of the namespace. Use '*' to completely disable namespace resolution
  
-This directive is used to prevent CS-Script from resolving the referenced namespace into assembly.
+This directive is used to prevent CS-Script from resolving the referenced namespace into the assembly.
 
 ---
 
@@ -376,7 +376,7 @@ This directive is used to prevent CS-Script from resolving the referenced namesp
 `//css_ac_end`
  
 This directive is only applicable for class-less scripts executed with '-autoclass' CLI argument. It's nothing else but a marker indicating the end of the code that needs to be decorated as (wrapped into) an auto-class.
-This directive allows achieving top level static classes in the class-less scripts, which is required for implementing extension methods.
+This directive allows achieving top-level static classes in the class-less scripts, which is required for implementing extension methods.
  
  ```C#
  //css_args -acutoclass
@@ -430,27 +430,26 @@ Note the script engine always sets the following environment variables:
  
 This variable is particularly useful as it allows finding the compiled assembly file from the inside of the script code. Even when the script loaded in-memory (InMemoryAssembly setting) but not from the original file. (e.g. `var location = Environment.GetEnvironmentVariable("location:" + Assembly.GetExecutingAssembly().GetHashCode()`); 
  
-Note that by default setting of 'location:<assm_hash>' is disabled. You can enable it by calling 
+Note that by the default setting of 'location:<assm_hash>' is disabled. You can enable it by calling 
 'CSScript.EnableScriptLocationReflection = true'.
  
 The following is the optional set of environment variables that the script engine uses to improve the user experience:
  
 **CSS_NUGET** 
-      location of the NuGet packages scripts can load/reference
+      location of the NuGet packages, which scripts can load/reference
  
 **CSSCRIPT_ROOT**
-      script engine location. Used by the engine to locate dependencies (e.g. resgen.exe). Typically this variable is
-      during the CS-Script installation.
+      script engine location. Used by the engine to locate dependencies (e.g. resgen.exe). Typically this variable is during the CS-Script installation.
  
 **CSSCRIPT_CONSOLE_ENCODING_OVERWRITE**
       script engine output encoding if the one from the css_confix.xml needs to be overwritten.
  
 **CSSCRIPT_INC**
-      a system wide include directory for the all frequently used user scripts.
+      a system-wide include directory for the all frequently used user scripts.
 
 ---
 
-During the script execution CS-Script always injects a little object inspector class 'dbg'. This class contains static
+During the script execution, CS-Script always injects a little object inspector class 'dbg'. This class contains static
 printing methods that mimic Python's 'print()'. It is particularly useful for object inspection in the absence of a
 proper debugger.
  
