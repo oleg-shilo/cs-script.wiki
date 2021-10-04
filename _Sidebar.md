@@ -9,6 +9,7 @@
   * [[CS-Script on Linux]]
   * [[CLI - User Guide]]
   * [[x86 vs x64|Hosting control]]
+* [[Script Syntax]]
 * [[CS-Script Runtime Environment (script reflection)]]
 * [[Performance, Caching and Concurrency]]
 * [[REPL, IDE and OS integration]]
