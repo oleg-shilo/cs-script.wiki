@@ -2,7 +2,6 @@
 * [[Home]]
 * [[CS Script Overview]]
 * [[Hosted Script Execution]]
-  * [C# latest syntax support](https://github.com/oleg-shilo/cs-script/wiki/C%23-latest-syntax-support-(hosted))
   * [[Choosing Compiler Engine]]
 * [[CLI Script Execution]]  
   * [C# latest syntax support](https://github.com/oleg-shilo/cs-script/wiki/C%23-latest-syntax-support-(CLI))
