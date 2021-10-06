@@ -1,7 +1,7 @@
 <table style="font-size: 0.7em;font-style: italic;">
 <tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
-<tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">partial</span></td> </tr>
-<tr> <td>Review/update status: </td> <td><span style="color: red;">pending</span></td> </tr>
+<tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
+<tr> <td>Review/update status: </td> <td><span style="color: red;">completed</span></td> </tr>
 </table>
 
 ---
@@ -34,7 +34,7 @@ When using CS-Script CLI `css.exe` you can choose your desired compiling engine 
 #### _Per-execution_
 
 From command line:
-```ps
+```txt
 css -engine:csc <script file>
 or
 css -ng:csc <script file>
@@ -50,7 +50,7 @@ or
 
 #### _Global_
 
-```ps
+```txt
 css -config:set:DefaultCompilerEngine=dotnet
 ```
 
@@ -143,7 +143,7 @@ _Cons_
 - Slow to start up. Caching solves the problem but if your script is frequently changed the the startup penalty will be paid every time you change something in your script.
 - Requires .NET 5 SDK to be installed on the target system.
 
-#### csc/CodeDom
+#### csc / CodeDom
 
 _Pros_
 
@@ -157,7 +157,7 @@ _Cons_
 - Cannot compile XAML (WPF scripts).
 - Requires .NET 5 SDK to be installed on the target system.
 
-#### csc/CodeDom
+#### Roslyn
 
 _Pros_
 
