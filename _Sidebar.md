@@ -4,7 +4,6 @@
 * [[Hosted Script Execution]]
   * [[Choosing Compiler Engine]]
 * [[CLI Script Execution]]  
-  * [C# latest syntax support](https://github.com/oleg-shilo/cs-script/wiki/C%23-latest-syntax-support-(CLI))
   * [[CS-Script on Linux]]
   * [[CLI - User Guide]]
   * [[x86 vs x64|Hosting control]]
