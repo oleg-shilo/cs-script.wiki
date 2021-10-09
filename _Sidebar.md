@@ -5,7 +5,6 @@
 * [[CLI Script Execution]]  
   * [[CS-Script on Linux]]
   * [[CLI - User Guide]]
-  * [[x86 vs x64|Hosting control]]
 * [[Choosing Compiler Engine]]
 * [[Script Syntax]]
 * [[CS-Script Runtime Environment (script reflection)]]
