@@ -6,9 +6,9 @@
 
 ---
 
-_Script stand alone execution is the most mature and stable part of CS-Script feature set. Thus the major online documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article on the other hand is the most concise and concentrated description of the relevant content and in many cases it will be fully sufficient for majority of the readers. In all other cases please refer to the primary [Documentation online](https://www.cs-script.net/cs-script/help-legacy/root/)._
+_Script stand-alone execution is the most mature and stable part of CS-Script feature set. Thus the major online documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article, on the other hand, is the most concise and concentrated description of the relevant content and in wast majority of the cases, it will be fully sufficient for the majority of the readers. In all other cases (e.g. older versions of CS-Script) please refer to the legacy [Documentation online](https://www.cs-script.net/cs-script/help-legacy/root/)._
 
-_CS-Script_ allows a direct single step execution of files containing ECMA-compliant C# code.
+_CS-Script_ allows direct single-step execution of files containing ECMA-compliant C# code.
 Canonical _Hello World_ script:
 ```C#
 using System;
