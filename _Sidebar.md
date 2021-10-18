@@ -5,7 +5,7 @@
 * [[CLI Script Execution (+)|CLI Script Execution]]  
   * [[CLI - User Guide (+)|CLI - User Guide]]
   * [[CLI - commands (+)|CS-Script---Command-Line-Interface]]
-  * [[CS-Script on Linux]]
+  * [[CS-Script on Linux (+)|CS-Script on Linux]]
 * [[Choosing Compiler Engine (+)|Choosing Compiler Engine]]
 * [[Script Syntax (+)|Script Syntax]]
 * [[CS-Script Runtime Environment (script reflection)]]
