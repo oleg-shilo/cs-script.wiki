@@ -10,5 +10,5 @@
 * [[Script Syntax (+)|Script Syntax]]
 * [[CS-Script Runtime Environment (script reflection) (+)|CS-Script Runtime Environment (script reflection)]]
 * [[Performance, Caching and Concurrency]]
-* [[REPL, IDE and OS integration]]
+* [[IDE and OS integration (+)|REPL, IDE and OS integration]]
 * [[Roadamap (+)|Roadamap]]
