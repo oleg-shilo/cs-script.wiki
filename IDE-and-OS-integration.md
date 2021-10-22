@@ -5,7 +5,7 @@
 </table>
 
 ---
-## OS integration, IDE and REPL
+## IDE and OS integration
 
 Interactive environments are an essential part of any software development platform. The majority of scripting solutions come with a simple REPL included. While more complex richer IDEs are usually developed by third parties.
 
@@ -17,9 +17,10 @@ When developing stand-alone scripts you have two IDEs to choose from:
 
 CS-Script integration with Visual studio comes in two forms. 
 
-_Shell extensions_ 
+_Shell extensions (Windows only)_
 
-If you want to be able to open any script file in visual Studio with CS-Script specific shell context menu you can use "Shell-X" for that. Just install it from Choco:
+If you want to be able to open any script file in Visual Studio with CS-Script specific shell context menu you can use "Shell-X" for that. Just install it from Choco:
+
 ```
 choco install shell-x
 ```
