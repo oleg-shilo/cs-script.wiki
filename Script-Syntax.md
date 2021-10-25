@@ -1,5 +1,5 @@
 ﻿<table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
 <tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
 <tr> <td>Review/update status: </td> <td><span style="color: red;">completed</span></td> </tr>
 </table>
@@ -79,7 +79,7 @@ you can configure the script engine to do it with the following command:
 
 Note, if you use a wildcard in the imported script name (e.g. *_build.cs) the directive will only import from the first
 probing directory where the matching file(s) is found. Be careful with the wide wildcard as '*.cs' as they may lead to
-unpredictable behaviour. For example, they may match everything from the very first probing directory, which is
+unpredictable behavior. For example, they may match everything from the very first probing directory, which is
 typically a current directory. Using more specific wildcards is arguably more practical (e.g. 'utils/*.cs',
 '*Helper.cs', './*.cs')
 
@@ -102,7 +102,7 @@ full name (or file name only).
 
 _**This directive is available for both CLI and hosted script execution**_
 
-This directive is used to inject one script into another at compile time. Thus code from one script can be exercised
+This directive is used to inject one script into another at compile time. Thus, code from one script can be exercised
 in another one. 'Rename' clause can appear in the directive multiple times.
 
 ---
@@ -118,7 +118,7 @@ By default, the package is not downloaded again if it was already downloaded.
 If no version is specified then the highest downloaded version (if any) will be used.
 Referencing the downloaded packages can only handle simple dependency scenarios when all downloaded assemblies are to
 be referenced.
-You should use '-noref' switch and reference assemblies manually for all other cases. For example multiple assemblies
+You should use '-noref' switch and reference assemblies manually for all other cases. For example, multiple assemblies
 with the same file name that targets different CLRs (e.g. v3.5 vs v4.0) in the same package.
 Switches:
 
@@ -168,7 +168,7 @@ settings').
 
 Note if you use wildcard in the referenced assembly name (e.g. socket.*.dll) the directive will only reference from
 the first probing directory where the matching file(s) is found. Be careful with the wide wildcard as '*.dll' as they
-may lead to unpredictable behaviour. For example, they may match everything from the very first probing directory, which
+may lead to unpredictable behavior. For example, they may match everything from the very first probing directory, which
 is typically a current directory. Using more specific wildcards is arguably more practical (e.g. 'utils/*.dll',
 '*Helper.dll', './*.dll')
  
@@ -278,7 +278,7 @@ A special case of auto-class use case is a freestyle C# code that has no entry p
 
 Since it's problematic to reliable auto-detect freestyle auto-classes, they must be defined with the special parameter 'freestyle' after the '//css_ac' directive
  
-By default, CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class closing bracket to the end. This may have an unintended effect as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases it may be undesired for just a few scenarios.
+By default, CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class-closing bracket to the end. This may have an unintended effect, as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases, it may be undesired for just a few scenarios.
 For example, any class containing method extensions must be a top-level static class, which conflicts with the auto-class decoration algorithm.
 
 An additional '//css_autoclass_end' ('//css_ac_end') directive can be used to solve this problem.
@@ -331,7 +331,7 @@ This directive is used to reference resource file for script.
 `options` - options string.
  
 This directive is used to pass compiler options string directly to the language-specific CLR compiler.
-Note: character `;` in compiler options interferes with `//css_...` directives so try to avoid it. Thus use `-d:DEBUG -d:NET4` instead of `-d:DEBUG;NET4`
+Note: character `;` in compiler options interferes with `//css_...` directives so try to avoid it. Thus, use `-d:DEBUG -d:NET4` instead of `-d:DEBUG;NET4`
 
 Example: 
 `//css_co /d:TRACE` passes `/d:TRACE` option to C# compiler
@@ -439,7 +439,7 @@ The following is the optional set of environment variables that the script engin
       location of the NuGet packages, which scripts can load/reference
  
 **CSSCRIPT_ROOT**
-      script engine location. Used by the engine to locate dependencies (e.g. resgen.exe). Typically this variable is during the CS-Script installation.
+      script engine location. Used by the engine to locate dependencies (e.g. resgen.exe). Typically, this variable is during the CS-Script installation.
  
 **CSSCRIPT_CONSOLE_ENCODING_OVERWRITE**
       script engine output encoding if the one from the css_confix.xml needs to be overwritten.

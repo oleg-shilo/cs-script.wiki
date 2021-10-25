@@ -1,5 +1,5 @@
 <table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
 <tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
 <tr> <td>Review/update status: </td> <td><span style="color: red;">complete</span></td> </tr>
 </table>
@@ -8,7 +8,7 @@
 
 ## Deploying CS-Script
 
-_CS-Script requires .NET 5 or higher.<br>Note that since .NET 5 is hosted on the **custom** package repository it's not included into cs-script package as a dependency and you wil be required to install it separately. See [https://dotnet.microsoft.com/download/dotnet/5.0](https://dotnet.microsoft.com/download/dotnet/5.0) for details._
+_CS-Script requires .NET 5 or higher.<br>Note that since .NET 5 is hosted on the **custom** package repository it's not included into cs-script package as a dependency and you will be required to install it separately. See [https://dotnet.microsoft.com/download/dotnet/5.0](https://dotnet.microsoft.com/download/dotnet/5.0) for details._
 
 ---
 
@@ -22,7 +22,7 @@ _CS-Script requires .NET 5 or higher.<br>Note that since .NET 5 is hosted on the
 
   Each [release page](https://github.com/oleg-shilo/cs-script/releases) contains the release description with the corresponding command text that you can simply copy and execute in terminal.
 
-- Alternatively you can download the latest package (_cs-script&lt;max-ver&gt;.deb_) from [releases page](https://github.com/oleg-shilo/cs-script/releases).<br> 
+- Alternatively, you can download the latest package (_cs-script&lt;max-ver&gt;.deb_) from [releases page](https://github.com/oleg-shilo/cs-script/releases).<br> 
   Install the package either by double-clicking the _.deb_ file or with<br>`'sodo dpkg -i cs-script_*.deb'`.
 
 ### Manual installation
@@ -34,4 +34,4 @@ Though with this type of simplified deployment you will have use the script engi
 dotnet ./cscs.exe --version
 ```
 
-But of course you cn create a symbolic link so you can launch the script engine from anywhare and with less typing.
+But of course you cn create a symbolic link so you can launch the script engine from anywhere and with less typing.

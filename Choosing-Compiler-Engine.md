@@ -1,5 +1,5 @@
 <table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
 <tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
 <tr> <td>Review/update status: </td> <td><span style="color: red;">completed</span></td> </tr>
 </table>
@@ -8,9 +8,9 @@
 
 # Compiler technology overview
 
-CS-Script is not a true interpreter like Python nor compiler like C++. CS-Script is a hybrid script engine that uses .NET stock compilers to compile scripts on-fly and deliver true scripting experience without loosing type safety and performance of the compiled execution.
+CS-Script is not a true interpreter like Python nor compiler like C++. CS-Script is a hybrid script engine that uses .NET stock compilers to compile scripts on-fly and deliver true scripting experience without losing type safety and performance of the compiled execution.
 
-Thus CS-Script is heavily dependant on the .NET compiling tools. These tools were always available starting from the very first release of NET. As well as the corresponding API CodeDom. And this is exactly what CS-Script was using in the early versions.
+Thus, CS-Script is heavily dependent on the .NET compiling tools. These tools were always available starting from the very first release of NET. As well as the corresponding API CodeDom. And this is exactly what CS-Script was using in the early versions.
 
 > _Despite the common belief Roslyn is not the first release of compiler-as-service of .NET CodeDom is. Though it is first implementation that delivers complete in-process hosting.
 Interestingly enough Mono has released its own version of compiler-as-service even before Roslyn but now it is obsolete._
@@ -23,7 +23,7 @@ This engine is the most versatile engine that can be. It is capable of running s
 
 However... it is slow and it is only available with .NET 5 SDK. Meaning that in order to run scripts having .NET 5 runtime installed is not enough and you need to deploy .NET SDK as well.
 
-Thus in order to overcome these limitations and after the initial feedback from users, CS-Script v4.0.3 was extended with support for extra new compiling engines: in-process Roslyn and `csc.exe` compiling services.
+Thus, in order to overcome these limitations and after the initial feedback from users, CS-Script v4.0.3 was extended with support for extra new compiling engines: in-process Roslyn and `csc.exe` compiling services.
 
 ## Configuring compiling engine
 
@@ -58,8 +58,8 @@ The default engine is `dotnet` for Windows and `csc` for all other OS.
 
 ### Hosting CS-Script (CSScriptLib.dll)
 
-When hosting CS-Script `CSScriptLib.dll` you have a choose the desired compiling engines: `EvaluatorEngine.Roslyn` and `EvaluatorEngine.CodeDom`.
-Note, the _CodeDom_ is mapped internally to the out-of-process `csc.exe` compiler and _Roslyn_ (default) to mapped internally to the in-process Roslyn compiling service.
+When hosting CS-Script `CSScriptLib.dll` you have to choose the desired compiling engines: `EvaluatorEngine.Roslyn` and `EvaluatorEngine.CodeDom`.
+Note, the _CodeDom_ is mapped internally to the out-of-process `csc.exe` compiler and _Roslyn_ (default) is mapped internally to the in-process Roslyn compiling service.
 
 #### _Per-evaluator instance_
 
@@ -136,7 +136,7 @@ CSScript.Evaluator
 
 _Pros_
 
-- It is the most flexible engine. It is tunneling the script compilation to the .NET _builder_ `dotnet.exe` meaning that the script can be defined the same way as any application typ supported by .NET 5 and higher (e.g.5). It can even be a WPF application implemented as a script. 
+- It is the most flexible engine. It is tunneling the script compilation to the .NET _builder_ `dotnet.exe` meaning that the script can be defined the same way as any application type supported by .NET 5 and higher (e.g.5). It can even be a WPF application implemented as a script. 
 
 _Cons_
 
@@ -150,7 +150,7 @@ _Pros_
 - It is quite flexible as as it is tunneling the script compilation to the C# compiler `csc.exe`.
 - It is very fast to load.
   Note: Requires _csc_ out-of-process compiling service running.
-  It starts on the first execution of a scripts and remains active till the OS restarts. It is CS-Script own equivalent of `VBCSCompiler.exe` (hot-start `csc.exe` launcher) that was available in .NET Framework but sadly is broken in .NET5.
+  It starts on the first execution of a script and remains active till the OS restarts. It is CS-Script own equivalent of `VBCSCompiler.exe` (hot-start `csc.exe` launcher) that was available in .NET Framework but sadly is broken in .NET5.
 
 _Cons_
 
@@ -164,7 +164,7 @@ _Pros_
 - It is the only engine that does not require SDK installed. .NET 5 runtime is fully sufficient to run the scripts.
 - It is very fast to load.
   Note: Requires _roslyn_ out-of-process compiling service running.
-  It starts on the first execution of a scripts and remains active till the OS restarts. It is conceptually similar to `VBCSCompiler.exe` as it simply ensures hot-start launching `cscs.exe` (another instance of CS-Script process) that uses Roslyn compiler to compile the scripts into assemblies.
+  It starts on the first execution of a script and remains active till the OS restarts. It is conceptually similar to `VBCSCompiler.exe` as it simply ensures hot-start launching `cscs.exe` (another instance of CS-Script process) that uses Roslyn compiler to compile the scripts into assemblies.
 
 _Cons_
 

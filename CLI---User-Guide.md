@@ -1,5 +1,5 @@
 <table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
 <tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
 <tr> <td>Review/update status: </td> <td><span style="color: red;">complete</span></td> </tr>
 </table>
@@ -7,12 +7,12 @@
 ---
 ## Deployment
 
-As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful fo environments like Linux, where working from terminal is a predominate development approach.
+As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful for environments like Linux, where working from terminal is a predominate development approach.
 
 CS-Script deployment model is based on two distinctive distribution approaches:
 * __*Manual*__ 
 
-  Applicable for Windows, Linux, Mac. Basically it is an XCopy approach when yuo can bring on the target system CS-Script binaries that you need. Typically it is the script engine executables and some dependency assemblies. All the required files are can be found on the [Releases page](https://github.com/oleg-shilo/cs-script/releases) in the `cs-script.win.v*.7z` or `cs-script.linux.v*.7z` files.
+  Applicable for Windows, Linux, Mac. Basically it is an XCopy approach when you can bring on the target system CS-Script binaries that you need. Typically, it is the script engine executables and some dependency assemblies. All the required files are can be found on the [Releases page](https://github.com/oleg-shilo/cs-script/releases) in the `cs-script.win.v*.7z` or `cs-script.linux.v*.7z` files.
   <br>
 
 * __*Automated*__
@@ -26,7 +26,7 @@ CS-Script deployment model is based on two distinctive distribution approaches:
   * `css -new sample.cs` - creates a sample _sample.cs_ script file. 
   * `css sample.cs` - execute _sample.cs_ script
 
-Note, the content of the sample file may vary depending on the CS-SCript version). Thus in the sample below an older version of the script engine uses `-s` ("print sample") command to generate the scripts.
+Note, the content of the sample file may vary depending on the CS-Script version). Thus, in the sample below an older version of the script engine uses `-s` ("print sample") command to generate the scripts.
 
 _Produced sample.cs file:_
 ```C#
@@ -61,7 +61,7 @@ class Script
 - When referencing external files with `//css_` directives (e.g. `//css_inc`) it is important to be aware about the way CS-Script resolves relative paths. 
 
   If a relative file path is specified with a single-dot prefix it will be automatically converted into an absolute
-path with respect to the location of the file containing the directive being resolved. Otherwise it will be resolved with respect to the process _current directory_.
+path with respect to the location of the file containing the directive being resolved. Otherwise, it will be resolved with respect to the process _current directory_.
 
    If for whatever reason it is preferred to always resolve path expression with respect to the parent script location you can configure the script engine to do it with the following command:
    ```
@@ -70,9 +70,9 @@ path with respect to the location of the file containing the directive being res
 
 - With the `-pc` switch you can define a _[precompiler script](https://www.cs-script.net/cs-script/help-legacy/precompilers.html)_ that allows pre-processing the primary script content prior its execution. Precompilation allows achieving pretty advanced functionality usually available in some advanced AOP framework. For example code decoration, macros unfolding etc.
 
-- Instead of passing arguments from the command line you specify them directly in the script code with `//css_args` [directive](https://www.cs-script.net/cs-script/help-legacy/Embedded_Arguments.html).
+- Instead of passing arguments from the command line, you specify them directly in the script code with `//css_args` [directive](https://www.cs-script.net/cs-script/help-legacy/Embedded_Arguments.html).
 
-- The most frequently used command line arguments can be specified in the global configuration so they will be automatically added during an the execution for all scripts (e.g. suppressing warnings).
+- The most frequently used command line arguments can be specified in the global configuration so they will be automatically added during the execution for all scripts (e.g. suppressing warnings).
 
 - On Windows/.NET you can pass `//x` as the very last argument of the script and this will trigger a _Debug.Assert_ on entering the script code. This way you can attach system wide debugger and debug the script:
   ```

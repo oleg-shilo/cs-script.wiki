@@ -1,5 +1,5 @@
 <table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
 <tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
 <tr> <td>Review/update status: </td> <td><span style="color: red;">complete</span></td> </tr>
 </table>
@@ -9,7 +9,7 @@
 
 Interactive environments are an essential part of any software development platform. The majority of scripting solutions come with a simple REPL included. While more complex richer IDEs are usually developed by third parties.
 
-Instead of developing its own REPL CS-Script makes a strong emphasis on a dedicated rich IDE. The choice of IDE instead of REPL is a recognition of the fact that the complexity of the production level scripting is by far higher than the 'educational' by nature use-case of REPL. Thus an industry-standard IDE is a more appropriate choice. 
+Instead of developing its own REPL CS-Script makes a strong emphasis on a dedicated rich IDE. The choice of IDE instead of REPL is a recognition of the fact that the complexity of the production level scripting is by far higher than the 'educational' by nature use-case of REPL. Thus, an industry-standard IDE is a more appropriate choice. 
 
 When developing stand-alone scripts you have two IDEs to choose from:
 
@@ -19,7 +19,7 @@ CS-Script integration with Visual studio comes in two forms.
 
 _Shell extensions (Windows only)_
 
-If you want to be able to open any script file in Visual Studio with CS-Script specific shell context menu you can use "Shell-X" for that. Just install it from Choco:
+If you want to be able to open any script file in Visual Studio with CS-Script specific shell context menu, you can use "Shell-X" for that. Just install it from Choco:
 
 ```
 choco install shell-x
@@ -31,7 +31,7 @@ And then configure it to handle *.cs files by copying the content of the `<CS-Sc
 
 - _[Shell-X](https://github.com/oleg-shilo/shell-x) was a part of CS-Script installation for quite some time but now it is an individual product for generic Windows Explorer extensions._
 
-The script file will not be just loaded in VS but the appropriate project infrastructure will be created on the fly. Thus you will be able to take advantage of the full power of VS and edit, execute and debug your script as any other C# code.
+The script file will not be just loaded in VS but the appropriate project infrastructure will be created on the fly. Thus, you will be able to take advantage of the full power of VS and edit, execute and debug your script as any other C# code.
 
 _Visual Studio 'CS-Script Tools' extension_
 
@@ -42,7 +42,7 @@ See [Visual Studio Gallery page](https://marketplace.visualstudio.com/items?item
 
 While arguably nothing can compete with the power of Visual Studio in many cases the 'peoples editor' Notepad++ is a more attractive and practical alternative. 
 
-CS-Script products family include a powerful '[CS-Script (Intellisense)](http://csscriptnpp.codeplex.com/)' Notepad++ plugin. While editing (with true Intellisence), executing and even debugging the scripts you can also benefit from the lightning-fast nature and rich functionality of Notepad++. 
+CS-Script products family include a powerful '[CS-Script (IntelliSense)](http://csscriptnpp.codeplex.com/)' Notepad++ plugin. While editing (with true IntelliSense), executing and even debugging the scripts you can also benefit from the lightning-fast nature and rich functionality of Notepad++. 
 
 The plugin also offers an interesting deployment opportunity. It includes a copy of the CS-Script engine thus the only thing you need to work with CS-Script C# scripts on any Windows with .NET (v4.0{"+"}) installed is a copy of Notepad++ with this plugin enabled. The plugin also allows you to package your scripts so they can be brought and executed on other systems without the need for CS-Script to be installed.
 

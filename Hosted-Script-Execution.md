@@ -1,5 +1,5 @@
 <table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
 <tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
 <tr> <td>Review/update status: </td> <td><span style="color: red;">completed</span></td> </tr>
 </table>
@@ -35,10 +35,10 @@ While many may not consider CodeDom as 'true compiler-as-service', it actually i
 
 Later, some alternative proprietary compiler-as-service solutions became available. First Mono Evaluator and then Roslyn. Both demonstrated a completely different approach and understanding of what good scripting API should look like.
 
-Thus all three scripting platforms were inconsistent with respect to each other and only partially overlapping functionality wise. And this is where _CS-Script_ comes to the rescue. It provides one unified generic interface transparent to the underlying compiler technology.
+Thus, all three scripting platforms were inconsistent with respect to each other and only partially overlapping functionality wise. And this is where _CS-Script_ comes to the rescue. It provides one unified generic interface transparent to the underlying compiler technology.
 
 <ul style="font-size: 0.7em;font-style: italic;"> <li style="list-style-type: none; padding-left: 40px;">
-With the latest development in the .NET ecosystem CodeDom and Mono have been discontinued. Thus CS-Script implements its own equivalent of CodeDom (<a href="[url](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine)">read more</a>).
+With the latest development in the .NET ecosystem, CodeDom and Mono have been discontinued. Thus, CS-Script implements its own equivalent of CodeDom (<a href="[url](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine)">read more</a>).
 </li>
 </ul>
 
@@ -56,14 +56,14 @@ dynamic script = CSScript.Evaluator
 int result = script.Product(3, 2);
 ```
 
-By default ```CSScript.Evaluator``` references Roslyn compiler. However you can change this behavior globally by re-configuring the default compiler:
+By default, ```CSScript.Evaluator``` references Roslyn compiler. However, you can change this behavior globally by re-configuring the default compiler:
 
 ```C#
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.Roslyn;
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.CodeDom;
 ```
 
-Alternatively you can access the corresponding compiler via a dedicated member property:
+Alternatively, you can access the corresponding compiler via a dedicated member property:
 
 ```C#
 CSScript.RoslynEvaluator.LoadMethod(...
@@ -94,7 +94,7 @@ Assembly printer = CSScript.Evaluator
                                        }");
 ```
 
-Alternatively you can compile code containing only method(s). In this case Evaluator will wrap the method code into a class definition (with class name `DynamicClass`):
+Alternatively, you can compile code containing only method(s). In this case Evaluator will wrap the method code into a class definition (with class name `DynamicClass`):
 
 ```C#
 Assembly calc = CSScript.Evaluator
@@ -104,7 +104,7 @@ Assembly calc = CSScript.Evaluator
                                          }");
 ```
 
-Using raw script assembly is possible (e.g. via Reflection) but not very convenient. Thus access to the script members can be simplified by using `Evaluator.Load*`, which compiles the code and returns the instance of the first class in the compiled assembly (for almost every `Compile*()` there is an equivalent `Load*()`):
+Using raw script assembly is possible (e.g. via Reflection) but not very convenient. Thus, access to the script members can be simplified by using `Evaluator.Load*`, which compiles the code and returns the instance of the first class in the compiled assembly (for almost every `Compile*()` there is an equivalent `Load*()`):
 
 ```C#
 dynamic calc = CSScript.Evaluator
@@ -189,7 +189,7 @@ int result = product(3, 2);
 
 ##### _Referencing assemblies_
 
-Script can automatically access all types of the host application without any restrictions but according the types visibility (public vs. private). Thus the evaluator references (by default) all loaded assemblies of the current AppDomain. Meaning that from the script you can access all the assemblies of the current `AppDomain` of your host application.
+Script can automatically access all types of the host application without any restrictions but according the types visibility (public vs. private). Thus, the evaluator references (by default) all loaded assemblies of the current AppDomain. Meaning that from the script you can access all the assemblies of the current `AppDomain` of your host application.
 
 Additionally, you can also reference any custom assembly:
 
@@ -219,20 +219,20 @@ int result = script.Sum(13, 2);
 
 While you can reference the assemblies from the hosting code, ane alternative mechanism for referencing dependencies from the script itself is also available. This method is the only dependency definition mechanism available for CS-Script CLI execution since there is no hosting code.
 
-This referencing approach is based on the CS-Script special in-script directives `//css_*`. This directives are placed directly in the code and allow:
+This referencing approach is based on the CS-Script special in-script directives `//css_*`. These directives are placed directly in the code and allow:
 - Referencing assemblies with [//css_reference](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_reference) 
 - Importing other scripts with [//css_include](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_include)
   _While CodeDom engine supports `//css_include` fully, Roslyn engine does it with [limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#pros-and-cons).
-  Thus Roslyn API does not allow multi module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions)._
+  Thus, Roslyn API does not allow multi module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions)._
 
 ***
 
 _**Script Unloading - avoiding memory leaks**_
 
-Prior .NET Core 3.0, CLR had a fundamental by-design constrain/flaw that was preventing loaded assemblies from being unloaded. This in turn had a dramatic usability impact on scripting as the script being executed must be loaded in a caller AppDomain as an assembly.
+Prior .NET Core 3.0, CLR had a fundamental by-design constrain/flaw that was preventing loaded assemblies from being unloaded. This in turn had a dramatic usability impact on scripting, as the script being executed must be loaded in a caller AppDomain as an assembly.
 
 <ul style="font-size: 0.7em;font-style: italic;"> <li style="list-style-type: none; padding-left: 40px;">
-Thus once script (as in fact any assembly) loaded it cannot be unloaded. Thus leads to the situation when the AppDomain is stuffed with abandoned assemblies and a new one is added every single time a new script executed. This behavior is a well known design flaw in the CLR architecture. It has been reported, acknowledged by Microsoft as a problem and ... eventually dismissed as "hard to fix". Instead of fixing it MS offered a work around - "a dynamically loaded assembly should be loaded into remote temporary AppDomain, which can be unloaded after the assembly routine execution". 
+Thus, once script (as in fact any assembly) loaded it cannot be unloaded. Thus, leads to the situation when the AppDomain is stuffed with abandoned assemblies and a new one is added every single time a new script executed. This behavior is a well-known design flaw in the CLR architecture. It has been reported, acknowledged by Microsoft as a problem and ... eventually dismissed as "hard to fix". Instead of fixing it MS offered a work around - "a dynamically loaded assembly should be loaded into remote temporary AppDomain, which can be unloaded after the assembly routine execution". 
 
 A convenient script unloading based on "Remote AppDomain" work around was available in CS-Script from the first release.
 </li></ul>
@@ -264,4 +264,4 @@ _**Conclusion**_
 
 This article briefly described the hosting API but you will find more samples [here](https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs).
 
-The hosting API itself is made compiler transparent so in terms of development effort it doesn't matter which compiler you use. However it doesn't mean that both compilers are offering the same functionality. The next article [[Choosing Compiler Engine|Choosing Compiler Engine]] will help you to chose the compiler most suitable for your task.
+The hosting API itself is made compiler transparent so in terms of development effort it doesn't matter which compiler you use. However it doesn't mean that both compilers are offering the same functionality. The next article [[Choosing Compiler Engine|Choosing Compiler Engine]] will help you to choose the compiler most suitable for your task.

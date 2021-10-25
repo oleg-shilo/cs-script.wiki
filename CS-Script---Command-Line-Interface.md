@@ -1,5 +1,5 @@
 <table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
 <tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
 <tr> <td>Review/update status: </td> <td><span style="color: red;">complete</span></td> </tr>
 </table>
@@ -8,7 +8,7 @@
 
 # CS-Script - Command Line Interface
 
-As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful fo environments like Linux, where working from terminal is a predominate development approach.
+As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful for environments like Linux, where working from terminal is a predominate development approach.
 
 ## CLI Commands
 
@@ -113,7 +113,7 @@ Forces compilation to be done by one of the supported .NET engines.
   
 `dotnet` - dotnet.exe compiler; this is the most versatile compilation engine though it does have a startup overhead when running the script for the first time. It requires .NET SDK to be installed on the target system.
   
-`csc`   - csc.exe compiler; the fastest compiler available. It is not suitablefor WPF scripts as csc.exe cannot compile XAML.
+`csc`   - csc.exe compiler; the fastest compiler available. It is not suitable for WPF scripts as csc.exe cannot compile XAML.
           The compilation is performed in the separate child process build.exe which is somewhat equivalent of VBCSCompiler.exe (build server) from .NET toolset. It requires .NET SDK to be installed on the target system.
           CS-Script communicates with build.exe build server via socket (default port 17001). You can control port value via environment variable 'CSS_BUILDSERVER_CSC_PORT'
           Value `csc-inproc` will suppress spinning off an build server process and .NET csc.exe will be called directly instead. This option convenient when socket communication is undesirable for whatever reason. Though in this case all the performance benefits of `-ng:csc` will be lost and then you are better off using `-ng:dotnet` instead.
@@ -133,7 +133,7 @@ Forces compilation to be done by one of the supported .NET engines.
 ---
 
 ### `-s|-sample[:<C# version>]`
- -s:7    - prints C# 7+ sample. Otherwise it prints the default canonical 'Hello World' sample.
+ -s:7    - prints C# 7+ sample. Otherwise, it prints the default canonical 'Hello World' sample.
 (e.g. cscs -s:7 > sample.cs).
 
 ---
@@ -181,10 +181,10 @@ cscs -code "SetEnvironmentVariable(`ntp`,`notepad.exe`, EnvironmentVariableTarge
  
 The -code argument must be the last argument in the command. The only argument that is allowed after the `<script code>` is `//x`
  
-Escaping special characters sometimes can be problematic as many shells have their own techniques (e.g. PowerShell collapses two single quote characters) that may conflict with CS-Script escaping approach.This is the reason why CS-Script offers multiple escape techniques.
+Escaping special characters sometimes can be problematic as many shells have their own techniques (e.g. PowerShell collapses two single quote characters) that may conflict with CS-Script escaping approach. This is the reason why CS-Script offers multiple escape techniques.
 It can be beneficial during the troubleshooting  to use `-code:show` command that outputs the received CLI arguments and the interpreted C# code without the execution.
  
-Since command line interface does not allow some special characters they need to be escaped.
+Since command line interface does not allow some special characters, they need to be escaped.
 ```
 Escaped         Interpreted character
 -------------------------------------
@@ -204,7 +204,7 @@ Escaped         Interpreted character
 Waits for user input after the execution before exiting.
 If specified the execution will proceed with exit only after any std input is received.
 Applicable for console mode only.
-prompt - if none specified 'Press any key to continue...' will be used
+`prompt` - if none specified 'Press any key to continue...' will be used
 
 ---
 
@@ -239,7 +239,7 @@ The acceptable 'instance entry point' signatures are:
  
 Note, having any active code above entry point is acceptable though it complicates the troubleshooting if such a code contains errors. (see https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class)
  
-By default CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class closing bracket to the end. This may have an unintended effect as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases it may be undesired for just a few scenarios. For example, any class containing method extensions must be a top level static class, what conflicts with the auto-class decoration algorithm.
+By default CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class-closing bracket to the end. This may have an unintended effect, as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases, it may be undesired for just a few scenarios. For example, any class containing method extensions must be a top-level static class, what conflicts with the auto-class decoration algorithm.
  
 The solution to this problem is to allow some user code to be protected from being included into the decorated code.
 User can achieve this by placing '//css_ac_end' statement into the code. Any user code below this statement will be excluded from the decoration and stay unchanged.
@@ -373,7 +373,7 @@ The tasks are limited to installing, updating and listing the local packages.
 ```
  -nuget           - prints the list of all root packages in the repository
  -nuget:<package> - downloads and installs the latest version of the package(s). 
-                    Wild cards can be used to update multiple packages. For example '-nuget:ServiceStack*' will update all already installed ServiceStack packages.
+                    Wild cards can be used to update multiple packages. For example, '-nuget:ServiceStack*' will update all already installed ServiceStack packages.
                     You can also use the index of the package instead of its full name.
 ```
  

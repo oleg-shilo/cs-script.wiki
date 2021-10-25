@@ -1,5 +1,5 @@
 <table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
+<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
 <tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
 <tr> <td>Review/update status: </td> <td><span style="color: red;">complete</span></td> </tr>
 </table>
@@ -16,11 +16,11 @@ _**A rule of thumb is "Rely on _Caching_ and _InMemoryAssembly_ loading".**_
 
 The runtime performance of the C# scripting solution is identical to the compiled application. The truly impressive execution speed is attributed to the fact that the script at runtime is just an ordinary CLR assembly, which just happens to be compiled on-fly. 
 
-However, the compilation itself is a potential performance hit. Unfortunately, the compilation is a heavy task, initialization of the engine can bring a significant startup overhead. It is the case for both CLI and hosted script execution. And this is when caching comes to the rescue. 
+However, the compilation itself is a potential performance hit. Unfortunately, the compilation is a heavy task; initialization of the engine can bring a significant startup overhead. It is the case for both CLI and hosted script execution. And this is when caching comes to the rescue. 
 
 _**Hosted execution**_
 
-Caching in hosted execution is conceptually similar to CLI caching but rather simplistic. No cache is persisted between scripting sessions. Thus caching scope is limited to the hosting process. Thus if the script code (text) has been already loaded/executed in the current process then the script assembly from the previous execution is reused instead of compiling a new one.
+Caching in hosted execution is conceptually similar to CLI caching but rather simplistic. No cache is persisted between scripting sessions. Thus, caching scope is limited to the hosting process. Thus, if the script code (text) has been already loaded/executed in the current process then the script assembly from the previous execution is reused instead of compiling a new one.
 
 Caching is controlled via `IsCachingEnabled` property with any of `Load*` or `Compile*` methods:
 
@@ -30,7 +30,7 @@ CSScript.Evaluator
         .LoadMethod(code);
 ```
 
-Note that caching has some limitations. Thus the algorithm for checking if the script is changed since the last execution is limited to verifying the script code (text) only. Thus it needs to be used with caution. That's why caching (in hosted scenarios) is disabled by default.
+Note that caching has some limitations. Thus, the algorithm for checking if the script is changed since the last execution is limited to verifying the script code (text) only. Thus, it needs to be used with caution. That's why caching (in hosted scenarios) is disabled by default.
 
 _**CLI**_
 
@@ -44,7 +44,7 @@ However in case of very intense sometimes instead of disabling caching completel
 <br>
 * The compiled assembly file is always created. Regardless if the caching is enabled or not. Enabling caching simply enables using the previous compilation result (assembly) if it is still up to date.
 <br>
-* Location of the compiled script is deterministic and can be discovered by right-clicking the script file in explorer and selecting the corresponding option from the context menu. Alternatively the cached script location can be deducted programmatically from the script file location:
+* Location of the compiled script is deterministic and can be discovered by right-clicking the script file in explorer and selecting the corresponding option from the context menu. Alternatively, the cached script location can be deducted programmatically from the script file location:
   ```C#
   CSScript.GetCachedScriptPath("script full path");
   ```
@@ -52,7 +52,7 @@ However in case of very intense sometimes instead of disabling caching completel
 <br>
 * The cache directories also contain some extra temporary files that are needed for injecting script specific metadata into the script assembly. This metadata is used to allow script reflecting itself: [Script Reflection](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Runtime-Environment-%28script-reflection%29).
 <br>
-* Cache directory doesn't grow endlessly and it is of a fixed size. Any temp files that are no longer needed are always removed on script host exit event. Purging non-temporary but cached compiled scripts (e.g. if the source scripts do not exist any more) can be done by executing `css cache -trim` command.<br>
+* Cache directory doesn't grow endlessly and it is of a fixed size. Any temporary files that are no longer needed are always removed on script host exit event. Purging non-temporary but cached compiled scripts (e.g. if the source scripts do not exist anymore) can be done by executing `css cache -trim` command.<br>
 The script execution footprint on your system does not depend on the number of script executions but rather on the number of unique scripts present on the system and ever been executed. If it is detected that your cache is constantly growing then it needs to be reported as a defect so it can be fixed.
 <br>
 
@@ -68,10 +68,10 @@ Any script execution may be a subject to some sort of synchronization in concurr
 _Note: synchronization (concurrency control) may only be required for execution of the same script by two or more competing processes. If one process executes `script_a.cs` and another one executes `script_b.cs` then there is no need for any synchronization as the script files are different and their executions do not collide with each other._
 
 _**Hosted script code execution**_<br>
-In case of hosted execution very often it is a script code (in-memory string) that is executed not the file. Thus there is no any competition for the same resources (e.g. script file) by concurrent executions. Meaning that there is no need for any concurrency control.
+In case of hosted execution very often it is a script code (in-memory string) that is executed not the file. Thus, there is no any competition for the same resources (e.g. script file) by concurrent executions. Meaning that there is no need for any concurrency control.
 
 _**Hosted script file execution**_<br>
-In this case there is a common resource (script file). Thus script engine needs to synchronize the access to this resource with the other concurrent executions if any.
+In this case there is a common resource (script file). Thus, script engine needs to synchronize the access to this resource with the other concurrent executions if any.
 
 _**Standalone script file execution**_<br>
 In this case the execution is also based on the shared resource (script file) and concurrency control is applicable.
