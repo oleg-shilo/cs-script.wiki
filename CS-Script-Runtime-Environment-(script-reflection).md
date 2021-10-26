@@ -6,9 +6,9 @@
 
 ---
 # Objective
-The script engine is a small runtime environment and as such it has some characteristics, which may be accessed/analyzed at runtime from the script code itself (reflection). The most important aspects are the name/location of the script file itself and the compiled script assembly. While it may seem to be a trivial task in some cases, it can be challenging. For example, `Assembly.GetExecutingAssembly().Location` will always be `null` if the script is executed as _in-memory_ assembly (setting in css_config.xml). 
+The script engine is a small runtime environment and as such it has some characteristics, which may be accessed/analyzed at runtime from the script code itself (reflection). The most important aspects are the name/location of the script file itself and the compiled script assembly. While it may seem to be a trivial task in some cases, it can be challenging. For example, `Assembly.GetExecutingAssembly().Location` will always be `null` if the script is executed as _in-memory_ assembly (setting in css_config.xml).
 
-The information about location of the script can be vital for the scenarios that require deterministic knowledge about the location of the modules being executed. For example, a script running Web server may need to service static Web content located in the same directory where the script is. Thus, the Web server needs to map  the physical location to the virtual path. 
+The information about location of the script can be vital for the scenarios that require deterministic knowledge about the location of the modules being executed. For example, a script running Web server may need to service static Web content located in the same directory where the script is. Thus, the Web server needs to map  the physical location to the virtual path.
 
 Another example is a complicated custom assembly probing that needs to be done from script. In such case it's important to know the exact location of the script assembly even if it's not loaded as a memory copy.
 
@@ -31,17 +31,17 @@ static public string GetScriptName(this Assembly assembly)
 ...
 string scriptFile = Assembly.GetExecutingAssembly().GetScriptName();
 ```
-The second approach is more accurate as you can use it when you host the script engine in your application and potentially multiple scripts can be executed during the session. 
+The second approach is more accurate as you can use it when you host the script engine in your application and potentially multiple scripts can be executed during the session.
 
 Note: CS-Script always injects AssemblyDescriptionAttibute with the path of the script providing the all conditions below are met:
- 
+
 1. `Settins.InjectScriptAssemblyAttribute` is set to `true`. _This is the default configuration._
 2. The engine is configured to use the embedded CodeProvider. _This is the default configuration._
-3. If a custom CodeProvider is enabled (`Settings.UseAlternativeCompiler != ""`) and the script syntax is C# (file has '.cs' file extension). 
+3. If a custom CodeProvider is enabled (`Settings.UseAlternativeCompiler != ""`) and the script syntax is C# (file has '.cs' file extension).
 
 
 ## Location of script assembly file
-The simplest way of finding the file name of the script being executed is by querying environment variable `EntryScriptAssembly`; 
+The simplest way of finding the file name of the script being executed is by querying environment variable `EntryScriptAssembly`;
 ```C#
 string asmFile = Environment.GetEnvironmentVariable("EntryScriptAssembly");
 ```
@@ -51,8 +51,8 @@ string asmFile = Environment.GetEnvironmentVariable("location:" + Assembly.GetEx
 ```
 ## Information about script engine
 The script engine always set some environment variables at startup:
-* `CSScriptRuntime` - version of the script engine.  
-* `CSScriptRuntimeLocation` - location of the script engine. 
+* `CSScriptRuntime` - version of the script engine.
+* `CSScriptRuntimeLocation` - location of the script engine.
 * `css_nuget` - location of the NuGet packages scripts can load/reference (applicable only for Windows)
 * `cscs_exe_dir`            - script engine directory
 ***

@@ -23,7 +23,7 @@ Usage: cscs <switch 1> <switch 2> <file> [params] [//x]
 Displays either generic or command specific help info.
 ```
    <command> - one of the supported CLI commands
-   <scope>    
+   <scope>
          `cli`    - print documentation for all CLI commands
          `syntax` - print the complete documentation for scripting syntax
          `md`     - print the documentation in GitHub markdown format
@@ -110,19 +110,19 @@ Passes compiler options directly to the language compiler.
 
 ### `-ng|-engine:<csc:dotnet>]`
 Forces compilation to be done by one of the supported .NET engines.
-  
+
 `dotnet` - dotnet.exe compiler; this is the most versatile compilation engine though it does have a startup overhead when running the script for the first time. It requires .NET SDK to be installed on the target system.
-  
+
 `csc`   - csc.exe compiler; the fastest compiler available. It is not suitable for WPF scripts as csc.exe cannot compile XAML.
           The compilation is performed in the separate child process build.exe which is somewhat equivalent of VBCSCompiler.exe (build server) from .NET toolset. It requires .NET SDK to be installed on the target system.
           CS-Script communicates with build.exe build server via socket (default port 17001). You can control port value via environment variable 'CSS_BUILDSERVER_CSC_PORT'
           Value `csc-inproc` will suppress spinning off an build server process and .NET csc.exe will be called directly instead. This option convenient when socket communication is undesirable for whatever reason. Though in this case all the performance benefits of `-ng:csc` will be lost and then you are better off using `-ng:dotnet` instead.
-  
+
 `roslyn` - Microsoft.CodeAnalysis.CSharp.Scripting.dll compiler; this is the most portable compilation engine. It does not require .NET SDK being installed. Though it does have limitations (see documentation).
            The compilation is performed in the separate child process cscs (another instance of script engine) which is somewhat equivalent of VBCSCompiler.exe (build server) from .NET toolset.
            CS-Script communicates with cscs build server via socket (default port 17002). You can control port value via environment variable 'CSS_BUILDSERVER_ROSLYN_PORT'
            Value `roslyn-inproc` will suppress spinning off an external process and Roslyn compiler will be hosted in the original process of script engine instead. This option convenient when socket communication is undesirable for whatever reason. Though in this case performance will be affected on the first run of the script.
-  
+
 ```
 (e.g. cscs -engine:dotnet sample.cs
       cscs -ng:csc sample.cs)
@@ -154,11 +154,11 @@ wpf             WPF script application
 wpf-cm          Caliburn.Micro based WPF script application
 toplevel|top    Top-level class script application with no entry point
                 (available on C# 9 only)
- 
+
 Legacy templates:
 auto            Auto-class (classless) script application; use 'toplevel' instead
 freestyle       Free style (no entry point) script application; use 'toplevel' instead
- 
+
 Examples:
     cscs -new script
     cscs -new:toplevel script.cs
@@ -172,30 +172,30 @@ Examples:
 ### `-code[:show] <script code>`
 Executes script code directly without using a script file.
 Sample:
- 
+
 ```
 cscs -code "Console.WriteLine(Environment.UserDomainName);#nConsole.WriteLine(#''%USERNAME%#'');"
 cscs -code "using System.Linq;#nSystem.Diagnostics.Process.GetProcessesByName(''notepad'').ToList().ForEach(x => x.Kill());"
 cscs -code "SetEnvironmentVariable(`ntp`,`notepad.exe`, EnvironmentVariableTarget.Machine)"
 ```
- 
+
 The -code argument must be the last argument in the command. The only argument that is allowed after the `<script code>` is `//x`
- 
+
 Escaping special characters sometimes can be problematic as many shells have their own techniques (e.g. PowerShell collapses two single quote characters) that may conflict with CS-Script escaping approach. This is the reason why CS-Script offers multiple escape techniques.
 It can be beneficial during the troubleshooting  to use `-code:show` command that outputs the received CLI arguments and the interpreted C# code without the execution.
- 
+
 Since command line interface does not allow some special characters, they need to be escaped.
 ```
 Escaped         Interpreted character
 -------------------------------------
 #n        ->    <\n>
 #r        ->    <\r>
-#''       ->    "   
-''        ->    "   
-#``       ->    "   
+#''       ->    "
+''        ->    "
+#``       ->    "
 `n        ->    <\n>
 `r        ->    <\r>
-``        ->    "   
+``        ->    "
 ```
 
 ---
@@ -217,30 +217,30 @@ Legacy command: executes scripts without class definition. Use top-level stateme
  -ac:2   - same as '-ac:1' and '-ac'
  -ac:out - prints auto-class decoration for a given script file. The argument must be followed by the path to script file.
 ```
- 
+
 Automatically generates 'static entry point' class if the script doesn't define any.
- 
+
 ```
     using System;
- 
+
     void Main()
     {
         Console.WriteLine("Hello World!";
     }
- 
+
 ```
 Using an alternative 'instance entry point' is even more convenient (and reliable).
 The acceptable 'instance entry point' signatures are:
- 
+
     void main()
     void main(string[] args)
     int main()
     int main(string[] args)
- 
+
 Note, having any active code above entry point is acceptable though it complicates the troubleshooting if such a code contains errors. (see https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class)
- 
+
 By default CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class-closing bracket to the end. This may have an unintended effect, as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases, it may be undesired for just a few scenarios. For example, any class containing method extensions must be a top-level static class, what conflicts with the auto-class decoration algorithm.
- 
+
 The solution to this problem is to allow some user code to be protected from being included into the decorated code.
 User can achieve this by placing '//css_ac_end' statement into the code. Any user code below this statement will be excluded from the decoration and stay unchanged.
 
@@ -274,7 +274,7 @@ Prints runtime information during the script execution.
 Prints script loading performance information during the script execution.
 
 ### `-speed`
-Prints script initialization/compilation time information of the .NET compiler. 
+Prints script initialization/compilation time information of the .NET compiler.
 It is a convenient way of testing performance of the .NET distribution.
 
 ### `-server[:<start|stop|restart|add|remove|ping>]`
@@ -324,7 +324,7 @@ Performs various CS-Script config operations
  -config:set:name=del:value - updates the current config value content by removing all occurrences of the specified value.
  -config:<file>             - uses custom config file
 ```
- 
+
 Note: The property name in -config:set and -config:set is case insensitive and can also contain '_' as a token separator that is ignored during property lookup.
 ```
 (e.g. cscs -config:none sample.cs
@@ -361,7 +361,7 @@ There is a special reserved word 'nodefault' to be used as a file name. It instr
 Location of the alternative/custom code provider assembly.
 Alias - pvdr:<file>
 If set it forces script engine to use an alternative code compiler.
- 
+
 C#7 support is implemented via Roslyn based provider: '-pvdr:CSSRoslynProvider.dll'.If the switch is not specified CSSRoslynProvider.dll file will be use as a code provider if it is found in the same folder where the script engine is. Automatic CSSRoslynProvider.dll loading can be disabled with special 'none' argument: -pvdr:none.
 (see https://www.cs-script.net/cs-script/help-legacy/help/non_cs_compilers.html)
 
@@ -369,14 +369,14 @@ C#7 support is implemented via Roslyn based provider: '-pvdr:CSSRoslynProvider.d
 Installs new or updates existing NuGet package.
 This command allows light management of the NuGet packages in the CS-Script local package repository (%PROGRAMDATA%\CS-Script\nuget).
 The tasks are limited to installing, updating and listing the local packages.
- 
+
 ```
  -nuget           - prints the list of all root packages in the repository
- -nuget:<package> - downloads and installs the latest version of the package(s). 
+ -nuget:<package> - downloads and installs the latest version of the package(s).
                     Wild cards can be used to update multiple packages. For example, '-nuget:ServiceStack*' will update all already installed ServiceStack packages.
                     You can also use the index of the package instead of its full name.
 ```
- 
+
 Installing packages this way is an alternative to have '//css_nuget -force ...' directive in the script code as it may be more convenient for the user to update packages manually instead of having them updated on every script execution/recompilation.
 
 ### `-syntax`
@@ -384,5 +384,3 @@ Prints documentation for CS-Script specific C# syntax.
 
 ### `-commands|-cmd`
 Prints list of supported commands (arguments).
-
-

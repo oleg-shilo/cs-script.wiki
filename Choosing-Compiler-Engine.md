@@ -132,11 +132,11 @@ CSScript.Evaluator
 
 ### Pros and Cons
 
-#### DotNet 
+#### DotNet
 
 _Pros_
 
-- It is the most flexible engine. It is tunneling the script compilation to the .NET _builder_ `dotnet.exe` meaning that the script can be defined the same way as any application type supported by .NET 5 and higher (e.g.5). It can even be a WPF application implemented as a script. 
+- It is the most flexible engine. It is tunneling the script compilation to the .NET _builder_ `dotnet.exe` meaning that the script can be defined the same way as any application type supported by .NET 5 and higher (e.g.5). It can even be a WPF application implemented as a script.
 
 _Cons_
 
@@ -169,5 +169,5 @@ _Pros_
 _Cons_
 
 - Cannot reference Nuget packages.
-- Requires special considerations when importing other scripts into the master script as they are simply merged together. This may lead to the collisions of the `using <namespace>;` statements.  
+- Requires special considerations when importing other scripts into the master script as they are simply merged together. This may lead to the collisions of the `using <namespace>;` statements.
 - Declaring namespaces is prohibited by the underlying Roslyn compiler.

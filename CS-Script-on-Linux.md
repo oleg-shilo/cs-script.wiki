@@ -15,14 +15,14 @@ _CS-Script requires .NET 5 or higher.<br>Note that since .NET 5 is hosted on the
 ### Package installation (Ubuntu)
 
 - The GitHub repository hosts the universal package compatible with any Ubuntu distro. It can be installed with the shell command like this one (e.g. v4.1.0.0).
-  
+
     ```
     repo=https://github.com/oleg-shilo/cs-script/releases/download/v4.1.0.0/; file=cs-script_4.1-0.deb; rm $file; wget $repo$file; sudo dpkg -i $file
     ```
 
   Each [release page](https://github.com/oleg-shilo/cs-script/releases) contains the release description with the corresponding command text that you can simply copy and execute in terminal.
 
-- Alternatively, you can download the latest package (_cs-script&lt;max-ver&gt;.deb_) from [releases page](https://github.com/oleg-shilo/cs-script/releases).<br> 
+- Alternatively, you can download the latest package (_cs-script&lt;max-ver&gt;.deb_) from [releases page](https://github.com/oleg-shilo/cs-script/releases).<br>
   Install the package either by double-clicking the _.deb_ file or with<br>`'sodo dpkg -i cs-script_*.deb'`.
 
 ### Manual installation

@@ -17,7 +17,7 @@ The idea was very clean and simple: release lifecycle of tools (SDK), runtime (C
 
 The biggest impact was the release of C# 6 (2015) that signified dramatic syntactic improvements over previous versions. The problem was that MS has stopped distributing new syntax compilers with .NET and only included them with the only IDE (Visual Studio).
 
-This has fundamentally complicated integrating C# 6 and higher syntax with any solution that uses dynamic code execution. CS-Script has solved this problem. But the solution was not elegant nor even convenient. For CLI Roslyn package was embedded in the solution distro. And for the hosted scenarios (class library) CS-Script users had to import Roslyn NuGet package. Without all these tricks CS-Script could only facilitate script execution for the syntax of C# 5 and below as it was the only syntax supported by .NET runtime out of the box.  
+This has fundamentally complicated integrating C# 6 and higher syntax with any solution that uses dynamic code execution. CS-Script has solved this problem. But the solution was not elegant nor even convenient. For CLI Roslyn package was embedded in the solution distro. And for the hosted scenarios (class library) CS-Script users had to import Roslyn NuGet package. Without all these tricks CS-Script could only facilitate script execution for the syntax of C# 5 and below as it was the only syntax supported by .NET runtime out of the box.
 
 Fortunately in 2014 an alternative .NET effort has started - .NET Core. And with .NET Core, the old model of bundling the runtime with the compiling services has been resurrected. CS-Script has made the matching move and has been additionally released in the CS-Script.Core flavor.
 
@@ -49,13 +49,13 @@ The development of a new converged codebase will allow CS-Script to lose some we
   - Settings.DoCleanupAfterNumberOfRuns
 - No automatic elevation via arg '-elevate'. Elevation must be done via shell.
 - . . .
-  
+
 But the most significant interface change is that [CSScript.Native](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#csscriptnative) will no longer be available and you will have to use _CSScript.Evaluator_ instead. This move is consistent with the message of promoting the _CSScript.Evaluator_ is the only long term interface that is by far more beneficial than old fashioned _CSScript.Native_.
 
 _CSScript.Evaluator_ is now more than 2 years old and it is mature enough to replace the old interface.
 
 Of course, this can impact your products/solutions. And if you do not care about C# syntax higher than C#5 you can still use the latest release of CS-Script that targets .NET FX. Otherwise, you are much better off switching to _CSScript.Evaluator_ interface of CS-Script for .NET 5.
 
-**IMPORTANT: Please make no mistake of assuming that dropping decommissioning CS-Script direct support for .NET FX is a pure CS-Script decision. It's not. Simply if the whole .NET movement decided to drop .NET FX and focus on a more beneficial development direction, the CS-Script has no choice but to follow the move. Which is a very beneficial move anyway.**  
+**IMPORTANT: Please make no mistake of assuming that dropping decommissioning CS-Script direct support for .NET FX is a pure CS-Script decision. It's not. Simply if the whole .NET movement decided to drop .NET FX and focus on a more beneficial development direction, the CS-Script has no choice but to follow the move. Which is a very beneficial move anyway.**
 
-The majority of development for .NET 5 is done and the most impactful side-effect of relying on Roslyn compilers (performance) has been already fully addressed. The further release candidates will become available ~Jan 2021.  
+The majority of development for .NET 5 is done and the most impactful side-effect of relying on Roslyn compilers (performance) has been already fully addressed. The further release candidates will become available ~Jan 2021.

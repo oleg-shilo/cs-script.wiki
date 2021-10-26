@@ -7,13 +7,13 @@
 ---
 # Hosting control
 
-When it comes to controlling what hosting runtime is to be used for the script execution it can be tricky. The script launcher (engine) is a managed application and as such it will adhere to the CLR version it was compiled against. 
+When it comes to controlling what hosting runtime is to be used for the script execution it can be tricky. The script launcher (engine) is a managed application and as such it will adhere to the CLR version it was compiled against.
 
 You may also consider creating your own surrogate host compiled for your CPU type. It is in fact incredibly simple:
 
 ```C#
 using System;
- 
+
 class CSScript86
 {
     [STAThread]

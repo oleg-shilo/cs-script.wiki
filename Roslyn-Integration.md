@@ -11,7 +11,7 @@ Adding CS-Script engine and Roslyn integration to the application.
 
 Add package (.NET Core)
 ```
-dotnet add package CS-Script.Core 
+dotnet add package CS-Script.Core
 ```
 Get package (.NET)
 ```
@@ -19,9 +19,9 @@ Install-Package CS-Script.lib.Roslyn
 ```
 Executing the scripts. Selecting the engine is an optional step that is only required for _.NET (full)_ but not for _.NET Core_:
 ```C#
-// Next line isn't needed on .NET Core as Roslyn is the only engine available for it. 
-CSScript.EvaluatorConfig.Engine = EvaluatorEngine.Roslyn; 
-                
+// Next line isn't needed on .NET Core as Roslyn is the only engine available for it.
+CSScript.EvaluatorConfig.Engine = EvaluatorEngine.Roslyn;
+
 dynamic script = CSScript.Evaluator
                          .LoadCode(@"using System;
                                      public class Script
@@ -39,7 +39,7 @@ Debugging scripts is now possible for both .NET and .NET Core runtimes. You can 
 
 ```C#
 CSScript.EvaluatorConfig.DebugBuild = true;
-                
+
 var product = CSScript.Evaluator
                       .CreateDelegate<int>(@"int Product(int a, int b)
                                              {

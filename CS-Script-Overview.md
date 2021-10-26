@@ -71,7 +71,7 @@ You can find all the details about CLI script execution for the older versions i
 
 The default _CS-Script_ distribution includes various components that make scripting experience comfortable and yet it in many cases a single script engine file is sufficient for the scripting execution.
 
-The most convenient way of installing CS-Script is to get it from [Chocolaty](https://chocolatey.org/) (Windows equivalent of Linux _apt-get_). And you can install CS-Script Debian package on Linux by following the setup instructions from the release page  
+The most convenient way of installing CS-Script is to get it from [Chocolaty](https://chocolatey.org/) (Windows equivalent of Linux _apt-get_). And you can install CS-Script Debian package on Linux by following the setup instructions from the release page
 
 
 ## Hosted script execution
@@ -132,5 +132,3 @@ ICalc script = CSScript.Evaluator
 
 int result = script.Sum(1, 2);
 ```
-
-

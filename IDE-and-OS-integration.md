@@ -9,13 +9,13 @@
 
 Interactive environments are an essential part of any software development platform. The majority of scripting solutions come with a simple REPL included. While more complex richer IDEs are usually developed by third parties.
 
-Instead of developing its own REPL CS-Script makes a strong emphasis on a dedicated rich IDE. The choice of IDE instead of REPL is a recognition of the fact that the complexity of the production level scripting is by far higher than the 'educational' by nature use-case of REPL. Thus, an industry-standard IDE is a more appropriate choice. 
+Instead of developing its own REPL CS-Script makes a strong emphasis on a dedicated rich IDE. The choice of IDE instead of REPL is a recognition of the fact that the complexity of the production level scripting is by far higher than the 'educational' by nature use-case of REPL. Thus, an industry-standard IDE is a more appropriate choice.
 
 When developing stand-alone scripts you have two IDEs to choose from:
 
 <u>**Visual Studio**</u>
 
-CS-Script integration with Visual studio comes in two forms. 
+CS-Script integration with Visual studio comes in two forms.
 
 _Shell extensions (Windows only)_
 
@@ -27,7 +27,7 @@ choco install shell-x
 
 And then configure it to handle *.cs files by copying the content of the `<CS-Scrip>\lib\ShellExtensions\Template` folder to the `C:\Users\<user>\AppData\Roaming\shell-x\cs\01.CS-Script`folder. This will create `CS-Script` menu item in your explorer when you right-click any *.cs file.
 
-![image](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/shell_ext.png) 
+![image](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/shell_ext.png)
 
 - _[Shell-X](https://github.com/oleg-shilo/shell-x) was a part of CS-Script installation for quite some time but now it is an individual product for generic Windows Explorer extensions._
 
@@ -36,17 +36,17 @@ The script file will not be just loaded in VS but the appropriate project infras
 _Visual Studio 'CS-Script Tools' extension_
 
 This extension delivers the same experience as provided by shell extensions but without leaving Visual Studio.
-See [Visual Studio Gallery page](https://marketplace.visualstudio.com/items?itemName=OlegShilo.CS-ScriptToolsVS2017) for more details. 
+See [Visual Studio Gallery page](https://marketplace.visualstudio.com/items?itemName=OlegShilo.CS-ScriptToolsVS2017) for more details.
 
 <u>**Notepad++**</u>
 
-While arguably nothing can compete with the power of Visual Studio in many cases the 'peoples editor' Notepad++ is a more attractive and practical alternative. 
+While arguably nothing can compete with the power of Visual Studio in many cases the 'peoples editor' Notepad++ is a more attractive and practical alternative.
 
-CS-Script products family include a powerful '[CS-Script (IntelliSense)](http://csscriptnpp.codeplex.com/)' Notepad++ plugin. While editing (with true IntelliSense), executing and even debugging the scripts you can also benefit from the lightning-fast nature and rich functionality of Notepad++. 
+CS-Script products family include a powerful '[CS-Script (IntelliSense)](http://csscriptnpp.codeplex.com/)' Notepad++ plugin. While editing (with true IntelliSense), executing and even debugging the scripts you can also benefit from the lightning-fast nature and rich functionality of Notepad++.
 
 The plugin also offers an interesting deployment opportunity. It includes a copy of the CS-Script engine thus the only thing you need to work with CS-Script C# scripts on any Windows with .NET (v4.0{"+"}) installed is a copy of Notepad++ with this plugin enabled. The plugin also allows you to package your scripts so they can be brought and executed on other systems without the need for CS-Script to be installed.
 
-The plugin home page contains plenty of details about the product but to put it simply "the plugin brings true VS experiences in Notepad". 
+The plugin home page contains plenty of details about the product but to put it simply "the plugin brings true VS experiences in Notepad".
 
 <u>_Project support_</u>:
 
@@ -58,6 +58,6 @@ The plugin home page contains plenty of details about the product but to put it 
 
 <u>**Sublime Text 3**</u>
 
-Another great and lightweight option is the [CS-Script extension for _Sublime Text_ editor](https://github.com/oleg-shilo/cs-script-sublime). The user experience is very similar to _Notepad++_: 
+Another great and lightweight option is the [CS-Script extension for _Sublime Text_ editor](https://github.com/oleg-shilo/cs-script-sublime). The user experience is very similar to _Notepad++_:
 
 ![](https://github.com/oleg-shilo/cs-script-sublime/blob/master/images/main_image.gif)

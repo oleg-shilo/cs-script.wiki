@@ -27,9 +27,9 @@ At this site you will find:
 
 * This very website (GitHub Wiki) is the best place to search for the latest documentation. Particularly regarding the hosted script execution as it is the most dynamic and actively changing part of the CS-Script interface/functionality. This is where you can find the most concise information about the mainstream features of CS-Script. It is also the place where you can ask the questions, make feature requests and report defects.
 
-* The all released packages (including NuGet) contain CSScriptLib.chm file, which is an offline documentation for the CSScriptLib.dll assembly. This is the assembly that you need to uses if you need to host CS-Script engine in your application. While it is a true API (not user manual) documentation, it is full of code samples that can be extremely useful during the development. This documentation is a SandCastle compiled version of the API XML documentation (CSCSriptLib.xml). Thus, it is also immediately and fully available via your IDE like VSCode or Visual Studio.  
+* The all released packages (including NuGet) contain CSScriptLib.chm file, which is an offline documentation for the CSScriptLib.dll assembly. This is the assembly that you need to uses if you need to host CS-Script engine in your application. While it is a true API (not user manual) documentation, it is full of code samples that can be extremely useful during the development. This documentation is a SandCastle compiled version of the API XML documentation (CSCSriptLib.xml). Thus, it is also immediately and fully available via your IDE like VSCode or Visual Studio.
 
-* The easiest way to access the most versatile form of documentation for CS-Script CLI is the help output of the script engine itself (cscs.exe or css.exe). Just execute it with the `-?` or `-help` argument and it will print the whole help document. 
+* The easiest way to access the most versatile form of documentation for CS-Script CLI is the help output of the script engine itself (cscs.exe or css.exe). Just execute it with the `-?` or `-help` argument and it will print the whole help document.
 
 * It is recommended (but not required) that you use an IDE when working with CS-Script.
   * _**Windows**_
@@ -37,7 +37,7 @@ At this site you will find:
 
   * _**Linux/Windows**_
     You can either load the existing script into it with `css -vscode .\script.cs` or [create a new script](https://user-images.githubusercontent.com/16729806/108838856-53b3e500-7628-11eb-8979-9b464484afec.gif) within the IDE if you install the [CS-Script extension](https://marketplace.visualstudio.com/items?itemName=oleg-shilo.cs-script).
-    Alternatively, you can open the file in VSCode with its own CLI command: `code .\script.cs`. 
+    Alternatively, you can open the file in VSCode with its own CLI command: `code .\script.cs`.
 
 ## Overview
 
@@ -49,7 +49,7 @@ CLI can be installed from Choco (or [Releases](https://github.com/oleg-shilo/cs-
 
 Hosting samples can be found [here](https://github.com/oleg-shilo/cs-script.core/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs).
 
-#### CS-Script CLI 
+#### CS-Script CLI
 
 Documentation: [CLI](CLI-Script-Execution.md), [CLI User-guide](CLI---User-Guide.md)
 
@@ -137,14 +137,14 @@ repo=https://github.com/oleg-shilo/cs-script.core/releases/download/v2.0.0.0/; f
 ```
 _**Windows (choco)**_
 ```
-choco install cs-script 
+choco install cs-script
 ```
-Read more on Chocolatey and how to enable it on your version of windows here: https://chocolatey.org/ 
+Read more on Chocolatey and how to enable it on your version of windows here: https://chocolatey.org/
 
 _**Manual**_
 Just unpack the corresponding 7z file from [Releases](https://github.com/oleg-shilo/cs-script/releases) page and start using the script engine executable `cscs`.
 
-If you prefer you can build a shim exe `css` for an easy launch of the script engine process: 
+If you prefer you can build a shim exe `css` for an easy launch of the script engine process:
 ```
 cscs -self-exe
 ```
@@ -152,13 +152,11 @@ The same shim/symbolic link is created if you are installing the CS-Script as a 
 
 #### NuGet Package (class library)
 
-You can  host script engine in any .NET application. 
+You can  host script engine in any .NET application.
 
 You can use Visual Studio console application project and [NuGet package](https://www.nuget.org/packages/CS-Script/) as the starting point.
 
 ```
 PM> Install-Package CS-Script
 ```
-The hosting samples can be found here: https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs 
-
- 
+The hosting samples can be found here: https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs

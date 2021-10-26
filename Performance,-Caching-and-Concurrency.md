@@ -5,18 +5,18 @@
 </table>
 
 ---
-C# code executed with CS-Script can be extremely performant. However certain execution scenarios can lead to situations when the benefits of compiled execution, offered by CS-Script, are diminished. 
+C# code executed with CS-Script can be extremely performant. However certain execution scenarios can lead to situations when the benefits of compiled execution, offered by CS-Script, are diminished.
 
-The next two sections explain the internals of the script execution and also provide guidance on how to choose the best most optimized and most maintainable execution model.  
+The next two sections explain the internals of the script execution and also provide guidance on how to choose the best most optimized and most maintainable execution model.
 
-_**A rule of thumb is "Rely on _Caching_ and _InMemoryAssembly_ loading".**_ 
-   
+_**A rule of thumb is "Rely on _Caching_ and _InMemoryAssembly_ loading".**_
+
 
 # Caching
 
-The runtime performance of the C# scripting solution is identical to the compiled application. The truly impressive execution speed is attributed to the fact that the script at runtime is just an ordinary CLR assembly, which just happens to be compiled on-fly. 
+The runtime performance of the C# scripting solution is identical to the compiled application. The truly impressive execution speed is attributed to the fact that the script at runtime is just an ordinary CLR assembly, which just happens to be compiled on-fly.
 
-However, the compilation itself is a potential performance hit. Unfortunately, the compilation is a heavy task; initialization of the engine can bring a significant startup overhead. It is the case for both CLI and hosted script execution. And this is when caching comes to the rescue. 
+However, the compilation itself is a potential performance hit. Unfortunately, the compilation is a heavy task; initialization of the engine can bring a significant startup overhead. It is the case for both CLI and hosted script execution. And this is when caching comes to the rescue.
 
 _**Hosted execution**_
 
@@ -77,7 +77,7 @@ _**Standalone script file execution**_<br>
 In this case the execution is also based on the shared resource (script file) and concurrency control is applicable.
 
 
-The most critical stage of script execution is "Compilation" and it typically needs to be atomic and synchronized system wide. During this stage script engine compiles the script into assembly and any attempts to compile the same assembly at the same time will lead the error of the underlying compiler engine caused by the file locking (unless compilation attempts are synchronized). 
+The most critical stage of script execution is "Compilation" and it typically needs to be atomic and synchronized system wide. During this stage script engine compiles the script into assembly and any attempts to compile the same assembly at the same time will lead the error of the underlying compiler engine caused by the file locking (unless compilation attempts are synchronized).
 
 In order to avoid this CS-Script uses global synchronization objects, which are used to by the competing engine instances for detecting when it is OK to do the compilation. Simply put, the script engine says "I am busy compiling this script. If you want to compile it too, wait until I am done.". Using caching (section above) dramatically decreases any possibility for an access collision by avoiding unnecessary compilations.
 
@@ -94,8 +94,8 @@ Getting `InMemoryAssembly` value
 PS C:\Users\user>css -config:get:inmemoryassembly
 InMemoryAssembly: True
 ```
- 
-Setting `InMemoryAssembly` value 
+
+Setting `InMemoryAssembly` value
 ```txt
 PS C:\Users\user> sudo css -config:set:inmemoryassembly=true
 set: InMemoryAssembly: True

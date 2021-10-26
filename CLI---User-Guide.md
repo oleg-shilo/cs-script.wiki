@@ -10,7 +10,7 @@
 As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful for environments like Linux, where working from terminal is a predominate development approach.
 
 CS-Script deployment model is based on two distinctive distribution approaches:
-* __*Manual*__ 
+* __*Manual*__
 
   Applicable for Windows, Linux, Mac. Basically it is an XCopy approach when you can bring on the target system CS-Script binaries that you need. Typically, it is the script engine executables and some dependency assemblies. All the required files are can be found on the [Releases page](https://github.com/oleg-shilo/cs-script/releases) in the `cs-script.win.v*.7z` or `cs-script.linux.v*.7z` files.
   <br>
@@ -18,12 +18,12 @@ CS-Script deployment model is based on two distinctive distribution approaches:
 * __*Automated*__
 
   You can use either an automated deployment on Windows (Choco) or a simple terminal command on Linux. The details can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#installing-cs-script).
-  
+
 ## Quick Start
 
 #### _Creating and executing sample script_
 
-  * `css -new sample.cs` - creates a sample _sample.cs_ script file. 
+  * `css -new sample.cs` - creates a sample _sample.cs_ script file.
   * `css sample.cs` - execute _sample.cs_ script
 
 Note, the content of the sample file may vary depending on the CS-Script version). Thus, in the sample below an older version of the script engine uses `-s` ("print sample") command to generate the scripts.
@@ -43,7 +43,7 @@ class Script
         MessageBox.Show("Just a test!");
     }
 }
-```  
+```
 
   ![](res/sample.gif)
 
@@ -58,7 +58,7 @@ class Script
   - `//css_inc *` - [include/import another script](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_include)
   - `//css_nuget *` - [reference nuget package](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_include)
 
-- When referencing external files with `//css_` directives (e.g. `//css_inc`) it is important to be aware about the way CS-Script resolves relative paths. 
+- When referencing external files with `//css_` directives (e.g. `//css_inc`) it is important to be aware about the way CS-Script resolves relative paths.
 
   If a relative file path is specified with a single-dot prefix it will be automatically converted into an absolute
 path with respect to the location of the file containing the directive being resolved. Otherwise, it will be resolved with respect to the process _current directory_.
@@ -66,7 +66,7 @@ path with respect to the location of the file containing the directive being res
    If for whatever reason it is preferred to always resolve path expression with respect to the parent script location you can configure the script engine to do it with the following command:
    ```
    css -config:set:ResolveRelativeFromParentScriptLocation=true
-   ```  
+   ```
 
 - With the `-pc` switch you can define a _[precompiler script](https://www.cs-script.net/cs-script/help-legacy/precompilers.html)_ that allows pre-processing the primary script content prior its execution. Precompilation allows achieving pretty advanced functionality usually available in some advanced AOP framework. For example code decoration, macros unfolding etc.
 
@@ -77,12 +77,12 @@ path with respect to the location of the file containing the directive being res
 - On Windows/.NET you can pass `//x` as the very last argument of the script and this will trigger a _Debug.Assert_ on entering the script code. This way you can attach system wide debugger and debug the script:
   ```
   css print.cs "Hello World!" //x
-  ``` 
+  ```
 
 ## Command Line Interface
 _Note, this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with `cscs -?` command. You can also access its latest copy [here](https://github.com/oleg-shilo/cs-script/blob/master/help.txt)._
 
-Below are only a few cod commands samples: 
+Below are only a few cod commands samples:
 
 ----
 
@@ -96,27 +96,27 @@ Description: Prints full information about the current CS-Script environment.
 
 ----
 
-#### Command: _**"commands"**_ 
+#### Command: _**"commands"**_
 
-_Syntax:_ `css -cmd` 
+_Syntax:_ `css -cmd`
 
 _Description:_ Prints list of supported commands (arguments).
 
-_Syntax:_ `css -cmd ?` 
+_Syntax:_ `css -cmd ?`
 
 _Description:_ Prints description of an individual command.
 
 ![](res/cmd.gif)
 
 ----
-#### Command: _**"build executable - EXE"**_ 
+#### Command: _**"build executable - EXE"**_
 _Syntax:_ `css -e <script_file>`
 
 Description: Compiles script into an application executable.
 
 ![](res/exe.gif)
 
-#### Command: _**"build class library - DLL"**_ 
+#### Command: _**"build class library - DLL"**_
 _Syntax:_ `css -cd <script_file>`
 
 Description: Compiles script into a class library assembly.
@@ -125,10 +125,10 @@ Description: Compiles script into a class library assembly.
 
 
 ----
-#### Command: _**"compiler options"**_ 
+#### Command: _**"compiler options"**_
 _Syntax:_ `css -co:<options> <script_file>`
 
-_Description:_ Passes user specified options into C# compiler. 
+_Description:_ Passes user specified options into C# compiler.
 
 The sample below demonstrates how to compile unsafe code. Any unsafe code requires passing `/unsafe` parameter to the C# compiler:
 
@@ -212,7 +212,7 @@ Script:  D:\dev\sample.cs
 
 ---
 
-#### Command: _**"pre-compiler"**_ 
+#### Command: _**"pre-compiler"**_
 _Syntax:_ `cscs -pc:<precompiler_file> <script_file>`
 
 _Description:_ Specifies custom precompiler. This can be either script or assembly an file.
@@ -221,8 +221,8 @@ _Description:_ Specifies custom precompiler. This can be either script or assemb
 ```
 -pc           - If no file specified it prints the code template for the custom precompiler.
 -pc:print     - Prints the code template for the custom precompiler.
--pc:nodefault - Prevents loading any built-in precompilers. 
-                (E.g. The one for removing shebang before the execution. Auto-class precompiler 
+-pc:nodefault - Prevents loading any built-in precompilers.
+                (E.g. The one for removing shebang before the execution. Auto-class precompiler
                 - classless script decorator)
 -pc:<file 1>[,<file N>]
               - Precompiles the script with the specified precompiler(s).
@@ -250,4 +250,4 @@ class Script
     }
 }
 ```
-![](res/pre.gif) 
+![](res/pre.gif)

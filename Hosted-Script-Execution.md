@@ -6,7 +6,7 @@
 
 ---
 
-_Further reading:_ 
+_Further reading:_
 * _[[Choosing Compiler Engine|Choosing Compiler Engine]]_
 * _[Script Hosting Guideline](https://www.cs-script.net/cs-script/help-legacy/root/indexGuideline.html)_
 
@@ -52,7 +52,7 @@ dynamic script = CSScript.Evaluator
                                        {
                                            return a * b;
                                        }");
-    
+
 int result = script.Product(3, 2);
 ```
 
@@ -70,7 +70,7 @@ CSScript.RoslynEvaluator.LoadMethod(...
 CSScript.CodeDomEvaluator.LoadMethod(...
 ```
 
-You may want to choose one or another engine depending on scripting scenario. In most of the cases `Roslyn` engine (default) is a good choice as it does not require any other dependencies on the hosting OS except .NET 5 runtime. Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).  
+You may want to choose one or another engine depending on scripting scenario. In most of the cases `Roslyn` engine (default) is a good choice as it does not require any other dependencies on the hosting OS except .NET 5 runtime. Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).
 
 Every time a `CSScript.*Evaluator` property is accessed a new instance of the corresponding evaluator is created and returned to the caller. Though this can be changed by re-configuring the evaluator access type to return the reference to the global evaluator object:
 
@@ -160,7 +160,7 @@ In the code above ```CreateDelegate``` returns ```MethodDelegate<T>```, which is
 public delegate T MethodDelegate<T>(params object[] parameters);
 ```
 
-Note, when using `CreateDelegate`, CLR cannot distinguish between arguments of type "params object[]" and any other array (e.g. string[]). You may need to do one extra step to pass array args. You will need to wrap them as an object array:  
+Note, when using `CreateDelegate`, CLR cannot distinguish between arguments of type "params object[]" and any other array (e.g. string[]). You may need to do one extra step to pass array args. You will need to wrap them as an object array:
 
 ```C#
 var getFirst = CSScript.Evaluator
@@ -169,7 +169,7 @@ var getFirst = CSScript.Evaluator
                                                      return values[0];
                                                  }");
 
-string[] values = "aa,bb,cc".Split(',') ; 
+string[] values = "aa,bb,cc".Split(',') ;
 
 //cannot pass values directly
 string first = getFirst(new object[] { values });
@@ -220,7 +220,7 @@ int result = script.Sum(13, 2);
 While you can reference the assemblies from the hosting code, an alternative mechanism for referencing dependencies from the script itself is also available. This method is the only dependency definition mechanism available for CS-Script CLI execution since there is no hosting code.
 
 This referencing approach is based on the CS-Script special in-script directives `//css_*`. These directives are placed directly in the code and allow:
-- Referencing assemblies with [//css_reference](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_reference) 
+- Referencing assemblies with [//css_reference](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_reference)
 - Importing other scripts with [//css_include](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_include)
   _While CodeDom engine supports `//css_include` fully, Roslyn engine does it with [limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#pros-and-cons).
   Thus, Roslyn API does not allow multi module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions)._
@@ -232,7 +232,7 @@ _**Script Unloading - avoiding memory leaks**_
 Prior .NET Core 3.0, CLR had a fundamental by-design constrain/flaw that was preventing loaded assemblies from being unloaded. This in turn had a dramatic usability impact on scripting, as the script being executed must be loaded in a caller AppDomain as an assembly.
 
 <ul style="font-size: 0.7em;font-style: italic;"> <li style="list-style-type: none; padding-left: 40px;">
-Thus, once script (as in fact any assembly) loaded it cannot be unloaded. Thus, leads to the situation when the AppDomain is stuffed with abandoned assemblies and a new one is added every single time a new script executed. This behavior is a well-known design flaw in the CLR architecture. It has been reported, acknowledged by Microsoft as a problem and ... eventually dismissed as "hard to fix". Instead of fixing it MS offered a work around - "a dynamically loaded assembly should be loaded into remote temporary AppDomain, which can be unloaded after the assembly routine execution". 
+Thus, once script (as in fact any assembly) loaded it cannot be unloaded. Thus, leads to the situation when the AppDomain is stuffed with abandoned assemblies and a new one is added every single time a new script executed. This behavior is a well-known design flaw in the CLR architecture. It has been reported, acknowledged by Microsoft as a problem and ... eventually dismissed as "hard to fix". Instead of fixing it MS offered a work around - "a dynamically loaded assembly should be loaded into remote temporary AppDomain, which can be unloaded after the assembly routine execution".
 
 A convenient script unloading based on "Remote AppDomain" work around was available in CS-Script from the first release.
 </li></ul>
@@ -256,7 +256,7 @@ asm_type.Assembly.Unload();
 ```
 
 Note, that assembly unloading needs to be enabled first by setting `IEvaluator.IsAssemblyUnloadingEnabled= true`. It is disabled by default because this .NET feature comes with the limitations. One of them is that collectible (uploadable) assemblies cannot be referenced from any dynamically loaded assembly (e.g. scripts).
-Due to this limitation, even though minor, you should enable unloading only if it is truly required.  
+Due to this limitation, even though minor, you should enable unloading only if it is truly required.
 
 ***
 

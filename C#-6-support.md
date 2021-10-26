@@ -13,7 +13,7 @@ Starting from v3.9.15 CS-Script does support execution of C# 6.0 scripts. Howeve
 
 If you want to enable it you need set CSSCodeProvider.v.4.6.dll as your CS-Script code compiler. You can do this either globally via configuration console  (not recommended) or per script with //css_args directive:
 ```C#
-//css_args /provider:%CSSCRIPT_DIR%\lib\CSSCodeProvider.v4.6.dll 
+//css_args /provider:%CSSCRIPT_DIR%\lib\CSSCodeProvider.v4.6.dll
 using System;
 
 class Script
@@ -29,7 +29,7 @@ _Global configuration_
 ![image](http://download-codeplex.sec.s-msft.com/Download?ProjectName=csscriptsource&DownloadId=1478966)
 
 ## Background
-Unfortunately due to the MS shocking decision not to implement C# 6.0 dynamic compilation with CodeDOM this feature was very difficult to implement in CS-Script. 
+Unfortunately due to the MS shocking decision not to implement C# 6.0 dynamic compilation with CodeDOM this feature was very difficult to implement in CS-Script.
 
 The problem is due to the fact that MS decided not to distribute any more Microsoft.CodeDom.Providers for C# (6.0) after doing this for the last 15 years for early versions. You've hired right. If in your application (built with C# 6.0) you use CodeDOM C# compiler for building the assembly from the C# source it will not allow v6.0 syntax but only v5.0.
 
@@ -41,7 +41,7 @@ _MS's CompilationSettings.cs_
 ```C#
 internal static class CompilationSettingsHelper {
     private static ICompilerSettings _csc = new CompilerSettings(CompilerFullPath(@"bin\roslyn\csc.exe"), DefaultCompilerServerTTL);
-    ... 
+    ...
     private static string CompilerFullPath(string relativePath) {
         string compilerFullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativePath);
         return compilerFullPath;
