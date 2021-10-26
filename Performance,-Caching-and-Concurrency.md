@@ -57,7 +57,7 @@ The script execution footprint on your system does not depend on the number of s
 <br>
 
 * Caching is not an obstruction but a help.
- There were a few reports about cached files being locked by the executing process leading to compiler error "Access to ...cs.compiled file is denied". This sort of problems is always caused by another process changing the the script file and truing to compile while while the script assembly is still loaded for execution. This scenario is rare but not entirely unusual. It's important to understand that it is a logical problem not a technical one. And while disabling caching will prevent locking it is a very heavy price to be paid and it doesn't address the problem directly.<br>
+ There were a few reports about cached files being locked by the executing process leading to compiler error "Access to ...cs.compiled file is denied". This sort of problems is always caused by another process changing the script file and truing to compile while the script assembly is still loaded for execution. This scenario is rare but not entirely unusual. It's important to understand that it is a logical problem not a technical one. And while disabling caching will prevent locking it is a very heavy price to be paid and it doesn't address the problem directly.<br>
  The more practical and very reliable approach is to keep caching enabled but allow loading assembly as in-memory byte stream, instead of the file, leaving the compiled file completely unlocked:
  (details are in the _Concurrency_ section).
 

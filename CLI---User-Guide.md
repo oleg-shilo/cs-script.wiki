@@ -159,7 +159,7 @@ _Syntax:_ `css -ac[:<0|1|2|out>] <script_file>`
 
 _Description:_ Decorates classless C# script code with a class definition prior the execution.
 
-NOTE, this is working but an obsolete API and it is recommenced that yu use .NET native feature "top-level statement" instead:
+NOTE, this is working but an obsolete API and it is recommenced that you use .NET native feature "top-level statement" instead:
 
 ```txt
 css -new:toplevel script.cs`.
@@ -230,7 +230,7 @@ _Description:_ Specifies custom precompiler. This can be either script or assemb
 
 Script recompilation is a powerful mechanism somewhat similar to the C++ precompilation. It gives user an unrestricted ability to massage (modify) the source code just before it's fed to the compiler. The feature can be extremely valuable for adding language features that are not directly available in C#. Anything from executing encrypted scripts to advanced DSL features.
 
-The following is a script sample that uses [heshdef.cs](https://github.com/oleg-shilo/cs-script.net-framework/blob/master/Source/deployment/samples/Precompilers/AdvancedSamples/Precompilers/hashdef.cs) prcompiler to support C++ style `#define` macros for C#:
+The following is a script sample that uses [heshdef.cs](https://github.com/oleg-shilo/cs-script.net-framework/blob/master/Source/deployment/samples/Precompilers/AdvancedSamples/Precompilers/hashdef.cs) precompiler to support C++ style `#define` macros for C#:
 
 _Note, the sample uses `//css_pc` directive directly in the script C# code. This directive is a full equivalent of `-pc` CLI command._
 

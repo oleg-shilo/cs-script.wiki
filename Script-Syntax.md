@@ -379,7 +379,7 @@ This directive is only applicable for class-less scripts executed with '-autocla
 This directive allows achieving top-level static classes in the class-less scripts, which is required for implementing extension methods.
  
  ```C#
- //css_args -acutoclass
+ //css_args -autoclass
  using System;
  
  void main()
@@ -399,7 +399,6 @@ This directive allows achieving top-level static classes in the class-less scrip
 ```
 
 ---
-
 
 ### Directive `//css_prescript` and `//css_postscript`
 

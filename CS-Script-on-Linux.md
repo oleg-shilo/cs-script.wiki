@@ -34,4 +34,4 @@ Though with this type of simplified deployment you will have use the script engi
 dotnet ./cscs.exe --version
 ```
 
-But of course you cn create a symbolic link so you can launch the script engine from anywhere and with less typing.
+But of course you can create a symbolic link so you can launch the script engine from anywhere and with less typing.

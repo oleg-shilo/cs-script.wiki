@@ -19,7 +19,7 @@ The biggest impact was the release of C# 6 (2015) that signified dramatic syntac
 
 This has fundamentally complicated integrating C# 6 and higher syntax with any solution that uses dynamic code execution. CS-Script has solved this problem. But the solution was not elegant nor even convenient. For CLI Roslyn package was embedded in the solution distro. And for the hosted scenarios (class library) CS-Script users had to import Roslyn NuGet package. Without all these tricks CS-Script could only facilitate script execution for the syntax of C# 5 and below as it was the only syntax supported by .NET runtime out of the box.  
 
-Fortunately in 2014 an alternative .NET effort has started - .NET Core. And with .NET Core, the old model of bundling the runtime with the compiling services has been resurrected. CS-Script has made the matching move and has been additionally released in the CS-Script.Core flavour.
+Fortunately in 2014 an alternative .NET effort has started - .NET Core. And with .NET Core, the old model of bundling the runtime with the compiling services has been resurrected. CS-Script has made the matching move and has been additionally released in the CS-Script.Core flavor.
 
 All good but, maintaining two independent streams targeting .NET FX and .NET Core eventually became a close to impossible task. And it is not only CS-Script but the whole .NET movement has come to the same realization. Thus, in November 2020 .NET 5 has been released. It is a significant conceptual change in the .NET model. To put it simply, .NET 5 is a new name for .NET Core. And .NET FX has been effectively discontinued. While of course some maintenance releases will be published in future.
 
@@ -31,7 +31,7 @@ This also means that CS-Script needs to make the matching move again. Thus, in 2
 
 ## _What is going to change_
 
-Similarly to .NET the CS-Script will effectively stop evolving its .NET FX editing and provide access to the most valuable old functionality via the current _Evaluator_ interface that was introduced in CS-Script.Core. This means that CS-Script will support script execution on both target platforms .NET Core and .NET FX through the same codebase and the same binaries (curtesy of .NET 5 bridging).
+Similarly to .NET the CS-Script will effectively stop evolving its .NET FX editing and provide access to the most valuable old functionality via the current _Evaluator_ interface that was introduced in CS-Script.Core. This means that CS-Script will support script execution on both target platforms .NET Core and .NET FX through the same codebase and the same binaries (courtesy of .NET 5 bridging).
 
 Thus, the NuGet packages for "CS-Script.Core" will be renamed in "CS-Script" and recompiled for .NET Standard so they can be hosted in both .NET 5 and legacy .NET FX applications.
 

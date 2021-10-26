@@ -110,7 +110,7 @@ _<sub>1 - The execution of the script that was just created or modified.<br></su
  <sub>2 - The `csc.exe` based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17001 (can be overwritten via environment variable CSS_BUILDSERVER_CSC_PORT)<br/></sub>
  <sub>3 - The Roslyn based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17002 (can be overwritten via environment variable CSS_BUILDSERVER_ROSLYN_PORT)<br/></sub>
  <sub>4 - Any execution that is not "first execution" while CS-Script caching is enabled (see CLI `-c`). It's enabled by default.<br/></sub>
- <sub>5 - Roslyn API does not allow multi module scripting thus CS-Script merges multiple script into a single script. This can potentially lead to C# syntax errors (e.g. namespaces collisions).<br/></sub>_
+ <sub>5 - Roslyn API does not allow multi module scripting thus CS-Script merges multiple script into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br/></sub>_
 
 ### Hosting CS-Script (CSScriptLib.dll)
 

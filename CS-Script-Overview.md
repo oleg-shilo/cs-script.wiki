@@ -64,7 +64,7 @@ Some of the important features of _CS-Script_ are:
 * Automatic resolving (downloading and referencing) NuGet packages
 * Possibility to plug in external compiling services for supporting alternative script syntax (e.g. VB, C++)
 * Scripts can be executed on any OS that can host .NET5 (Windows, Linux and OSX)
-* Full integration with _Visual Studio_, _VSCode_, _Sublime Text 3_ and _Notepad++_ (CS-Script extension for Notepad++ brings true _Intellisense_ to the 'peoples editor')
+* Full integration with _Visual Studio_, _VSCode_, _Sublime Text 3_ and _Notepad++_ (CS-Script extension for Notepad++ brings true _IntelliSense_ to the 'peoples editor')
 * ...
 
 You can find all the details about CLI script execution for the older versions in the online [legacy documentation](https://www.cs-script.net/cs-script/help-legacy/root//).

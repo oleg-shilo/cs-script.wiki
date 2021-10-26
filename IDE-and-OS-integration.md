@@ -52,7 +52,7 @@ The plugin home page contains plenty of details about the product but to put it 
 
 ![image](https://raw.githubusercontent.com/oleg-shilo/cs-script.npp/master/wiki//npp_project_view.png)
 
-<u>_Intellisense_</u>:
+<u>_IntelliSense_</u>:
 
 ![image](https://raw.githubusercontent.com/oleg-shilo/cs-script.npp/master/wiki/css_npp.gif)
 

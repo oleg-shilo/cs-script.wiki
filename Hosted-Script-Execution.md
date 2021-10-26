@@ -217,7 +217,7 @@ int result = script.Sum(13, 2);
 
 ##### _Referencing other dependencies_
 
-While you can reference the assemblies from the hosting code, ane alternative mechanism for referencing dependencies from the script itself is also available. This method is the only dependency definition mechanism available for CS-Script CLI execution since there is no hosting code.
+While you can reference the assemblies from the hosting code, an alternative mechanism for referencing dependencies from the script itself is also available. This method is the only dependency definition mechanism available for CS-Script CLI execution since there is no hosting code.
 
 This referencing approach is based on the CS-Script special in-script directives `//css_*`. These directives are placed directly in the code and allow:
 - Referencing assemblies with [//css_reference](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_reference) 

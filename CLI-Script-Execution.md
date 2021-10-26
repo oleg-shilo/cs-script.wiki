@@ -45,7 +45,7 @@ The simplest way to execute the C# script is to run the script engine (css) and 
 ### Installing dependencies
 
 CS-Script requires .NET 5 or higher: https://dotnet.microsoft.com/download/dotnet.  
-CS-Script relies on .NET tools (compilers) when it executes scrips. Meaning that you will need to ensure a complete .NET suite (that incudes SDK) is installed.
+CS-Script relies on .NET tools (compilers) when it executes scrips. Meaning that you will need to ensure a complete .NET suite (that includes SDK) is installed.
 
 Interestingly enough you can us CS-Script on the system that only has .NET Runtime installed but no SDK (.NET tools). This is because one of the supported engines, Roslyn, does not require any extra tools. Though it does have [some limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#cs-script-cli-1).
 
@@ -133,5 +133,5 @@ VSCode is arguable is the most versatile editor out of all. It is a true IDE and
 CS-Script has two built-in command for easy loading scripts in Visual Studio and VSCode
 
 
-  Though in many cases you may be better off with just Notepad++. You will need to enable [C# intellisense plugin](http://csscriptnpp.codeplex.com/) from the plugin manager. This plugin was developed specifically to allow VS-like experience when dealing with C# scripts and any C# code. The plugin comes with its own _CS-Script_ package and allows true C# IntelliSense assisted editing as well as the execution and debugging.
+  Though in many cases you may be better off with just Notepad++. You will need to enable [C# IntelliSense plugin](http://csscriptnpp.codeplex.com/) from the plugin manager. This plugin was developed specifically to allow VS-like experience when dealing with C# scripts and any C# code. The plugin comes with its own _CS-Script_ package and allows true C# IntelliSense assisted editing as well as the execution and debugging.
 ![image](http://csscript.net/npp/css_npp.gif)
