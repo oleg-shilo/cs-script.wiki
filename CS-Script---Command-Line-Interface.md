@@ -1,14 +1,8 @@
-<table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
-<tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
-<tr> <td>Review/update status: </td> <td><span style="color: red;">complete</span></td> </tr>
-</table>
-
----
-
 # CS-Script - Command Line Interface
 
-As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful for environments like Linux, where working from terminal is a predominate development approach.
+As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful fo environments like Linux, where working from terminal is a predominate development approach.
+
+_This document is auto-generted with the command `css -help cli:md`._
 
 ## CLI Commands
 
@@ -113,7 +107,7 @@ Forces compilation to be done by one of the supported .NET engines.
 
 `dotnet` - dotnet.exe compiler; this is the most versatile compilation engine though it does have a startup overhead when running the script for the first time. It requires .NET SDK to be installed on the target system.
 
-`csc`   - csc.exe compiler; the fastest compiler available. It is not suitable for WPF scripts as csc.exe cannot compile XAML.
+`csc`   - csc.exe compiler; the fastest compiler available. It is not suitablefor WPF scripts as csc.exe cannot compile XAML.
           The compilation is performed in the separate child process build.exe which is somewhat equivalent of VBCSCompiler.exe (build server) from .NET toolset. It requires .NET SDK to be installed on the target system.
           CS-Script communicates with build.exe build server via socket (default port 17001). You can control port value via environment variable 'CSS_BUILDSERVER_CSC_PORT'
           Value `csc-inproc` will suppress spinning off an build server process and .NET csc.exe will be called directly instead. This option convenient when socket communication is undesirable for whatever reason. Though in this case all the performance benefits of `-ng:csc` will be lost and then you are better off using `-ng:dotnet` instead.
@@ -133,7 +127,7 @@ Forces compilation to be done by one of the supported .NET engines.
 ---
 
 ### `-s|-sample[:<C# version>]`
- -s:7    - prints C# 7+ sample. Otherwise, it prints the default canonical 'Hello World' sample.
+ -s:7    - prints C# 7+ sample. Otherwise it prints the default canonical 'Hello World' sample.
 (e.g. cscs -s:7 > sample.cs).
 
 ---
@@ -181,10 +175,10 @@ cscs -code "SetEnvironmentVariable(`ntp`,`notepad.exe`, EnvironmentVariableTarge
 
 The -code argument must be the last argument in the command. The only argument that is allowed after the `<script code>` is `//x`
 
-Escaping special characters sometimes can be problematic as many shells have their own techniques (e.g. PowerShell collapses two single quote characters) that may conflict with CS-Script escaping approach. This is the reason why CS-Script offers multiple escape techniques.
+Escaping special characters sometimes can be problematic as many shells have their own techniques (e.g. PowerShell collapses two single quote characters) that may conflict with CS-Script escaping approach.This is the reason why CS-Script offers multiple escape techniques.
 It can be beneficial during the troubleshooting  to use `-code:show` command that outputs the received CLI arguments and the interpreted C# code without the execution.
 
-Since command line interface does not allow some special characters, they need to be escaped.
+Since command line interface does not allow some special characters they need to be escaped.
 ```
 Escaped         Interpreted character
 -------------------------------------
@@ -204,7 +198,7 @@ Escaped         Interpreted character
 Waits for user input after the execution before exiting.
 If specified the execution will proceed with exit only after any std input is received.
 Applicable for console mode only.
-`prompt` - if none specified 'Press any key to continue...' will be used
+prompt - if none specified 'Press any key to continue...' will be used
 
 ---
 
@@ -239,7 +233,7 @@ The acceptable 'instance entry point' signatures are:
 
 Note, having any active code above entry point is acceptable though it complicates the troubleshooting if such a code contains errors. (see https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class)
 
-By default CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class-closing bracket to the end. This may have an unintended effect, as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases, it may be undesired for just a few scenarios. For example, any class containing method extensions must be a top-level static class, what conflicts with the auto-class decoration algorithm.
+By default CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class closing bracket to the end. This may have an unintended effect as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases it may be undesired for just a few scenarios. For example, any class containing method extensions must be a top level static class, what conflicts with the auto-class decoration algorithm.
 
 The solution to this problem is to allow some user code to be protected from being included into the decorated code.
 User can achieve this by placing '//css_ac_end' statement into the code. Any user code below this statement will be excluded from the decoration and stay unchanged.
@@ -281,21 +275,26 @@ It is a convenient way of testing performance of the .NET distribution.
 Prints the information about build server.
 Note, the server starts automatically on the script execution that is configured to use the 'csc' or 'roslyn' engine.
 Build server is a background process which implements hop loading of C# compiler csc.exe. Somewhat similar to VBCSCompiler.exe.
-This option is only relevant if compiler engine is set to 'csc' (see '-engine' command).
+This options are only relevant if compiler engine is set to 'csc' (see '-engine' command).
 ```
  -server:start   - deploys and starts build server. Useful if you want to start the server on system startup.
- -server:stop    - stops starts build server
+ -server:stop    - stops build server
  -server:restart - restarts build server
  -server:reset   - stops, re-deploys and starts build server
  -server:add     - deploys build server
  -server:remove  - removes build server files. Useful for troubleshooting.
  -server:ping    - Pins running instance (if any) of the build server
 ```
-This option is only relevant if compiler engine is set to 'roslyn' (see '-engine' command).
+The following options are only relevant if compiler engine is set to 'roslyn' (see '-engine' command).
 Roslyn based build server variant is much simpler so it only exposes start and stop interface.
 ```
  -server_r:start - deploys and starts Roslyn build server
- -server_r:stop  - stops starts Roslyn build server
+ -server_r:stop  - stops Roslyn build server
+```
+And this is how you can start and stop both Roslyn and csc build servers with a single command:
+```
+ -servers:start - deploys and starts both Roslyn and csc build server
+ -servers:stop - stops both Roslyn and csc build server
 ```
 
 ### `-tc`
@@ -313,16 +312,18 @@ Enables/disables WPF support on Windows by updating the framework name in the *.
 ### `-config[:<option>]`
 Performs various CS-Script config operations
 ```
- -config:none               - ignores config file (uses default settings)
- -config:create             - creates config file with default settings
- -config:default            - prints default config file
- -config:<raw|xml>          - prints current config file content
- -config[:ls]               - lists/prints current config values
- -config:get:name           - prints current config value
- -config:set:name=value     - sets current config value
- -config:set:name=add:value - updates the current config value content by appending the specified value.
- -config:set:name=del:value - updates the current config value content by removing all occurrences of the specified value.
- -config:<file>             - uses custom config file
+ -config:none                   - ignores config file (uses default settings)
+ -config:create                 - creates config file with default settings
+ -config:default                - prints default config file
+ -config:<raw|xml>              - prints current config file content
+ -config[:ls]                   - lists/prints current config values
+ -config:<name> ?               - prints help for the configuration value specified by name
+ -config:get:<name>             - prints current config value
+ -config::<name>                - the same as `-config:get:name`
+ -config:set:<name>=<value>     - sets current config value
+ -config:set:<name>=add:<value> - updates the current config value content by appending the specified value.
+ -config:set:<name>=del:<value> - updates the current config value content by removing all occurrences of the specified value.
+ -config:<file>                 - uses custom config file
 ```
 
 Note: The property name in -config:set and -config:set is case insensitive and can also contain '_' as a token separator that is ignored during property lookup.
@@ -373,7 +374,7 @@ The tasks are limited to installing, updating and listing the local packages.
 ```
  -nuget           - prints the list of all root packages in the repository
  -nuget:<package> - downloads and installs the latest version of the package(s).
-                    Wild cards can be used to update multiple packages. For example, '-nuget:ServiceStack*' will update all already installed ServiceStack packages.
+                    Wild cards can be used to update multiple packages. For example '-nuget:ServiceStack*' will update all already installed ServiceStack packages.
                     You can also use the index of the package instead of its full name.
 ```
 
@@ -384,3 +385,5 @@ Prints documentation for CS-Script specific C# syntax.
 
 ### `-commands|-cmd`
 Prints list of supported commands (arguments).
+
+
