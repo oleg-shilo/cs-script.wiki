@@ -269,6 +269,7 @@ Prints script loading performance information during the script execution.
 
 ### `-speed`
 Prints script initialization/compilation time information of the .NET compiler.
+You can use -ng option ()
 It is a convenient way of testing performance of the .NET distribution.
 
 ### `-server[:<start|stop|restart|add|remove|ping>]`
