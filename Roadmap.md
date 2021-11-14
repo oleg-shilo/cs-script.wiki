@@ -1,10 +1,3 @@
-<table style="font-size: 0.7em;font-style: italic;">
-<tr > <td colspan="2" style="background: #FFE3C6;">Since porting CS-Script on .NET 5 the documentation is still in the process of being refined and cleared from the legacy content. <br>Thus, it may contain some minor inaccuracies until  both statuses below are set to full and complete or this disclaimer is removed.</td> </tr>
-<tr> <td>.NET 5 accuracy status: </td> <td><span style="color: red;">full</span></td> </tr>
-<tr> <td>Review/update status: </td> <td><span style="color: red;">Complete</span></td> </tr>
-</table>
-
----
 # Support for .NET 5
 
 _Note, this roadmap has been already achieved. But the Wiki page is kept as a historical record of the transitioning from .NET Framework to .NET._
