@@ -3,10 +3,10 @@
 As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful for environments like Linux, where working from terminal is a predominate development approach.
 
 CS-Script deployment model is based on two distinctive distribution approaches:
+
 * __*Manual*__
 
   Applicable for Windows, Linux, Mac. Basically it is an XCopy approach when you can bring on the target system CS-Script binaries that you need. Typically, it is the script engine executables and some dependency assemblies. All the required files are can be found on the [Releases page](https://github.com/oleg-shilo/cs-script/releases) in the `cs-script.win.v*.7z` or `cs-script.linux.v*.7z` files.
-  <br>
 
 * __*Automated*__
 

@@ -29,26 +29,23 @@ Later, some alternative proprietary compiler-as-service solutions became availab
 
 Thus, all three scripting platforms were inconsistent with respect to each other and only partially overlapping functionality wise. And this is where _CS-Script_ comes to the rescue. It provides one unified generic interface transparent to the underlying compiler technology.
 
-<ul style="font-size: 0.7em;font-style: italic;"> <li style="list-style-type: none; padding-left: 40px;">
-With the latest development in the .NET ecosystem, CodeDom and Mono have been discontinued. Thus, CS-Script implements its own equivalent of CodeDom (<a href="[url](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine)">read more</a>).
-</li>
-</ul>
+**_With the latest development in the .NET ecosystem, CodeDom and Mono have been discontinued. Thus, CS-Script implements its own equivalent of CodeDom ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine))._**
 
-You can have your script code executed by ether of three supported compilers without affecting your hosting code.
+You can have your script code executed by either of three supported compilers without affecting your hosting code.
 
 The code below demonstrates creating a scripted method.
 
 ```C#
 dynamic script = CSScript.Evaluator
-                         .LoadMethod(@"int Product(int a, int b)
+                         .LoadMethod(@"int Multiply(int a, int b)
                                        {
                                            return a * b;
                                        }");
 
-int result = script.Product(3, 2);
+int result = script.Multiply(3, 2);
 ```
 
-By default, ```CSScript.Evaluator``` references Roslyn compiler. However, you can change this behavior globally by re-configuring the default compiler:
+By default, `CSScript.Evaluator` references Roslyn compiler. However, you can change this behavior globally by re-configuring the default compiler:
 
 ```C#
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.Roslyn;
@@ -62,7 +59,7 @@ CSScript.RoslynEvaluator.LoadMethod(...
 CSScript.CodeDomEvaluator.LoadMethod(...
 ```
 
-You may want to choose one or another engine depending on scripting scenario. In most of the cases `Roslyn` engine (default) is a good choice as it does not require any other dependencies on the hosting OS except .NET 5 runtime. Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).
+You may want to choose one or another engine depending on scripting scenario. In most of the cases `Roslyn` engine (default) is a good choice as it does not require any other dependencies on the hosting environment except .NET 5 runtime. Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).
 
 Every time a `CSScript.*Evaluator` property is accessed a new instance of the corresponding evaluator is created and returned to the caller. Though this can be changed by re-configuring the evaluator access type to return the reference to the global evaluator object:
 
@@ -70,7 +67,7 @@ Every time a `CSScript.*Evaluator` property is accessed a new instance of the co
 CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 ```
 
-#### _Executing the scripts_
+#### _Executing scripts_
 
 ##### _Creating objects_
 
@@ -90,7 +87,7 @@ Alternatively, you can compile code containing only method(s). In this case Eval
 
 ```C#
 Assembly calc = CSScript.Evaluator
-                        .CompileMethod(@"int Product(int a, int b)
+                        .CompileMethod(@"int Multiply(int a, int b)
                                          {
                                              return a * b;
                                          }");
@@ -100,59 +97,59 @@ Using raw script assembly is possible (e.g. via Reflection) but not very conveni
 
 ```C#
 dynamic calc = CSScript.Evaluator
-                       .LoadMethod(@"int Product(int a, int b)
+                       .LoadMethod(@"int Multiply(int a, int b)
                                      {
                                          return a * b;
                                      }");
 
-int result = calc.Product(3, 2);
+int result = calc.Multiply(3, 2);
 ```
 
-Note that in the code below the method `Product` is invoked with 'dynamic' keyword, meaning that the host application cannot do any compile-time checking in the host code. In many cases it is OK, though sometimes it is desirable that the script object was strongly typed. The easiest way to achieve this is to use interfaces:
+Note that in the code above the method `Multiply` is invoked with 'dynamic' keyword, meaning that the host application cannot do any compile-time checking in the host code. In many cases it is OK, though sometimes it is desirable that the script object was strongly typed. The easiest way to achieve this is to use interfaces:
 
 ```C#
 public interface ICalc
 {
-    int Sum(int a, int b);
+    int Add(int a, int b);
 }
 ...
 ICalc script = (ICalc)CSScript.Evaluator
                               .LoadCode(@"using System;
                                           public class Script : ICalc
                                           {
-                                              public int Sum(int a, int b)
+                                              public int Add(int a, int b)
                                               {
-                                                  return a+b;
+                                                  return a + b;
                                               }
                                           }");
-int result = script.Sum(1, 2);
+int result = script.Add(1, 2);
 ```
 
-Not that you can also use an _Interface alignment_ (duck-typing) technique, which allows 'aligning' the script object to the interface even if the script defines only the interface methods but not the whole class. It is achieved by evaluator wrapping the script object into dynamically generated proxy of the interface (e.g. ICalc) type:
+Note that you can also use an _interface alignment_ (duck-typing) technique, which allows 'aligning' the script object to the interface even if the script defines only the interface methods but not the whole class. It is achieved by evaluator wrapping the script object into dynamically generated proxy of the interface (e.g. `ICalc`) type:
 
 ```C#
-ICalc calc = new_evaluator.LoadMethod<ICalc>("int Sum(int a, int b) => a+b;");
-var result = calc.Sum(7, 3);
+ICalc calc = new_evaluator.LoadMethod<ICalc>("int Add(int a, int b) => a + b;");
+var result = calc.Add(7, 3);
 ```
 
-##### Creating delegates
+#### Creating delegates
 
 Evaluator also allows compiling method scripts into class-less delegates:
 
 ```C#
- var sum = new_evaluator.CreateDelegate(@"int Sum(int a, int b)
+ var add = new_evaluator.CreateDelegate(@"int Add(int a, int b)
                                               => a + b;");
 
- int result = (int)sum(7, 3);
+ int result = (int)add(7, 3);
 ```
 
-In the code above ```CreateDelegate``` returns ```MethodDelegate<T>```, which is semi-dynamic by nature. It is strongly typed by return type and dynamically typed (thanks to 'params') by method parameters:
+In the code above `CreateDelegate` returns `MethodDelegate<T>`, which is semi-dynamic by nature. It is strongly typed by return type and dynamically typed (thanks to 'params') by method parameters:
 
 ```C#
 public delegate T MethodDelegate<T>(params object[] parameters);
 ```
 
-Note, when using `CreateDelegate`, CLR cannot distinguish between arguments of type "params object[]" and any other array (e.g. string[]). You may need to do one extra step to pass array args. You will need to wrap them as an object array:
+Note, when using `CreateDelegate`, CLR cannot distinguish between arguments of type `params object[]` and any other array (e.g. `string[]`). You may need to do one extra step to pass array args. You will need to wrap them as an object array:
 
 ```C#
 var getFirst = CSScript.Evaluator
@@ -161,7 +158,7 @@ var getFirst = CSScript.Evaluator
                                                      return values[0];
                                                  }");
 
-string[] values = "aa,bb,cc".Split(',') ;
+string[] values = "aa,bb,cc".Split(',');
 
 //cannot pass values directly
 string first = getFirst(new object[] { values });
@@ -170,13 +167,13 @@ string first = getFirst(new object[] { values });
 Though if strongly typed delegate is preferred then you can use `LoadDelegate` instead:
 
 ```C#
-Func<int, int, int> product = CSScript.Evaluator
+Func<int, int, int> multiply = CSScript.Evaluator
                                       .LoadDelegate<Func<int, int, int>>(
-                                              @"int Product(int a, int b)
+                                              @"int Multiply(int a, int b)
                                                 {
                                                     return a * b;
                                                 }");
-int result = product(3, 2);
+int result = multiply(3, 2);
 ```
 
 ##### _Referencing assemblies_
@@ -203,7 +200,7 @@ dynamic script = evaluator
     .ReferenceDomainAssemblies()
     .LoadCode<ICalc>(code);
 
-int result = script.Sum(13, 2);
+int result = script.Add(13, 2);
 
 ```
 
@@ -219,9 +216,9 @@ This referencing approach is based on the CS-Script special in-script directives
 
 ***
 
-_**Script Unloading - avoiding memory leaks**_
+_**Script unloading - avoiding memory leaks**_
 
-Prior .NET Core 3.0, CLR had a fundamental by-design constrain/flaw that was preventing loaded assemblies from being unloaded. This in turn had a dramatic usability impact on scripting, as the script being executed must be loaded in a caller AppDomain as an assembly.
+Prior .NET Core 3.0, CLR had a fundamental by-design constraint/flaw that was preventing loaded assemblies from being unloaded. This in turn had a dramatic usability impact on scripting, as the script being executed must be loaded in a caller AppDomain as an assembly.
 
 <ul style="font-size: 0.7em;font-style: italic;"> <li style="list-style-type: none; padding-left: 40px;">
 Thus, once script (as in fact any assembly) loaded it cannot be unloaded. Thus, leads to the situation when the AppDomain is stuffed with abandoned assemblies and a new one is added every single time a new script executed. This behavior is a well-known design flaw in the CLR architecture. It has been reported, acknowledged by Microsoft as a problem and ... eventually dismissed as "hard to fix". Instead of fixing it MS offered a work around - "a dynamically loaded assembly should be loaded into remote temporary AppDomain, which can be unloaded after the assembly routine execution".
@@ -234,20 +231,20 @@ Eventually, after 17 years of delay the assembly unloading became available with
 ```C#
 dynamic script = CSScript.Evaluator
                          .With(eval => eval.IsAssemblyUnloadingEnabled = true)
-                         .LoadMethod(@"public object func()
+                         .LoadMethod(@"public object Func()
                                        {
                                            return new[] {0,5};
                                        }");
 
-var result = script.func();
+var result = script.Func();
 
-var asm_type = (Type)script.GetType();
+var scriptAssemblyType = (Type)script.GetType();
 
-asm_type.Assembly.Unload();
+scriptAssemblyType.Assembly.Unload();
 
 ```
 
-Note, that assembly unloading needs to be enabled first by setting `IEvaluator.IsAssemblyUnloadingEnabled= true`. It is disabled by default because this .NET feature comes with the limitations. One of them is that collectible (uploadable) assemblies cannot be referenced from any dynamically loaded assembly (e.g. scripts).
+Note, that assembly unloading needs to be enabled first by setting `IEvaluator.IsAssemblyUnloadingEnabled = true`. It is disabled by default because this .NET feature comes with limitations. One of them is that collectible (uploadable) assemblies cannot be referenced from any dynamically loaded assembly (e.g. scripts).
 Due to this limitation, even though minor, you should enable unloading only if it is truly required.
 
 ***

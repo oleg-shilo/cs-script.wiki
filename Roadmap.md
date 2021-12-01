@@ -14,11 +14,11 @@ This has fundamentally complicated integrating C# 6 and higher syntax with any s
 
 Fortunately in 2014 an alternative .NET effort has started - .NET Core. And with .NET Core, the old model of bundling the runtime with the compiling services has been resurrected. CS-Script has made the matching move and has been additionally released in the CS-Script.Core flavor.
 
-All good but, maintaining two independent streams targeting .NET FX and .NET Core eventually became a close to impossible task. And it is not only CS-Script but the whole .NET movement has come to the same realization. Thus, in November 2020 .NET 5 has been released. It is a significant conceptual change in the .NET model. To put it simply, .NET 5 is a new name for .NET Core. And .NET FX has been effectively discontinued. While of course some maintenance releases will be published in future.
+All good but, maintaining two independent streams targeting .NET FX and .NET Core eventually became a close to impossible task. And it is not only CS-Script but the whole .NET movement has come to the same realization. Thus, in November 2020 .NET 5 was released. It is a significant conceptual change in the .NET model. To put it simply, .NET 5 is a new name for .NET Core. And .NET FX has been effectively discontinued. While of course some maintenance releases will be published in future.
 
 However, .NET 5 did not just outlawed .NET FX. Instead, it has provided the bridge for executing platform dependent .NET FX libraries. Thus, .NET 5 can still run WinForms and WPF. Basically, the old technologies and experiences are still allowed but they are accessible through the new modern facade.
 
-This also means that CS-Script needs to make the matching move again. Thus, in 2020 CS-Script (.NET 5 preview) has been released. The completion of the migration is planned for early 2021.
+This also means that CS-Script needs to make the matching move again. Thus, in 2020 CS-Script (.NET 5 preview) was released. The completion of the migration is planned for early 2021.
 
 ![_](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/roadmap.png)
 

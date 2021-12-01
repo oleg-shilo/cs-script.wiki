@@ -51,10 +51,9 @@ under .NET (full) and .NET Core
 `//css_include <file>;`
 
 Alias - `//css_inc`
+
 `file` - name of a script file to be included at compile-time.
 _**This directive is available for both CLI and hosted script execution**_
-
-
 
 This directive is used to include one script into another one. It is a logical equivalent of '#include' in C++. This
 directive is a full but more convenient equivalent of `//css_import <file>, preserve_main;`
@@ -85,13 +84,14 @@ typically a current directory. Using more specific wildcards is arguably more pr
 Alias - `//css_imp`
 There are also another two aliases `//css_include` and `//css_inc`. They are equivalents of `//css_import <file>,
 preserve_main`
+
 If `$this` (or `$this.name`) is specified as part of `<file>` it will be replaced at execution time with the main script
 full name (or file name only).
 
-`file`            - name of a script file to be imported at compile-time.
-`<preserve_main>` - do not rename 'static Main'
-`oldName`         - the name of a namespace to be renamed during importing
-`newName`         - the new name of a namespace to be renamed during importing
+`file`            - name of a script file to be imported at compile-time.<br>
+`<preserve_main>` - do not rename 'static Main'<br>
+`oldName`         - the name of a namespace to be renamed during importing<br>
+`newName`         - the new name of a namespace to be renamed during importing<br>
 
 _**This directive is available for both CLI and hosted script execution**_
 
@@ -105,6 +105,7 @@ in another one. 'Rename' clause can appear in the directive multiple times.
 `//css_nuget [-noref] [-force[:delay]] [-ver:<version>] [-rt:<runtime>] [-ng:<nuget arguments>] package0[,package1]..[,packageN];`
 
 Downloads/Installs the NuGet package. It also automatically references the downloaded package assemblies.
+
 Note: The directive switches need to be in the order as above.
 
 By default, the package is not downloaded again if it was already downloaded.
@@ -140,8 +141,10 @@ Example: //css_nuget cs-script;
 `//css_args arg0[,arg1]..[,argN];`
 
 Embedded script arguments. Both script and engine arguments are allowed except "/noconfig" engine command switch.
+
 Example: `//css_args -dbg, -inmem;`
 This directive will always force the script engine to execute the script in debug mode.
+
 Note: the arguments must be comma separated.
 
 ---
@@ -151,6 +154,7 @@ Note: the arguments must be comma separated.
 `//css_reference <file>;`
 
 Alias - `//css_ref`
+
 `file` - name of the assembly file to be loaded at run-time.
 
 _**This directive is available for both CLI and hosted script execution**_
@@ -172,12 +176,13 @@ is typically a current directory. Using more specific wildcards is arguably more
 `//css_precompiler <file 1>,<file 2>;`
 
 Alias - `//css_pc`
+
 `file` - name of the script or assembly file implementing precompiler.
 
 This directive is used to specify the CS-Script precompilers to be loaded and exercised against script at run time
 just before compiling it. Precompilers are typically used to alter the script coder before the execution. Thus
 CS-Script uses a built-in precompiler to decorate classless scripts executed with -autoclass switch.
-(see https://www.cs-script.net/cs-script/help-legacy/precompilers.html
+(see https://www.cs-script.net/cs-script/help-legacy/precompilers.html)
 
 ---
 
@@ -186,6 +191,7 @@ CS-Script uses a built-in precompiler to decorate classless scripts executed wit
 `//css_searchdir <directory>;`
 
 Alias - `//css_dir`
+
 `directory` - name of the directory to be used for script and assembly probing at run-time.
 
 This directive is used to extend set of search directories (script and assembly probing).
@@ -204,9 +210,8 @@ The special case when the path ends with '**' is reserved to indicate 'sub direc
 
 `//css_winapp`
 
-Alias - `//css_winapp`
-
 Adds search directories required for running WinForm and WPF scripts.
+
 Note: you need to use `csws.exe` engine to run WPF scripts.
 Alternatively, you can set the environment variable 'CSS_WINAPP' to a non-empty value and css.exe shim will redirect the execution to the `csws.exe` executable.
 
@@ -216,7 +221,6 @@ Alternatively, you can set the environment variable 'CSS_WINAPP' to a non-empty 
 
 `//css_webapp`
 
-Alias - `//css_webapp`
 Indicates that the script app needs to be compiled against Microsoft.AspNetCore.App framework.
 A typical example is a WebAPI script application.
 
@@ -228,6 +232,7 @@ A typical example is a WebAPI script application.
 `//css_autoclass [style]`
 
 Alias - `//css_ac`
+
 _**OBSOLETE**, use top-class native C# 9 feature instead_
 Automatically generates 'static entry point' class if the script doesn't define any.
 
@@ -306,14 +311,18 @@ This directive allows defining top-level static classes in the class-less script
 `//css_resource <file>[, <out_file>];`
 
 Alias - `//css_res`
+
 `file`     - name of the compiled resource file (.resources) to be used with the script.
            Alternatively, it can be the name of the XML resource file (.resx) that will be compiled on-fly.
+
 `out_file` - Optional name of the compiled resource file (.resources) to be generated from the .resx input.If not supplied then the compiled file will have the same name as the input file but the file extension '.resx' changed to '.resources'.
 
 This directive is used to reference resource file for script.
- Example: //css_res Scripting.Form1.resources;
-          //css_res Resources1.resx;
-          //css_res Form1.resx, Scripting.Form1.resources;
+
+Examples:<br>
+`//css_res Scripting.Form1.resources;`<br>
+`//css_res Resources1.resx;`<br>
+`//css_res Form1.resx, Scripting.Form1.resources;`<br>
 
 ---
 
@@ -324,11 +333,12 @@ This directive is used to reference resource file for script.
 `options` - options string.
 
 This directive is used to pass compiler options string directly to the language-specific CLR compiler.
+
 Note: character `;` in compiler options interferes with `//css_...` directives so try to avoid it. Thus, use `-d:DEBUG -d:NET4` instead of `-d:DEBUG;NET4`
 
-Example:
-`//css_co /d:TRACE` passes `/d:TRACE` option to C# compiler
-`//css_co /platform:x86` to produce Win32 executable
+Examples:<br>
+`//css_co /d:TRACE` passes `/d:TRACE` option to C# compiler<br>
+`//css_co /platform:x86` to produce Win32 executable<br>
 
 ---
 
@@ -358,6 +368,7 @@ Example:
 `//css_ignore_namespace <namespace>;`
 
 Alias - `//css_ignore_ns`
+
 `namespace` - name of the namespace. Use '*' to completely disable namespace resolution
 
 This directive is used to prevent CS-Script from resolving the referenced namespace into the assembly.
@@ -395,18 +406,18 @@ This directive allows achieving top-level static classes in the class-less scrip
 
 ### Directive `//css_prescript` and `//css_postscript`
 
-`//css_prescript file([arg0][,arg1]..[,argN])[ignore];`
-`//css_postscript file([arg0][,arg1]..[,argN])[ignore];`
+`//css_prescript file([arg0][,arg1]..[,argN])[ignore];`<br>
+`//css_postscript file([arg0][,arg1]..[,argN])[ignore];`<br>
 
-`Aliases` - `//css_pre` and `//css_post`
-`file`    - script file (extension is optional)
-`arg0..N` - script string arguments
-`ignore`  - continue execution of the main script in case of error
+`Aliases` - `//css_pre` and `//css_post`<br>
+`file`    - script file (extension is optional)<br>
+`arg0..N` - script string arguments<br>
+`ignore`  - continue execution of the main script in case of error<br>
 
 These directives are used to execute secondary pre- and post-execution scripts.
 If $this (or $this.name) is specified as arg0..N it will be replaced at execution time with the main script full name
 (or file name only).
-You may find that in many cases precompilers (//css_pc and -pc) are a more powerful and flexible alternative to the
+You may find that in many cases precompilers (`//css_pc` and `-pc`) are a more powerful and flexible alternative to the
 pre-execution script.
 
 ---
@@ -420,7 +431,7 @@ Note the script engine always sets the following environment variables:
  - `EntryScriptAssembly`     - location of the compiled script assembly
  - `location:<assm_hash>`    - location of the compiled script assembly.
 
-This variable is particularly useful as it allows finding the compiled assembly file from the inside of the script code. Even when the script loaded in-memory (InMemoryAssembly setting) but not from the original file. (e.g. `var location = Environment.GetEnvironmentVariable("location:" + Assembly.GetExecutingAssembly().GetHashCode()`);
+This variable is particularly useful as it allows finding the compiled assembly file from the inside of the script code. Even when the script loaded in-memory (`InMemoryAssembly` setting) but not from the original file. (e.g. `var location = Environment.GetEnvironmentVariable("location:" + Assembly.GetExecutingAssembly().GetHashCode()`);
 
 Note that by the default setting of 'location:<assm_hash>' is disabled. You can enable it by calling
 'CSScript.EnableScriptLocationReflection = true'.
@@ -445,10 +456,10 @@ During the script execution, CS-Script always injects a little object inspector 
 printing methods that mimic Python's 'print()'. It is particularly useful for object inspection in the absence of a
 proper debugger.
 
-Examples:
-  dbg.print("Now:", DateTime.Now)        - prints concatenated objects.
-  dbg.print(DateTime.Now)                - prints object and values of its properties.
-  dbg.printf("Now: {0}", DateTime.Now)   - formats and prints object and values of its fields and properties.
+Examples:<br>
+  dbg.print("Now:", DateTime.Now)        - prints concatenated objects.<br>
+  dbg.print(DateTime.Now)                - prints object and values of its properties.<br>
+  dbg.printf("Now: {0}", DateTime.Now)   - formats and prints object and values of its fields and properties.<br>
 
 ---
 

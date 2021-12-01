@@ -34,20 +34,19 @@ CLI execution caching is enabled by default. It is controlled via [-c switch](ht
 However in case of very intense sometimes instead of disabling caching completely, it may be more beneficial to perform fine caching control. These points will help you to understand some caching internals:
 
 * When a script file is compiled CS-Script always creates an assembly file, which is placed in the dedicated directory (cache) for further loading/execution.
-<br>
+
 * The compiled assembly file is always created. Regardless if the caching is enabled or not. Enabling caching simply enables using the previous compilation result (assembly) if it is still up to date.
-<br>
+
 * Location of the compiled script is deterministic and can be discovered by right-clicking the script file in explorer and selecting the corresponding option from the context menu. Alternatively, the cached script location can be deducted programmatically from the script file location:
   ```C#
   CSScript.GetCachedScriptPath("script full path");
   ```
   A typically all cache data is placed in `%temp%\CSSCRIPT\Cache\<scriptDirHash>`.
-<br>
+
 * The cache directories also contain some extra temporary files that are needed for injecting script specific metadata into the script assembly. This metadata is used to allow script reflecting itself: [Script Reflection](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Runtime-Environment-%28script-reflection%29).
-<br>
+
 * Cache directory doesn't grow endlessly and it is of a fixed size. Any temporary files that are no longer needed are always removed on script host exit event. Purging non-temporary but cached compiled scripts (e.g. if the source scripts do not exist anymore) can be done by executing `css cache -trim` command.<br>
 The script execution footprint on your system does not depend on the number of script executions but rather on the number of unique scripts present on the system and ever been executed. If it is detected that your cache is constantly growing then it needs to be reported as a defect so it can be fixed.
-<br>
 
 * Caching is not an obstruction but a help.
  There were a few reports about cached files being locked by the executing process leading to compiler error "Access to ...cs.compiled file is denied". This sort of problems is always caused by another process changing the script file and truing to compile while the script assembly is still loaded for execution. This scenario is rare but not entirely unusual. It's important to understand that it is a logical problem not a technical one. And while disabling caching will prevent locking it is a very heavy price to be paid and it doesn't address the problem directly.<br>
