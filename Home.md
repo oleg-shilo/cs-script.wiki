@@ -36,7 +36,7 @@ The [documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overv
 
 CS-Script comes in two forms: CLI for stand alone execution and a class library for hosting script engine in applications. Thank .NET 5 transparent runtime target model both CLI and hosting script engine support script execution on both .NET Core and .NET Framework runtimes.
 
-CLI can be installed from Choco (or [Releases](https://github.com/oleg-shilo/cs-script/releases)). Nuget package (class library) from [https://www.nuget.org](https://www.nuget.org/packages/CS-Script). See [Deployment](#Deployment) section below for details.
+CLI can be installed from Chocolatey (or [Releases](https://github.com/oleg-shilo/cs-script/releases)). Nuget package (class library) from [https://www.nuget.org](https://www.nuget.org/packages/CS-Script). See [Deployment](#Deployment) section below for details.
 
 Hosting samples can be found [here](https://github.com/oleg-shilo/cs-script.core/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs).
 

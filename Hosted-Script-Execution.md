@@ -4,7 +4,7 @@ _Further reading:_
 
 # Hosted script execution
 
-_CS-Script_ can be hosted by any CLR application. The best way to bring scripting in your application is to add the corresponding [NuGet package](https://www.nuget.org/packages/CS-Script/) to your Visual Studio project :
+CS-Script can be hosted by any CLR application. The best way to bring scripting in your application is to add the corresponding [NuGet package](https://www.nuget.org/packages/CS-Script/) to your Visual Studio project :
 
 ```
 Install-Package CS-Script
@@ -21,13 +21,13 @@ The package contains `CSScriptLib.dll` assembly, which is compiled for _.NET Sta
 
 #### _Setting up Evaluator_
 
-Any application hosting _CS-Script_ engine can execute C# code containing either fully defined types or code fragments (e.g. methods). It is important to note that _CS-Script_ is neither a compiler nor interpreter/evaluator. It is rather a runtime environment that relies for the code compilation by the standard compiling toolset available with any .NET installation. The first compiling services _CS-Script_ integrated was CodeDom. It is the very original compiler-as-service that was available starting from the first release of .NET Framework.
+Any application hosting CS-Script engine can execute C# code containing either fully defined types or code fragments (e.g. methods). It is important to note that CS-Script is neither a compiler nor interpreter/evaluator. It is rather a runtime environment that relies for the code compilation by the standard compiling toolset available with any .NET installation. The first compiling services CS-Script integrated was CodeDom. It is the very original compiler-as-service that was available starting from the first release of .NET Framework.
 
-While many may not consider CodeDom as 'true compiler-as-service', it actually is. The problem with CodeDom API is that it's inconvenient in require a great deal of manual runtime configuration. And it is exactly what _CS-Script_ is addressing.
+While many may not consider CodeDom as 'true compiler-as-service', it actually is. The problem with CodeDom API is that it's inconvenient in require a great deal of manual runtime configuration. And it is exactly what CS-Script is addressing.
 
 Later, some alternative proprietary compiler-as-service solutions became available. First Mono Evaluator and then Roslyn. Both demonstrated a completely different approach and understanding of what good scripting API should look like.
 
-Thus, all three scripting platforms were inconsistent with respect to each other and only partially overlapping functionality wise. And this is where _CS-Script_ comes to the rescue. It provides one unified generic interface transparent to the underlying compiler technology.
+Thus, all three scripting platforms were inconsistent with respect to each other and only partially overlapping functionality wise. And this is where CS-Script comes to the rescue. It provides one unified generic interface transparent to the underlying compiler technology.
 
 **_With the latest development in the .NET ecosystem, CodeDom and Mono have been discontinued. Thus, CS-Script implements its own equivalent of CodeDom ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine))._**
 
@@ -160,7 +160,7 @@ var getFirst = CSScript.Evaluator
 
 string[] values = "aa,bb,cc".Split(',');
 
-//cannot pass values directly
+// cannot pass values directly
 string first = getFirst(new object[] { values });
 ```
 
@@ -186,7 +186,7 @@ Additionally, you can also reference any custom assembly:
 IEvaluator evaluator = CSScript.Evaluator;
 string code = "<some C# code>"; // IE ICalc implementation
 
-evaluator.Reset(false); //clear all ref assemblies
+evaluator.Reset(false); // clear all ref assemblies
 
 dynamic script = evaluator
     .ReferenceAssembliesFromCode(code)

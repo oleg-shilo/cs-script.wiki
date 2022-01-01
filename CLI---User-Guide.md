@@ -10,7 +10,7 @@ CS-Script deployment model is based on two distinctive distribution approaches:
 
 * __*Automated*__
 
-  You can use either an automated deployment on Windows (Choco) or a simple terminal command on Linux. The details can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#installing-cs-script).
+  You can use either an automated deployment on Windows (Chocolatey) or a simple terminal command on Linux. The details can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#installing-cs-script).
 
 ## Quick Start
 

@@ -12,7 +12,7 @@ CS-Script integration with Visual studio comes in two forms.
 
 _Shell extensions (Windows only)_
 
-If you want to be able to open any script file in Visual Studio with CS-Script specific shell context menu, you can use "Shell-X" for that. Just install it from Choco:
+If you want to be able to open any script file in Visual Studio with CS-Script specific shell context menu, you can use "Shell-X" for that. Just install it from Chocolatey:
 
 ```
 choco install shell-x

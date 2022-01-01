@@ -1,6 +1,6 @@
-_Script stand-alone execution is the most mature and stable part of CS-Script feature set. Thus, the major online documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article, on the other hand, is the most concise and concentrated description of the relevant content and in vast majority of the cases, it will be fully sufficient for the majority of the readers. In all other cases (e.g. older versions of CS-Script) please refer to the legacy [Documentation online](https://www.cs-script.net/cs-script/help-legacy/root/)._
+_Script stand-alone execution is the most mature and stable part of CS-Script feature set. Thus, the major documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article, on the other hand, is the most concise and concentrated description of the relevant content and in vast majority of the cases, it will be fully sufficient for the majority of the readers. In all other cases (e.g. older versions of CS-Script) please refer to the legacy [Online documentation](https://www.cs-script.net/cs-script/help-legacy/root/)._
 
-_CS-Script_ allows direct single-step execution of files containing ECMA-compliant C# code.
+CS-Script allows direct single-step execution of files containing ECMA-compliant C# code.
 Canonical _Hello World_ script:
 ```C#
 using System;
@@ -43,7 +43,7 @@ Interestingly enough you can use CS-Script on a system that only has .NET Runtim
 
 ### Installing CS-Script engine
 
-The simplest way to start using _CS-Script_ is to install it from Chocolatey, which is a repository for the Windows software packages. Chocolatey it is a Windows version of Linux _apt-get_. _CS-Script_ can be installed with the following command:
+The simplest way to start using CS-Script is to install it from Chocolatey, which is a repository for the Windows software packages. Chocolatey it is a Windows version of Linux _apt-get_. CS-Script can be installed with the following command:
 
 ```txt
 C:\> choco install cs-script
@@ -51,7 +51,7 @@ C:\> choco install cs-script
 
 If you want to install CS-Script on Linux (e.g. Ubuntu) you can use Debian package included in every release.
 
-You can copy the terminal command for the specific release from the [release page](https://github.com/oleg-shilo/cs-script/releases). Below is the example of the command for installing CS-Script version 4.1.0.0.
+You can copy the terminal command for the specific release from the corresponding release page on the [Releases](https://github.com/oleg-shilo/cs-script/releases). Below is the example of the command for installing CS-Script version 4.1.0.0.
 
 ```txt
 repo=https://github.com/oleg-shilo/cs-script/releases/download/v4.1.0.0/; file=cs-script_4.1-0.deb; rm $file; wget $repo$file; sudo dpkg -i $file
@@ -70,9 +70,9 @@ Created: C:\Users\user\test.exe
 
 ## Features
 
-From the start, _CS-Script_ was heavily influenced by Python and the developer experiences it delivers. Thus, it tries to match the most useful Python features (apart from the Python syntax). Here are some highlight of the _CS-Script_ features.
+From the start, CS-Script was heavily influenced by Python and the developer experiences it delivers. Thus, it tries to match the most useful Python features (apart from the Python syntax). Here are some highlight of the CS-Script features.
 
-* Scripts are written in 'plain vanilla' CLS-compliant C#. Though classless scripts (top-level statements) are also supported.
+* Scripts are written in plain vanilla CLS-compliant C#. Though classless scripts (top-level statements) are also supported.
 * Remarkable execution speed matching performance of compiled managed applications.
 * Including (referencing) dependency scripts from the main script.
 * Referencing external assemblies from the script.
@@ -81,11 +81,11 @@ From the start, _CS-Script_ was heavily influenced by Python and the developer e
 * Building a self-sufficient executable from the script.
 * Possibility to plug in external compiling services for supporting alternative script syntax (e.g. VB, C++)
 * Scripts can be executed on Windows, Linux and MacOS (.NET5 needs to be present).
-* Full integration with Windows, Visual Studio, VSCode, Notepad++ (_CS-Script_ plugin for Notepad++ brings true IntelliSense to the 'peoples editor'), Sublime Text 3
+* Full integration with Windows, Visual Studio, VSCode, Notepad++ (CS-Script plugin for Notepad++ brings true IntelliSense to the 'peoples editor'), Sublime Text 3
 
-## _CS-Script_ directives
+## CS-Script directives
 
-_CS-Script_ relies on so called 'script directives' for implementing some features. These directives are the C# comments that do not obstruct standard C# compilers and yet provide user defined instructions for the script engine.
+CS-Script relies on so called 'script directives' for implementing some features. These directives are the C# comments that do not obstruct standard C# compilers and yet provide user defined instructions for the script engine.
 
 _Simple WebAPI server top-level statement script:_
 ```C#
@@ -109,14 +109,14 @@ WebApi.SimpleHost
 
 The complete set of the directives as well as the details about the complete scripting syntax can be found here: https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax
 
-## _CS-Script_ CLI
+## CS-Script CLI
 
 A complete documentation for the CLI command can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface).
 
 
 ## Editing scripts
 
-The scripts can be edited with any suitable text editor. Though if want to take advantage of IntelliSense you may prefer Visual Studio or VSCode with _CS-Script_ extensions.
+The scripts can be edited with any suitable text editor. Though if want to take advantage of IntelliSense you may prefer Visual Studio or VSCode with CS-Script extensions.
 
 You can also use _Notepad++_ or _Sublime Text 3_ with CS-Script extensions. While these editors do not have debugging tools they are still very capable and will be an adequate choice for most of the cases.
 
@@ -124,5 +124,5 @@ VSCode is arguable is the most versatile editor out of all. It is a true IDE and
 
 CS-Script has two built-in commands for easy loading scripts in Visual Studio and VSCode
 
-Though in many cases you may be better off with just Notepad++. You will need to enable [C# IntelliSense plugin](http://csscriptnpp.codeplex.com/) from the plugin manager. This plugin was developed specifically to allow VS-like experience when dealing with C# scripts and any C# code. The plugin comes with its own _CS-Script_ package and allows true C# IntelliSense assisted editing as well as the execution and debugging.
+Though in many cases you may be better off with just Notepad++. You will need to enable [C# IntelliSense plugin](http://csscriptnpp.codeplex.com/) from the plugin manager. This plugin was developed specifically to allow VS-like experience when dealing with C# scripts and any C# code. The plugin comes with its own CS-Script package and allows true C# IntelliSense assisted editing as well as the execution and debugging.
 ![image](http://csscript.net/npp/css_npp.gif)
