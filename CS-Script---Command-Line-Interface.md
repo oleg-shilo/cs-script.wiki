@@ -102,7 +102,7 @@ Passes compiler options directly to the language compiler.
 
 ---
 
-### `-ng|-engine:<csc:dotnet>]`
+### `-ng|-engine:<csc|dotnet|roslyn>]`
 Forces compilation to be done by one of the supported .NET engines.
 
 `dotnet` - dotnet.exe compiler; this is the most versatile compilation engine though it does have a startup overhead when running the script for the first time. It requires .NET SDK to be installed on the target system.
