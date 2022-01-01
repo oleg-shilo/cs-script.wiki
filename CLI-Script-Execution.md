@@ -1,4 +1,4 @@
-_Script stand-alone execution is the most mature and stable part of CS-Script feature set. Thus, the major online documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article, on the other hand, is the most concise and concentrated description of the relevant content and in wast majority of the cases, it will be fully sufficient for the majority of the readers. In all other cases (e.g. older versions of CS-Script) please refer to the legacy [Documentation online](https://www.cs-script.net/cs-script/help-legacy/root/)._
+_Script stand-alone execution is the most mature and stable part of CS-Script feature set. Thus, the major online documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article, on the other hand, is the most concise and concentrated description of the relevant content and in vast majority of the cases, it will be fully sufficient for the majority of the readers. In all other cases (e.g. older versions of CS-Script) please refer to the legacy [Documentation online](https://www.cs-script.net/cs-script/help-legacy/root/)._
 
 _CS-Script_ allows direct single-step execution of files containing ECMA-compliant C# code.
 Canonical _Hello World_ script:
@@ -39,7 +39,7 @@ The simplest way to execute the C# script is to run the script engine (css) and 
 CS-Script requires .NET 5 or higher: https://dotnet.microsoft.com/download/dotnet.
 CS-Script relies on .NET tools (compilers) when it executes scrips. Meaning that you will need to ensure a complete .NET suite (that includes SDK) is installed.
 
-Interestingly enough you can us CS-Script on the system that only has .NET Runtime installed but no SDK (.NET tools). This is because one of the supported engines, Roslyn, does not require any extra tools. Though it does have [some limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#cs-script-cli-1).
+Interestingly enough you can use CS-Script on a system that only has .NET Runtime installed but no SDK (.NET tools). This is because one of the supported engines, Roslyn, does not require any extra tools. Though it does have [some limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#cs-script-cli-1).
 
 ### Installing CS-Script engine
 
@@ -70,7 +70,7 @@ Created: C:\Users\user\test.exe
 
 ## Features
 
-From the start, _CS-Script_ was heavily influenced by Python and the developer experiences it delivers. Thus, the it tries to match the most useful Python features (apart from the Python syntax). Here are some highlight of the _CS-Script_ features.
+From the start, _CS-Script_ was heavily influenced by Python and the developer experiences it delivers. Thus, it tries to match the most useful Python features (apart from the Python syntax). Here are some highlight of the _CS-Script_ features.
 
 * Scripts are written in 'plain vanilla' CLS-compliant C#. Though classless scripts (top-level statements) are also supported.
 * Remarkable execution speed matching performance of compiled managed applications.

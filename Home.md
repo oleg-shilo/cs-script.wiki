@@ -6,7 +6,7 @@
 
 > CS-Script platform is used worldwide for extending the applications functionality with scripting and as a general purpose scripting environment. It is used by both enthusiasts and by professional programmers. It found its way to nonprofit organizations (e.g. educational institutes) as well as to commercial organizations. These are just a few examples: [MediaPortal](http://www.team-mediaportal.com/), FlashDevelop, [K2 API](http://www.flashdevelop.org/wikidocs/index.php?title=Main_Page), [SF.net](http://www.sf.net/) ("WinTin"), [BonSAI](http://www.mikekreuzer.com/bonsai.htm), [AyaNova](http://api.ayanova.com/AyaScript/index.htm) (service management software)...
 
-In 15 April 2014 (10 years after the first public release) CS-Script has been re-released under MIT license and since then its source code is hosted on GitHub. At the time of creating this repository CS-Script has been downloaded ~270,000 times world wide. And more than 1,000,000 (at Jul 2017) via Notepad++ plugin manager.
+On 15 April 2014 (10 years after the first public release) CS-Script was re-released under MIT license and since then its source code is hosted on GitHub. At the time of creating this repository CS-Script had been downloaded ~270,000 times world wide. And more than 1,000,000 (at Jul 2017) via Notepad++ plugin manager.
 
 At this site you will find:
 
@@ -18,7 +18,7 @@ At this site you will find:
 
 * This very website (GitHub Wiki) is the best place to search for the latest documentation. Particularly regarding the hosted script execution as it is the most dynamic and actively changing part of the CS-Script interface/functionality. This is where you can find the most concise information about the mainstream features of CS-Script. It is also the place where you can ask the questions, make feature requests and report defects.
 
-* The all released packages (including NuGet) contain CSScriptLib.chm file, which is an offline documentation for the CSScriptLib.dll assembly. This is the assembly that you need to uses if you need to host CS-Script engine in your application. While it is a true API (not user manual) documentation, it is full of code samples that can be extremely useful during the development. This documentation is a SandCastle compiled version of the API XML documentation (CSCSriptLib.xml). Thus, it is also immediately and fully available via your IDE like VSCode or Visual Studio.
+* The all released packages (including NuGet) contain CSScriptLib.chm file, which is an offline documentation for the CSScriptLib.dll assembly. This is the assembly that you need to use if you need to host CS-Script engine in your application. While it is a true API (not user manual) documentation, it is full of code samples that can be extremely useful during the development. This documentation is a SandCastle compiled version of the API XML documentation (CSCSriptLib.xml). Thus, it is also immediately and fully available via your IDE like VSCode or Visual Studio.
 
 * The easiest way to access the most versatile form of documentation for CS-Script CLI is the help output of the script engine itself (cscs.exe or css.exe). Just execute it with the `-?` or `-help` argument and it will print the whole help document.
 
@@ -27,8 +27,8 @@ At this site you will find:
     Just run the script with `-vs` argument and it will open Visual Studio and load the complete script project created on-fly: `css -vs script.cs`
 
   * _**Linux/Windows**_
-    You can either load the existing script into it with `css -vscode .\script.cs` or [create a new script](https://user-images.githubusercontent.com/16729806/108838856-53b3e500-7628-11eb-8979-9b464484afec.gif) within the IDE if you install the [CS-Script extension](https://marketplace.visualstudio.com/items?itemName=oleg-shilo.cs-script).
-    Alternatively, you can open the file in VSCode with its own CLI command: `code .\script.cs`.
+    You can either load the existing script into VSCode with `css -vscode .\script.cs` or [create a new script](https://user-images.githubusercontent.com/16729806/108838856-53b3e500-7628-11eb-8979-9b464484afec.gif) within the IDE if you install the [CS-Script extension](https://marketplace.visualstudio.com/items?itemName=oleg-shilo.cs-script).
+    Alternatively, you can open the file in VSCode with its own CLI command: `code .\script.cs`
 
 ## Overview
 
@@ -36,7 +36,7 @@ The [documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overv
 
 CS-Script comes in two forms: CLI for stand alone execution and a class library for hosting script engine in applications. Thank .NET 5 transparent runtime target model both CLI and hosting script engine support script execution on both .NET Core and .NET Framework runtimes.
 
-CLI can be installed from Choco (or [Releases](https://github.com/oleg-shilo/cs-script/releases)). See Deployment section below). Nuget package (class library) from [https://www.nuget.org](https://www.nuget.org/packages/CS-Script).
+CLI can be installed from Choco (or [Releases](https://github.com/oleg-shilo/cs-script/releases)). Nuget package (class library) from [https://www.nuget.org](https://www.nuget.org/packages/CS-Script). See [Deployment](#Deployment) section below for details.
 
 Hosting samples can be found [here](https://github.com/oleg-shilo/cs-script.core/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs).
 
@@ -89,25 +89,25 @@ ICalc calc = CSScript.Evaluator
                      .LoadCode<ICalc>(@"using System;
                                         public class Script : ICalc
                                         {
-                                            public int Sum(int a, int b)
+                                            public int Add(int a, int b)
                                             {
-                                                return a+b;
+                                                return a + b;
                                             }
                                         }");
 
-int result = calc.Sum(1, 2);
+int result = calc.Add(1, 2);
 ```
 
 Or scripts with simple code fragments:
 
 ```C#
 dynamic script = CSScript.Evaluator
-                         .LoadMethod(@"int Product(int a, int b)
+                         .LoadMethod(@"int Multiply(int a, int b)
                                        {
                                            return a * b;
                                        }");
 
-int result = script.Product(3, 2);
+int result = script.Multiply(3, 2);
 ```
 
 
@@ -130,7 +130,7 @@ _**Windows (choco)**_
 ```
 choco install cs-script
 ```
-Read more on Chocolatey and how to enable it on your version of windows here: https://chocolatey.org/
+Read more on Chocolatey and how to enable it on your version of Windows here: https://chocolatey.org/
 
 _**Manual**_
 Just unpack the corresponding 7z file from [Releases](https://github.com/oleg-shilo/cs-script/releases) page and start using the script engine executable `cscs`.

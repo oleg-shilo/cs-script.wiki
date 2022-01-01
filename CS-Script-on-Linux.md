@@ -16,7 +16,7 @@ _CS-Script requires .NET 5 or higher.<br>Note that since .NET 5 is hosted on the
   Each [release page](https://github.com/oleg-shilo/cs-script/releases) contains the release description with the corresponding command text that you can simply copy and execute in terminal.
 
 - Alternatively, you can download the latest package (_cs-script&lt;max-ver&gt;.deb_) from [releases page](https://github.com/oleg-shilo/cs-script/releases).<br>
-  Install the package either by double-clicking the _.deb_ file or with<br>`'sodo dpkg -i cs-script_*.deb'`.
+  Install the package either by double-clicking the _.deb_ file or with<br>`'sudo dpkg -i cs-script_*.deb'`.
 
 ### Manual installation
 

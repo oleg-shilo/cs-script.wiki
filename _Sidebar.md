@@ -1,6 +1,6 @@
 # Pages
-* [[Home (+)|Home]]
-* [[CS Script Overview|CS Script Overview]]
+* [[Home|Home]]
+* [[CS-Script Overview|CS-Script Overview]]
 * [[Hosted Script Execution|Hosted Script Execution]]
 * [[CLI Script Execution|CLI Script Execution]]
   * [[CLI - User Guide|CLI - User Guide]]
