@@ -16,7 +16,7 @@ At this site you will find:
 
 ## How to use CS-Script resources
 
-* This very website (GitHub Wiki) is the best place to search for the latest documentation. Particularly regarding the hosted script execution as it is the most dynamic and actively changing part of the CS-Script interface/functionality. This is where you can find the most concise information about the mainstream features of CS-Script. It is also the place where you can ask the questions, make feature requests and report defects.
+* This very website (GitHub Wiki) is the best place to search for the latest documentation. Particularly regarding the hosted script execution as it is the most dynamic and actively changing part of the CS-Script interface/functionality. This is where you can find the most concise information about the mainstream features of CS-Script. You can also use the project GitHub [project page](https://github.com/oleg-shilo/cs-script/issues) to ask the questions, make feature requests and report defects.
 
 * The all released packages (including NuGet) contain CSScriptLib.chm file, which is an offline documentation for the CSScriptLib.dll assembly. This is the assembly that you need to use if you need to host CS-Script engine in your application. While it is a true API (not user manual) documentation, it is full of code samples that can be extremely useful during the development. This documentation is a SandCastle compiled version of the API XML documentation (CSCSriptLib.xml). Thus, it is also immediately and fully available via your IDE like VSCode or Visual Studio.
 
@@ -32,7 +32,7 @@ At this site you will find:
 
 ## Overview
 
-The [documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview) is an excellent starting point for exploring CS-Script features. But if you want just to dive in then jump to the [How-to](howto.md) guide.
+The [documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview) is an excellent starting point for exploring CS-Script features. But if you want just to dive in then jump to the more focused pages for [CLI](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution) and [hosted](https://github.com/oleg-shilo/cs-script/wiki/Hosted-Script-Execution) script execution.
 
 CS-Script comes in two forms: CLI for stand alone execution and a class library for hosting script engine in applications. Thank .NET 5 transparent runtime target model both CLI and hosting script engine support script execution on both .NET Core and .NET Framework runtimes.
 
@@ -148,6 +148,6 @@ You can  host script engine in any .NET application.
 You can use Visual Studio console application project and [NuGet package](https://www.nuget.org/packages/CS-Script/) as the starting point.
 
 ```
-PM> Install-Package CS-Script
+Install-Package CS-Script
 ```
 The hosting samples can be found here: https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs
