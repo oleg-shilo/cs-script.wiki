@@ -429,11 +429,11 @@ Note the script engine always sets the following environment variables:
  - `cscs_exe_dir`            - script engine directory
  - `EntryScript`             - location of the entry script
  - `EntryScriptAssembly`     - location of the compiled script assembly
- - `location:<assm_hash>`    - location of the compiled script assembly.
+ - `location:<asm_hash>`    - location of the compiled script assembly.
 
 This variable is particularly useful as it allows finding the compiled assembly file from the inside of the script code. Even when the script loaded in-memory (`InMemoryAssembly` setting) but not from the original file. (e.g. `var location = Environment.GetEnvironmentVariable("location:" + Assembly.GetExecutingAssembly().GetHashCode()`);
 
-Note that by the default setting of 'location:<assm_hash>' is disabled. You can enable it by calling
+Note that by the default setting of 'location:<asm_hash>' is disabled. You can enable it by calling
 'CSScript.EnableScriptLocationReflection = true'.
 
 The following is the optional set of environment variables that the script engine uses to improve the user experience:
