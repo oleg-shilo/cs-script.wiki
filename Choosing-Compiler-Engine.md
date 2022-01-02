@@ -161,4 +161,5 @@ _Cons_
 
 - Cannot reference Nuget packages.
 - Requires special considerations when importing other scripts into the master script as they are simply merged together. This may lead to the collisions of the `using <namespace>;` statements.
+- Does not allow multi-module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions).
 - Declaring namespaces is prohibited by the underlying Roslyn compiler.
