@@ -167,13 +167,16 @@ string first = getFirst(new object[] { values });
 Though if strongly typed delegate is preferred then you can use `LoadDelegate` instead:
 
 ```C#
-Func<int, int, int> multiply = CSScript.Evaluator
-                                      .LoadDelegate<Func<int, int, int>>(
-                                              @"int Multiply(int a, int b)
-                                                {
-                                                    return a * b;
-                                                }");
-int result = multiply(3, 2);
+Func<string[], string> getFirst = CSScript.Evaluator
+                                       .LoadDelegate<Func<string[], string>>(
+                                               @"string GetFirst(string[] values)
+                                                 {
+                                                     return values[0];
+                                                 }");
+                                                 
+string[] values = "aa,bb,cc".Split(',');
+
+string result = getFirst(values);
 ```
 
 ##### _Referencing assemblies_
@@ -210,7 +213,8 @@ While you can reference the assemblies from the hosting code, an alternative mec
 
 This referencing approach is based on the CS-Script special in-script directives `//css_*`. These directives are placed directly in the code and allow:
 - Referencing assemblies with [//css_reference](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_reference)
-- Importing other scripts with [//css_include](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_include)
+- Importing other scripts with [//css_include](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_include)<br>
+  This directive is a lighter version of [//css_import](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_inmport). `//css_include` is a prefered option on most of the cases as you only need to use `//css_import` if you are importing a script that already has _static main_ colliding with the _static main_ of your primary script in CLI scenarios.<br>
   _While CodeDom engine supports `//css_include` fully, Roslyn engine does it with [limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#pros-and-cons).
   Thus, Roslyn API does not allow multi module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions)._
 
@@ -220,11 +224,9 @@ _**Script unloading - avoiding memory leaks**_
 
 Prior .NET Core 3.0, CLR had a fundamental by-design constraint/flaw that was preventing loaded assemblies from being unloaded. This in turn had a dramatic usability impact on scripting, as the script being executed must be loaded in a caller AppDomain as an assembly.
 
-<ul style="font-size: 0.7em;font-style: italic;"> <li style="list-style-type: none; padding-left: 40px;">
-Thus, once script (as in fact any assembly) loaded it cannot be unloaded. Thus, leads to the situation when the AppDomain is stuffed with abandoned assemblies and a new one is added every single time a new script executed. This behavior is a well-known design flaw in the CLR architecture. It has been reported, acknowledged by Microsoft as a problem and ... eventually dismissed as "hard to fix". Instead of fixing it MS offered a work around - "a dynamically loaded assembly should be loaded into remote temporary AppDomain, which can be unloaded after the assembly routine execution".
+> Thus, once script (as in fact any assembly) loaded it cannot be unloaded. Thus, leads to the situation when the AppDomain is stuffed with abandoned assemblies and a new one is added every single time a new script executed. This behavior is a well-known design flaw in the CLR architecture. It has been reported, acknowledged by Microsoft as a problem and ... eventually dismissed as "hard to fix". Instead of fixing it MS offered a work around - "a dynamically loaded assembly should be loaded into remote temporary AppDomain, which can be unloaded after the assembly routine execution".<br>
+A convenient script unloading based on "Remote AppDomain" work around was available in CS-Script from the first release - class `AsmHelper`. Though it's no longer distributed with CS-Script as "Remote AppDomain" work around is no longer recommended due to the native CLR support for assembly unloading in the latest .NET Core releases. Though if you are interested, you can find it [here](https://github.com/oleg-shilo/cs-script.net-framework/blob/245bcb58db8be9f2ff47fffcd77240d971c7b978/Source/CSScriptLibrary/AsmHelper.cs).
 
-A convenient script unloading based on "Remote AppDomain" work around was available in CS-Script from the first release.
-</li></ul>
 
 Eventually, after 17 years of delay the assembly unloading became available with the introduction of the `AssemblyLoadingContext.IsCollectible`. CS-Script offers convenient extension method `Assembly.Unload()` for that:
 
