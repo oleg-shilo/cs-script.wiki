@@ -1,4 +1,4 @@
-_This top-level Wiki documentation in most of the cases is fully sufficient for the development with CS-Script. It reflects the current state of CS-Script and all most recent API changes. Though in some cases (e.g. legacy topics) you may find it useful to consult the [online documentation](https://www.cs-script.net/cs-script/help-legacy/root/) on the [CS-Script Home Page](http://www.cs-script.net/)._
+_This Wiki documentation in most of the cases is fully sufficient for the development with CS-Script. It reflects the current state of CS-Script and all most recent API changes. Though in some cases (e.g. legacy topics) you may find it useful to consult the legacy [online documentation](https://www.cs-script.net/cs-script/help-legacy/root/)._
 ***
 _Further reading:_
 * _[[Hosted Script Execution|Hosted Script Execution]]_
@@ -26,7 +26,11 @@ CS-Script is one of the most mature C# scripting frameworks available today. CS-
 
 Things have changed since then. Today Microsoft is behind the ongoing _Roslyn_ effort - their own compiler-as-service solution. _Mono_ also has its compiler-as-service (Mono.CSharp) released around 2010 (discontinued since .NET5 arrival). Though CS-Script remains one of the best choices of scripting platform due to the unorthodox conceptual approaches and unique features not found in other solutions.
 
-What makes CS-Script so different is the comprehensive approach to scripting as a software development technique that has various applications (beyond just simple "eval"). CS-Script was hugely influenced by _Python_. In fact, many CS-Script features were "borrowed" from _Python_: referencing external scripts and assemblies, caching, converting scripts into self-sufficient executables. And similarly to _Python_, CS-Script provides the answer for CLI (script file) execution by the script engine executable and hosted script (file or in-memory text) execution by the script engine hosted by the user application.
+What makes CS-Script so different is the comprehensive approach to scripting as a software development technique that has various applications (beyond just simple "eval"). CS-Script was hugely influenced by Python. In fact, many CS-Script features were "borrowed" from Python: referencing external scripts and assemblies, caching, converting scripts into self-sufficient executables. 
+
+And similarly to Python, CS-Script provides the answer for two conceptual scripting use cases: 
+- script file execution by the stand alone script engine 
+- hosted script (file or in-memory text) execution by the script engine hosted by a user application.
 
 For the hosted script execution CS-Script provides one unified interface, which allows switching between underlying compiling services (csc, dotnet and Roslyn) without the need to change the hosting code.
 
@@ -60,7 +64,7 @@ Some of the important features of CS-Script are:
 * Full integration with _Visual Studio_, _VSCode_, _Sublime Text 3_ and _Notepad++_ (CS-Script extension for Notepad++ brings true _IntelliSense_ to the 'people's editor').
 * ...
 
-You can find all the details about CLI script execution for the older versions in the legacy [Online documentation ](https://www.cs-script.net/cs-script/help-legacy/root//).
+You can find all the details about CLI script execution for the older versions in the legacy [Online documentation ](https://www.cs-script.net/cs-script/help-legacy/root/).
 
 The default CS-Script distribution includes various components that make scripting experience comfortable and yet it in many cases a single script engine file is sufficient for the scripting execution.
 
@@ -73,11 +77,25 @@ _Additional [[documentation|Hosted Script Execution]]_
 CS-Script can be hosted by any CLR application. The easiest way to do this is to add it as a [NuGet package](https://www.nuget.org/packages/CS-Script/).
 CS-Script allows executing entire script files or C# code fragments. And similarly to the CLI script execution user can choose the compilation engine (csc or Roslyn). The choice can be dictated by the performance, deployment and maintainability considerations. The convenience of the hosting API is not one of the considerations as it is the same for all compiler engines. This is because CS-Script encapsulates all three supported C# compilers into a single unified interface CSScript.Evaluator. Thus, changing the compiling engine becomes a merely configuration exercise.
 
-_**NOTE:** By default `CSScript.Evaluator` always returns a new instance of `IEvaluator`. If this behavior is undesired change the evaluator access policy by setting `CSScript.EvaluatorConfig.Access` value._
+_**NOTE:** By default `CSScript.Evaluator` always returns a new instance of the evaluator, which implements `IEvaluator` interface (e.g. `RoslynEvaluator`). If this behavior is undesired change the evaluator access policy by setting `CSScript.EvaluatorConfig.Access` value._
 
-The evaluator allow executing either code fragments or entire class(es) definitions. Script can automatically access host types without any restrictions except type's visibility (public vs. private). Scripted objects can be accessed dynamically (via 'dynamic') or statically via interface inheritance or duck-typing or via strongly typed delegates:
+The evaluator allow executing either code fragments or entire class(es) definitions. Script can automatically access host types without any restrictions except type's visibility (public vs. private). Scripted objects can be accessed:
+- dynamically (via 'dynamic')
+- statically via the interface  
+- duck-typing 
+- via strongly typed delegates:
 
-Accessing the script members dynamically:
+This is the example of accessing `Add` method that is implemented as a script:
+
+_Precondition: the host application defines `ICalc` interface_
+```
+public interface ICalc
+{
+    int Add(int a, int b);
+}
+```
+
+__*Accessing the script members dynamically:*__
 
 ```C#
 dynamic script = CSScript.Evaluator
@@ -93,26 +111,40 @@ dynamic script = CSScript.Evaluator
 int result = script.Add(1, 2);
 ```
 
-Loading strongly typed delegate:
+__*Accessing the script members statically:*__
 
 ```C#
-var multiply = CSScript.Evaluator
-                      .LoadDelegate<Func<int, int, int>>(
-                                  @"int Multiply(int a, int b)
-                                    {
-                                        return a * b;
-                                    }");
-int result = multiply(3, 2);
+ICalc script = CSScript.Evaluator
+                       .LoadCode<ICalc>(@"using System;
+                                          public class Script : ICalc
+                                          {
+                                              public int Add(int a, int b)
+                                              {
+                                                  return a + b;
+                                              }
+                                          }");
+
+int result = script.Add(1, 2);
 ```
 
-Interface alignment (duck-typing). Note that class `Script` doesn't inherit from `ICalc`. Instead, the script engine wraps the script object into dynamically generated proxy of `ICalc` type:
+
+__*Loading strongly typed delegate:*__
 
 ```C#
-public interface ICalc
-{
-    int Add(int a, int b);
-}
-...
+var Add = CSScript.Evaluator
+                  .LoadDelegate<Func<int, int, int>>(
+                             @"int Add(int a, int b)
+                               {
+                                   return a + b;
+                               }");
+int result = Add(3, 2);
+```
+
+__*Duck-typing (interface alignment)*__
+
+Note that class `Script` doesn't implement `ICalc`. Instead, the script engine wraps the script object into dynamically generated proxy of `ICalc` type:
+
+```C#
 ICalc script = CSScript.Evaluator
                        .LoadCode<ICalc>(@"using System;
                                           public class Script
