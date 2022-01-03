@@ -254,7 +254,9 @@ _**Tips and Hints**_
 
 - When it comes to the interaction between the script and the host application it makes sense to consider it as the interaction of an application and assemblies it loads at runtime. Thus all public types of the host application are visible from the referenced assemblies. You can still pass even the types that are unknown to this assembly but in this case, the type needs to be "downgraded" to a more generic one (e.g. `object`).  
 
-- Error handling can be tricky with scripting. The errors that are the result of the script business logic are trivial to handle with a canonical exception handling technique. But the errors that are the result of the script definition mistake (e.g. syntax errors) require an extra attention. Thus any script syntax error will throw a special type of exception - `CompilerException`:<br>
+- Another important point is that all the limitations of the CLR are still to be dealt with when you are implementing scripted scenarios. Thus assembly unloading or memory leaks triggered by the .NET default event notification implementation will need to be addressed one or another way (see an interesting discussion on the topic [here](https://github.com/oleg-shilo/cs-script/issues/109#issuecomment-372925006)).
+
+- Error handling can be tricky with scripting. The errors that are the result of the script business logic are trivial to handle with a canonical exception handling technique. But the errors that are the result of the script definition mistake (e.g. syntax errors) require extra attention. Thus any script syntax error will throw a special type of exception - `CompilerException`:<br>
 ![](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/compiler_ex.png)
 
 ***
