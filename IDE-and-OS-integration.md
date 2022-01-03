@@ -6,11 +6,11 @@ Instead of developing its own REPL CS-Script makes a strong emphasis on a dedica
 
 When developing stand-alone scripts you have two IDEs to choose from:
 
-<u>**Visual Studio**</u>
+### <u>**Visual Studio**</u>
 
 CS-Script integration with Visual studio comes in two forms.
 
-_Shell extensions (Windows only)_
+#### _Shell extensions (Windows only)_
 
 If you want to be able to open any script file in Visual Studio with CS-Script specific shell context menu, you can use "Shell-X" for that. Just install it from Chocolatey:
 
@@ -26,12 +26,12 @@ And then configure it to handle *.cs files by copying the content of the `<CS-Sc
 
 The script file will not be just loaded in VS but the appropriate project infrastructure will be created on the fly. Thus, you will be able to take advantage of the full power of VS and edit, execute and debug your script as any other C# code.
 
-_Visual Studio 'CS-Script Tools' extension_
+#### _Visual Studio 'CS-Script Tools' extension_
 
 This extension delivers the same experience as provided by shell extensions but without leaving Visual Studio.
 See [Visual Studio Gallery page](https://marketplace.visualstudio.com/items?itemName=OlegShilo.CS-ScriptToolsVS2017) for more details.
 
-<u>**Notepad++**</u>
+### <u>**Notepad++**</u>
 
 While arguably nothing can compete with the power of Visual Studio in many cases the 'peoples editor' Notepad++ is a more attractive and practical alternative.
 
@@ -49,7 +49,7 @@ The plugin home page contains plenty of details about the product but to put it 
 
 ![image](https://raw.githubusercontent.com/oleg-shilo/cs-script.npp/master/wiki/css_npp.gif)
 
-<u>**Sublime Text 3**</u>
+### <u>**Sublime Text 3**</u>
 
 Another great and lightweight option is the [CS-Script extension for _Sublime Text_ editor](https://github.com/oleg-shilo/cs-script-sublime). The user experience is very similar to _Notepad++_:
 
