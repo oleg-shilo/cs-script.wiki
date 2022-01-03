@@ -1,6 +1,6 @@
 # Support for .NET 5
 
-_Note, this roadmap has been already achieved. But the Wiki page is kept as a historical record of the transitioning from .NET Framework to .NET._
+_Note, the .NET 5 roadmap has been already achieved. But the Wiki page is kept as a historical record of the transitioning from .NET Framework to .NET._
 
 ## History
 
