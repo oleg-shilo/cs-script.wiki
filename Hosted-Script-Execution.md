@@ -1,6 +1,5 @@
 _Further reading:_
 * _[[Choosing Compiler Engine|Choosing Compiler Engine]]_
-* _[Script Hosting Guideline](https://www.cs-script.net/cs-script/help-legacy/root/indexGuideline.html)_
 
 # Hosted script execution
 
@@ -21,15 +20,15 @@ The package contains `CSScriptLib.dll` assembly, which is compiled for _.NET Sta
 
 #### _Setting up Evaluator_
 
-Any application hosting CS-Script engine can execute C# code containing either fully defined types or code fragments (e.g. methods). It is important to note that CS-Script is neither a compiler nor interpreter/evaluator. It is rather a runtime environment that relies for the code compilation by the standard compiling toolset available with any .NET installation. The first compiling services CS-Script integrated was CodeDom. It is the very original compiler-as-service that was available starting from the first release of .NET Framework.
+Any application hosting CS-Script engine can execute C# code containing either fully defined types or code fragments (e.g. methods). It is important to note that CS-Script is neither a compiler nor an interpreter/evaluator. It is rather a runtime environment that relies on the code compilation by the standard compiling toolset available with any .NET installation. The first compiling services CS-Script integrated was CodeDom. It is the very original compiler-as-service that was available starting from the first release of .NET Framework.
 
 While many may not consider CodeDom as 'true compiler-as-service', it actually is. The problem with CodeDom API is that it's inconvenient in require a great deal of manual runtime configuration. And it is exactly what CS-Script is addressing.
 
-Later, some alternative proprietary compiler-as-service solutions became available. First Mono Evaluator and then Roslyn. Both demonstrated a completely different approach and understanding of what good scripting API should look like.
+Later, some alternative proprietary compiler-as-service solutions became available. First Mono Evaluator and then Roslyn. Both demonstrated a completely different approach and understanding of what a good scripting API should look like.
 
 Thus, all three scripting platforms were inconsistent with respect to each other and only partially overlapping functionality wise. And this is where CS-Script comes to the rescue. It provides one unified generic interface transparent to the underlying compiler technology.
 
-**_With the latest development in the .NET ecosystem, CodeDom and Mono have been discontinued. Thus, CS-Script implements its own equivalent of CodeDom ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine))._**
+**_With the latest development in the .NET ecosystem, CodeDom and Mono has been discontinued. Thus, CS-Script implements its own equivalent of CodeDom ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine))._**
 
 You can have your script code executed by either of three supported compilers without affecting your hosting code.
 
@@ -45,7 +44,7 @@ dynamic script = CSScript.Evaluator
 int result = script.Multiply(3, 2);
 ```
 
-By default, `CSScript.Evaluator` references Roslyn compiler. However, you can change this behavior globally by re-configuring the default compiler:
+By default, `CSScript.Evaluator` references Roslyn compiler. However, you can change this behaviour globally by re-configuring the default compiler:
 
 ```C#
 CSScript.EvaluatorConfig.Engine = EvaluatorEngine.Roslyn;
@@ -59,7 +58,7 @@ CSScript.RoslynEvaluator.LoadMethod(...
 CSScript.CodeDomEvaluator.LoadMethod(...
 ```
 
-You may want to choose one or another engine depending on scripting scenario. In most of the cases `Roslyn` engine (default) is a good choice as it does not require any other dependencies on the hosting environment except .NET 5 runtime. Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).
+You may want to choose one or another engine depending on the scripting scenario. In most of the cases `Roslyn` engine (default) is a good choice as it does not require any other dependencies on the hosting environment except .NET 5 runtime. Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).
 
 Every time a `CSScript.*Evaluator` property is accessed a new instance of the corresponding evaluator is created and returned to the caller. Though this can be changed by re-configuring the evaluator access type to return the reference to the global evaluator object:
 
@@ -71,7 +70,7 @@ CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 
 ##### _Creating objects_
 
-The evaluator allows executing code containing definition of a type (or multiple types):
+The evaluator allows executing code containing the definition of a type (or multiple types):
 
 ```C#
 Assembly printer = CSScript.Evaluator
@@ -83,7 +82,7 @@ Assembly printer = CSScript.Evaluator
                                        }");
 ```
 
-Alternatively, you can compile code containing only method(s). In this case Evaluator will wrap the method code into a class definition (with class name `DynamicClass`):
+Alternatively, you can compile code containing only method(s). In this case, Evaluator will wrap the method code into a class definition (with class name `DynamicClass`):
 
 ```C#
 Assembly calc = CSScript.Evaluator
@@ -105,7 +104,7 @@ dynamic calc = CSScript.Evaluator
 int result = calc.Multiply(3, 2);
 ```
 
-Note that in the code above the method `Multiply` is invoked with 'dynamic' keyword, meaning that the host application cannot do any compile-time checking in the host code. In many cases it is OK, though sometimes it is desirable that the script object was strongly typed. The easiest way to achieve this is to use interfaces:
+Note that in the code above the method `Multiply` is invoked with 'dynamic' keyword, meaning that the host application cannot do any compile-time checking in the host code. In many cases it is OK, though sometimes it is desirable that the script object is strongly typed. The easiest way to achieve this is to use interfaces:
 
 ```C#
 public interface ICalc
@@ -125,7 +124,7 @@ ICalc script = (ICalc)CSScript.Evaluator
 int result = script.Add(1, 2);
 ```
 
-Note that you can also use an _interface alignment_ (duck-typing) technique, which allows 'aligning' the script object to the interface even if the script defines only the interface methods but not the whole class. It is achieved by evaluator wrapping the script object into dynamically generated proxy of the interface (e.g. `ICalc`) type:
+Note that you can also use an _interface alignment_ (duck-typing) technique, which allows 'aligning' the script object to the interface even if the script defines only the interface methods but not the whole class. It is achieved by the evaluator wrapping the script object into a dynamically generated proxy of the interface (e.g. `ICalc`) type:
 
 ```C#
 ICalc calc = new_evaluator.LoadMethod<ICalc>("int Add(int a, int b) => a + b;");
@@ -143,7 +142,7 @@ Evaluator also allows compiling method scripts into class-less delegates:
  int result = (int)add(7, 3);
 ```
 
-In the code above `CreateDelegate` returns `MethodDelegate<T>`, which is semi-dynamic by nature. It is strongly typed by return type and dynamically typed (thanks to 'params') by method parameters:
+In the code above `CreateDelegate` returns `MethodDelegate<T>`, which is semi-dynamic by nature. It is strongly typed by a return type and dynamically typed (thanks to 'params') by method parameters:
 
 ```C#
 public delegate T MethodDelegate<T>(params object[] parameters);
@@ -164,7 +163,7 @@ string[] values = "aa,bb,cc".Split(',');
 string first = getFirst(new object[] { values });
 ```
 
-Though if strongly typed delegate is preferred then you can use `LoadDelegate` instead:
+Though if a strongly typed delegate is preferred then you can use `LoadDelegate` instead:
 
 ```C#
 Func<string[], string> getFirst = CSScript.Evaluator
@@ -181,7 +180,7 @@ string result = getFirst(values);
 
 ##### _Referencing assemblies_
 
-Script can automatically access all types of the host application without any restrictions but according the types visibility (public vs. private). Thus, the evaluator references (by default) all loaded assemblies of the current AppDomain. Meaning that from the script you can access all the assemblies of the current `AppDomain` of your host application.
+The script can automatically access all types of the host application without any restrictions but according to the type's visibility (public vs. private). Thus, the evaluator references (by default) all loaded assemblies of the current AppDomain. Meaning that from the script you can access all the assemblies of the current `AppDomain` of your host application.
 
 Additionally, you can also reference any custom assembly:
 
@@ -216,7 +215,7 @@ This referencing approach is based on the CS-Script special in-script directives
 - Importing other scripts with [//css_include](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_include)<br>
   This directive is a lighter version of [//css_import](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_inmport). `//css_include` is a prefered option on most of the cases as you only need to use `//css_import` if you are importing a script that already has _static main_ colliding with the _static main_ of your primary script in CLI scenarios.<br>
   _While CodeDom engine supports `//css_include` fully, Roslyn engine does it with [limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#pros-and-cons).
-  Thus, Roslyn API does not allow multi module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions)._
+  Thus, Roslyn API does not allow multi-module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions)._
 
 ***
 
@@ -224,8 +223,8 @@ _**Script unloading - avoiding memory leaks**_
 
 Prior .NET Core 3.0, CLR had a fundamental by-design constraint/flaw that was preventing loaded assemblies from being unloaded. This in turn had a dramatic usability impact on scripting, as the script being executed must be loaded in a caller AppDomain as an assembly.
 
-> Thus, once script (as in fact any assembly) loaded it cannot be unloaded. Thus, leads to the situation when the AppDomain is stuffed with abandoned assemblies and a new one is added every single time a new script executed. This behavior is a well-known design flaw in the CLR architecture. It has been reported, acknowledged by Microsoft as a problem and ... eventually dismissed as "hard to fix". Instead of fixing it MS offered a work around - "a dynamically loaded assembly should be loaded into remote temporary AppDomain, which can be unloaded after the assembly routine execution".<br>
-A convenient script unloading based on "Remote AppDomain" work around was available in CS-Script from the first release - class `AsmHelper`. Though it's no longer distributed with CS-Script as "Remote AppDomain" work around is no longer recommended due to the native CLR support for assembly unloading in the latest .NET Core releases. Though if you are interested, you can find it [here](https://github.com/oleg-shilo/cs-script.net-framework/blob/245bcb58db8be9f2ff47fffcd77240d971c7b978/Source/CSScriptLibrary/AsmHelper.cs).
+> Thus, once the script (as in fact any assembly) is loaded it cannot be unloaded. This leads to the situation when the AppDomain is stuffed with abandoned assemblies and a new one is added every single time a new script is executed. This behaviour is a well-known design flaw in the CLR architecture. It has been reported, acknowledged by Microsoft as a problem and ... eventually dismissed as "hard to fix". Instead of fixing it, MS offered a workaround - "a dynamically loaded assembly should be loaded into remote temporary AppDomain, which can be unloaded after the assembly routine execution".<br>
+A convenient script unloading based on "Remote AppDomain" workaround was available in CS-Script from the first release - class `AsmHelper`. Though it's no longer distributed with CS-Script as "Remote AppDomain" workaround is no longer recommended due to the native CLR support for assembly unloading in the latest .NET Core releases. Though if you are interested, you can find it [here](https://github.com/oleg-shilo/cs-script.net-framework/blob/245bcb58db8be9f2ff47fffcd77240d971c7b978/Source/CSScriptLibrary/AsmHelper.cs).
 
 
 Eventually, after 17 years of delay the assembly unloading became available with the introduction of the `AssemblyLoadingContext.IsCollectible`. CS-Script offers convenient extension method `Assembly.Unload()` for that:
@@ -249,10 +248,20 @@ scriptAssemblyType.Assembly.Unload();
 Note, that assembly unloading needs to be enabled first by setting `IEvaluator.IsAssemblyUnloadingEnabled = true`. It is disabled by default because this .NET feature comes with limitations. One of them is that collectible (uploadable) assemblies cannot be referenced from any dynamically loaded assembly (e.g. scripts).
 Due to this limitation, even though minor, you should enable unloading only if it is truly required.
 
+_**Tips and Hints**_
+
+- When running on Windows you may need to initiate your host application to the specific Apartment Threading Model (STA vs. MTA). This is needed for example when you display a file selection dialogue from your script. Since Apartment Thread cannot be changed after the process started, you have to make the decision about Apartment threading when you compile your hos application (not the script) and place `STAThread`/`MTAThread`attribute in your static main of the host application.
+
+- When it comes to the interaction between the script and the host application it makes sense to consider it as the interaction of an application and assemblies it loads at runtime. Thus all public types of the host application are visible from the referenced assemblies. You can still pass even the types that are unknown to this assembly but in this case, the type needs to be "downgraded" to a more generic one (e.g. `object`).  
+
+- Error handling can be tricky with scripting. The errors that are the result of the script business logic are trivial to handle with a canonical exception handling technique. But the errors that are the result of the script definition mistake (e.g. syntax errors) require an extra attention. Thus any script syntax error will throw a special type of exception - `CompilerException`:
+
+![](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/compiler_ex.png)
+
 ***
 
 _**Conclusion**_
 
 This article briefly described the hosting API but you will find more samples [here](https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs).
 
-The hosting API itself is made compiler transparent so in terms of development effort it doesn't matter which compiler you use. However it doesn't mean that both compilers are offering the same functionality. The next article [[Choosing Compiler Engine|Choosing Compiler Engine]] will help you to choose the compiler most suitable for your task.
+The hosting API itself is made the compiler transparent so in terms of development effort, it doesn't matter which compiler you use. However, it doesn't mean that both compilers are offering the same functionality. The next article [[Choosing Compiler Engine|Choosing Compiler Engine]] will help you to choose the compiler most suitable for your task.
