@@ -16,6 +16,12 @@ However... it is slow and it is only available with .NET 5 SDK. Meaning that in 
 
 Thus, in order to overcome these limitations and after the initial feedback from users, CS-Script v4.0.3 was extended with support for extra new compiling engines: in-process Roslyn and `csc.exe` compiling services.
 
+---
+
+Note, depending on the scripting model being CLI or Hosted you may find that your choice of the compiler engine needs to be based on different criteria. That is why this page describes these criteria in separate independent sections "CS-Script CLI" and "Hosting CS-Script". 
+
+---
+
 ## Configuring compiling engine
 
 ### CS-Script CLI
