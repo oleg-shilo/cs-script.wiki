@@ -1,11 +1,11 @@
 # Objective
-The script engine is a small runtime environment and as such it has some characteristics, which may be accessed/analyzed at runtime from the script code itself (reflection). The most important aspects are the name/location of the script file itself and the compiled script assembly. While it may seem to be a trivial task in some cases, it can be challenging. For example, `Assembly.GetExecutingAssembly().Location` will always be `null` if the script is executed as _in-memory_ assembly (setting in css_config.xml).
+The script engine is a small runtime environment and as such, it has some characteristics, which may be accessed/analyzed at runtime from the script code itself (reflection). The most important aspects are the name/location of the script file itself and the compiled script assembly. While it may seem to be a trivial task in some cases, it can be challenging. For example, `Assembly.GetExecutingAssembly(). Location` will always be `null` if the script is executed as _in-memory_ assembly (setting in css_config.xml).
 
-The information about location of the script can be vital for the scenarios that require deterministic knowledge about the location of the modules being executed. For example, a script running web server may need to service static web content located in the same directory where the script is. Thus, the web server needs to map  the physical location to the virtual path.
+The information about the location of the script can be vital for the scenarios that require deterministic knowledge about the location of the modules being executed. For example, a script running web server may need to service static web content located in the same directory where the script is. Thus, the webserver needs to map the physical location to the virtual path.
 
 Another example is a complicated custom assembly probing that needs to be done from script. In such case it's important to know the exact location of the script assembly even if it's not loaded as a memory copy.
 
-CS-Script stores the information about script related locations in _environment variables_, assembly metadata and global CLR object `CSSEnvironment`. Over the years of intensive use, it became apparent that the low-dependency approaches (envvars and metadata) are more practical, easier to use and in fact more accurate. You can read in details about all aspects of the CS-Script Runtime [here](https://www.cs-script.net/cs-script/help-legacy/Environment.html) and this article will only describe the most common scenarios.
+CS-Script stores the information about script related locations in environment variables, assembly metadata and global CLR object `CSSEnvironment`. Over the years of intensive use, it became apparent that the low-dependency approaches (envvars and metadata) are more practical, easier to use and in fact more accurate. Though if you are interested in learning about `CSSEnvironment` class you can find more details on this legacy documentation [page](https://www.cs-script.net/cs-script/help-legacy/Environment.html). But this article will only describe the most common scenarios involve the use of environment variables and metadata.
 
 # Solution
 ## Location of script file
@@ -33,12 +33,12 @@ Note: CS-Script always injects AssemblyDescriptionAttibute with the path of the 
 3. If a custom CodeProvider is enabled (`Settings.UseAlternativeCompiler != ""`) and the script syntax is C# (file has '.cs' file extension).
 
 
-## Location of script assembly file
+## Location of the script assembly file
 The simplest way of finding the file name of the script being executed is by querying environment variable `EntryScriptAssembly`;
 ```C#
 string asmFile = Environment.GetEnvironmentVariable("EntryScriptAssembly");
 ```
-However, similarly to the _script name_, the most accurate approach is to analyze the data, which is specific to the assembly being executed. This can also be done via environment variable. The name of the variable is composed from the fixed common prefix and the hash code that identifies the assembly in the current process:
+However, similarly to the _script name_, the most accurate approach is to analyze the data, which is specific to the assembly being executed. This can also be done via the environment variable. The name of the variable is composed of the fixed common prefix and the hash code that identifies the assembly in the current process:
 ```C#
 string asmFile = Environment.GetEnvironmentVariable("location:" + Assembly.GetExecutingAssembly().GetHashCode());
 ```
@@ -51,4 +51,4 @@ The script engine always set some environment variables at startup:
 ***
 _For the most accurate list of environment variables execute `cscs -help`_.
 
-More samples on how obtain the script name from the script can be found in the ReflectScript sample (&lt;cs-script&gt;\Samples\ReflectScript.cs).
+
