@@ -104,7 +104,7 @@ _<sub>1 - The execution of the script that was just created or modified.<br></su
  <sub>3 - The Roslyn based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17002 (can be overwritten via environment variable CSS_BUILDSERVER_ROSLYN_PORT)<br></sub>
  <sub>4 - Any execution that is not "first execution" while CS-Script caching is enabled (see CLI `-c`). It's enabled by default.<br></sub>
  <sub>5 - Roslyn API does not allow multi-module scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br></sub>
- <sub>6 - Deployment of SDK is beyond of this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details._
+ <sub>6 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details._
 
 ### Hosting CS-Script (CSScriptLib.dll)
 
