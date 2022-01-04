@@ -25,7 +25,7 @@ The script engine executable comes in three forms:
   ```
   dotnet /usr/local/bin/cs-script/cscs.dll --version
   ```
-* Note, On Windows you can use `csws.dll`, which is a script engine Windows application assembly. You may want to use it when executing the scripts that run as a Windows application without console attached.
+* Note, on Windows you can use `csws.dll`, which is a script engine compiled as a Windows application assembly (as opposed to console application). You may want to use it when executing the scripts that run as a Windows application without a console window attached. `csws.dll`is only available on Windows.
 
 The simplest way to execute the C# script is to run the script engine (css) and pass the script file as a parameter.
   ```
@@ -124,5 +124,7 @@ VSCode is arguable is the most versatile editor out of all. It is a true IDE and
 
 CS-Script has two built-in commands for easy loading scripts in Visual Studio and VSCode
 
-Though in many cases you may be better off with just Notepad++. You will need to enable [C# IntelliSense plugin](http://csscriptnpp.codeplex.com/) from the plugin manager. This plugin was developed specifically to allow VS-like experience when dealing with C# scripts and any C# code. The plugin comes with its own CS-Script package and allows true C# IntelliSense assisted editing as well as the execution and debugging.
-![image](http://csscript.net/npp/css_npp.gif)
+Though in many cases you may be better off with just Notepad++. You will need to enable [C# IntelliSense plugin](https://github.com/oleg-shilo/cs-script.npp/wiki) from the plugin manager. This plugin was developed specifically to allow VS-like experience when dealing with C# scripts and any C# code. The plugin comes with its own CS-Script package and allows true C# IntelliSense assisted editing.
+
+![](https://github.com/oleg-shilo/cs-script.npp/raw/master/wiki/css_npp.gif)
+
