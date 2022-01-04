@@ -69,11 +69,6 @@ WebApi.SimpleHost
 
 The complete set of the directives as well as the details about the complete scripting syntax can be found here: https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax
 
-## CS-Script CLI
-
-Complete documentation for the CLI command can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface).
-
-
 ## Editing scripts
 
 The scripts can be edited with any suitable text editor. Though if want to take advantage of IntelliSense you may prefer Visual Studio or VSCode with CS-Script extensions.
