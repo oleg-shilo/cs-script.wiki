@@ -1,17 +1,12 @@
-_Script stand-alone execution is the most mature and stable part of CS-Script feature set. Thus, the major documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article, on the other hand, is the most concise and concentrated description of the relevant content and in vast majority of the cases, it will be fully sufficient for the majority of the readers. In all other cases (e.g. older versions of CS-Script) please refer to the legacy [Online documentation](https://www.cs-script.net/cs-script/help-legacy/root/)._
+## Overview
+
+_Script stand-alone execution is the most mature and stable part of CS-Script feature set. Thus, the major documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article, on the other hand, is the most concise and concentrated description of the relevant content and in the vast majority of the cases, it will be fully sufficient for the majority of the readers. In all other cases (e.g. older versions of CS-Script) please refer to the legacy [Online documentation](https://www.cs-script.net/cs-script/help-legacy/root/)._
 
 CS-Script allows direct single-step execution of files containing ECMA-compliant C# code.
 Canonical _Hello World_ script:
 ```C#
 using System;
-
-class Script
-{
-    static public void Main(string[] args)
-    {
-        Console.WriteLine("Hello World!");
-    }
-}
+Console.WriteLine("Hello World!");
 ```
 
 The script engine executable comes in three forms:
@@ -25,41 +20,13 @@ The script engine executable comes in three forms:
   ```
   dotnet /usr/local/bin/cs-script/cscs.dll --version
   ```
-* Note, on Windows you can use `csws.dll`, which is a script engine compiled as a Windows application assembly (as opposed to console application). You may want to use it when executing the scripts that run as a Windows application without a console window attached. `csws.dll`is only available on Windows.
+* `csws.dll` - Windows application assembly (available only on Windows). It is a script engine compiled as a Windows application assembly (as opposed to console application). You may want to use it when executing the scripts that run as a Windows application without a console window attached. `csws.dll` is only available on Windows.
 
 The simplest way to execute the C# script is to run the script engine (css) and pass the script file as a parameter.
   ```
   css script.cs
   ```
-
-## Installing CS-Script
-
-### Installing dependencies
-
-CS-Script requires .NET 5 or higher: https://dotnet.microsoft.com/download/dotnet.
-CS-Script relies on .NET tools (compilers) when it executes scrips. Meaning that you will need to ensure a complete .NET suite (that includes SDK) is installed.
-
-Interestingly enough you can use CS-Script on a system that only has .NET Runtime installed but no SDK (.NET tools). This is because one of the supported engines, Roslyn, does not require any extra tools. Though it does have [some limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#cs-script-cli-1).
-
-### Installing CS-Script engine
-
-The simplest way to start using CS-Script is to install it from Chocolatey, which is a repository for the Windows software packages. Chocolatey it is a Windows version of Linux _apt-get_. CS-Script can be installed with the following command:
-
-```txt
-C:\> choco install cs-script
-```
-
-If you want to install CS-Script on Linux (e.g. Ubuntu) you can use Debian package included in every release.
-
-You can copy the terminal command for the specific release from the corresponding release page on the [Releases](https://github.com/oleg-shilo/cs-script/releases). Below is the example of the command for installing CS-Script version 4.1.0.0.
-
-```txt
-repo=https://github.com/oleg-shilo/cs-script/releases/download/v4.1.0.0/; file=cs-script_4.1-0.deb; rm $file; wget $repo$file; sudo dpkg -i $file
-```
-
-## Deploying C# scripts
-
-Any OS that have CS-Script installed can run C# scripts. The minimal distribution file set is the script file itself. Of course, if the script depends on the third-party library or other scripts then they also need to be deployed on the target system.
+Any OS that has CS-Script installed can run C# scripts. The minimal distribution file set is the script file itself. Of course, if the script depends on the third-party library or other scripts then they also need to be deployed on the target system.
 
 Optionally it may convert the script into a self-sufficient single executable with
 
@@ -70,7 +37,7 @@ Created: C:\Users\user\test.exe
 
 ## Features
 
-From the start, CS-Script was heavily influenced by Python and the developer experiences it delivers. Thus, it tries to match the most useful Python features (apart from the Python syntax). Here are some highlight of the CS-Script features.
+From the start, CS-Script was heavily influenced by Python and the developer experiences it delivers. Thus, it tries to match the most useful Python features (apart from the Python syntax). Here are some highlights of the CS-Script features.
 
 * Scripts are written in plain vanilla CLS-compliant C#. Though classless scripts (top-level statements) are also supported.
 * Remarkable execution speed matching performance of compiled managed applications.
@@ -85,7 +52,7 @@ From the start, CS-Script was heavily influenced by Python and the developer exp
 
 ## CS-Script directives
 
-CS-Script relies on so called 'script directives' for implementing some features. These directives are the C# comments that do not obstruct standard C# compilers and yet provide user defined instructions for the script engine.
+CS-Script relies on so-called 'script directives' for implementing some features. These directives are the C# comments that do not obstruct standard C# compilers and yet provide user-defined instructions for the script engine.
 
 _Simple WebAPI server top-level statement script:_
 ```C#
@@ -97,21 +64,14 @@ using WebApi;
 
 WebApi.SimpleHost
       .StartAsConosle("http://localhost:8080",
-                      server =>
-                      {
-                          Console.WriteLine("Press Enter to quit.");
-                          Console.WriteLine("---------------------");
-                          server.Configuration.OutputRouts(Console.WriteLine);
-                          Console.WriteLine("---------------------");
-                          Console.ReadLine();
-                      });
+      . . .
 ```
 
 The complete set of the directives as well as the details about the complete scripting syntax can be found here: https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax
 
 ## CS-Script CLI
 
-A complete documentation for the CLI command can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface).
+Complete documentation for the CLI command can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface).
 
 
 ## Editing scripts
