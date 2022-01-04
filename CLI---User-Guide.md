@@ -90,7 +90,7 @@ _Note, this section does not cover the whole CLI but only highlights its most im
 - `cscs -? cli:md` command for printing CLI help as markdown. 
    You can also access its latest online copy of as text content [here](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface). 
 
-Below are only a few cod commands samples:
+Below are only a few commands samples:
 
 ----
 
