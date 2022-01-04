@@ -1,16 +1,27 @@
-## Deployment
+## Installing CS-Script
 
-Like with many other tools CS-Script provides an intensive command-line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful for environments like Linux, where working from terminal is a predominant development approach.
+### Installing dependencies
 
-CS-Script deployment model is based on two distinctive distribution approaches:
+CS-Script requires .NET 5 or higher: https://dotnet.microsoft.com/download/dotnet.
+CS-Script relies on .NET tools (compilers) when it executes scrips. Meaning that you will need to ensure a complete .NET suite (that includes SDK) is installed.
 
-* __*Manual*__
+Interestingly enough you can use CS-Script on a system that only has .NET Runtime installed but no SDK (.NET tools). This is because one of the supported engines, Roslyn, does not require any extra tools. Though it does have [some limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#cs-script-cli-1).
 
-  Applicable for Windows, Linux, Mac. Basically, it is an XCopy approach when you can bring on the target system CS-Script binaries that you need. Typically, it is the script engine executables and some dependency assemblies. All the required files are can be found on the [Releases page](https://github.com/oleg-shilo/cs-script/releases) in the `cs-script.win.v*.7z` or `cs-script.linux.v*.7z` files.
+### Installing CS-Script engine
 
-* __*Automated*__
+The simplest way to start using CS-Script is to install it from Chocolatey, which is a repository for the Windows software packages. Chocolatey it is a Windows version of Linux _apt-get_. CS-Script can be installed with the following command:
 
-  You can use either an automated deployment on Windows (Chocolatey) or a simple terminal command on Linux. The details can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#installing-cs-script).
+```txt
+C:\> choco install cs-script
+```
+
+If you want to install CS-Script on Linux (e.g. Ubuntu) you can use Debian package included in every release.
+
+You can copy the terminal command for the specific release from the corresponding release page on the [Releases](https://github.com/oleg-shilo/cs-script/releases). Below is an example of the command for installing CS-Script version 4.1.0.0.
+
+```txt
+repo=https://github.com/oleg-shilo/cs-script/releases/download/v4.1.0.0/; file=cs-script_4.1-0.deb; rm $file; wget $repo$file; sudo dpkg -i $file
+```
 
 ## Quick Start
 
