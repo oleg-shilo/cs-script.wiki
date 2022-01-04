@@ -1,12 +1,12 @@
 ## Deployment
 
-As many other tools CS-Script provides an intensive command line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful for environments like Linux, where working from terminal is a predominate development approach.
+Like with many other tools CS-Script provides an intensive command-line interface that can be used from shell/terminal (e.g. Bash, PowerShell, command-prompt). This interface is particularly useful for environments like Linux, where working from terminal is a predominant development approach.
 
 CS-Script deployment model is based on two distinctive distribution approaches:
 
 * __*Manual*__
 
-  Applicable for Windows, Linux, Mac. Basically it is an XCopy approach when you can bring on the target system CS-Script binaries that you need. Typically, it is the script engine executables and some dependency assemblies. All the required files are can be found on the [Releases page](https://github.com/oleg-shilo/cs-script/releases) in the `cs-script.win.v*.7z` or `cs-script.linux.v*.7z` files.
+  Applicable for Windows, Linux, Mac. Basically, it is an XCopy approach when you can bring on the target system CS-Script binaries that you need. Typically, it is the script engine executables and some dependency assemblies. All the required files are can be found on the [Releases page](https://github.com/oleg-shilo/cs-script/releases) in the `cs-script.win.v*.7z` or `cs-script.linux.v*.7z` files.
 
 * __*Automated*__
 
@@ -67,13 +67,17 @@ path with respect to the location of the file containing the directive being res
 
 - The most frequently used command line arguments can be specified in the global configuration so they will be automatically added during the execution for all scripts (e.g. suppressing warnings).
 
-- On Windows/.NET you can pass `//x` as the very last argument of the script and this will trigger a _Debug.Assert_ on entering the script code. This way you can attach system wide debugger and debug the script:
+- On Windows/.NET you can pass `//x` as the very last argument of the script and this will trigger a _Debug.Assert_ on entering the script code. This way you can attach system-wide debugger and debug the script:
   ```
   css print.cs "Hello World!" //x
   ```
 
 ## Command Line Interface
-_Note, this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with `cscs -?` command. You can also access its latest copy [here](https://github.com/oleg-shilo/cs-script/blob/master/help.txt)._
+_Note, this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with the script engine itself by either of the methods below:
+- `cscs -? cli` command for printing CLI help as text. 
+   You can also access its latest online copy of as text content [here](https://github.com/oleg-shilo/cs-script/blob/master/help.txt). 
+- `cscs -? cli:md` command for printing CLI help as markdown. 
+   You can also access its latest online copy of as text content [here](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface). 
 
 Below are only a few cod commands samples:
 
@@ -121,7 +125,7 @@ Description: Compiles script into a class library assembly.
 #### Command: _**"compiler options"**_
 _Syntax:_ `css -co:<options> <script_file>`
 
-_Description:_ Passes user specified options into C# compiler.
+_Description:_ Passes user-specified options into C# compiler.
 
 The sample below demonstrates how to compile unsafe code. Any unsafe code requires passing `/unsafe` parameter to the C# compiler:
 
@@ -152,7 +156,7 @@ _Syntax:_ `css -ac[:<0|1|2|out>] <script_file>`
 
 _Description:_ Decorates classless C# script code with a class definition prior the execution.
 
-NOTE, this is working but an obsolete API and it is recommenced that you use .NET native feature "top-level statement" instead:
+NOTE, this is working but an obsolete API and it is recommended that you use .NET native feature "top-level statement" instead:
 
 ```txt
 css -new:toplevel script.cs`.
@@ -208,11 +212,11 @@ Script:  D:\dev\sample.cs
 #### Command: _**"pre-compiler"**_
 _Syntax:_ `cscs -pc:<precompiler_file> <script_file>`
 
-_Description:_ Specifies custom precompiler. This can be either script or assembly an file.
+_Description:_ Specifies custom precompiler. This can be either script or assembly a file.
 (see https://www.cs-script.net/cs-script/help-legacy/precompilers.html)
 
 ```
--pc           - If no file specified it prints the code template for the custom precompiler.
+-pc           - If no file is specified it prints the code template for the custom precompiler.
 -pc:print     - Prints the code template for the custom precompiler.
 -pc:nodefault - Prevents loading any built-in precompilers.
                 (E.g. The one for removing shebang before the execution. Auto-class precompiler
