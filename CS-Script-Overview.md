@@ -54,19 +54,19 @@ _Additional [[documentation|CLI-Script-Execution]]_
 
 The simplest way to execute the C# script is to run the script engine executable (css.exe) and pass the script file as a parameter. The script file is a file containing an ordinary ECMA-compliant C# code. CS-Script currently targets .NET 5 and above implementation of CLR. CS-Script implements script caching that ensures that the script file is never compiled unless it has changed since the first execution or it is the first execution. This in turn allows a remarkable performance for the script execution, which is identical to the performance of the fully compiled assembly. Thus, CS-Script implements JIT compilation but not within the scope of the code fragments (e.g. .NET JIT compilation) but within the scope of whole script file.
 
-Some of the important features of CS-Script are:
+These are only some of the important features of CS-Script are:
 * Including (referencing) dependency scripts from the main script.
 * Referencing external assemblies from the script.
-* Automatic referencing external assemblies based on analyses of the script imported namespaces ('usings').
 * Automatic resolving (downloading and referencing) NuGet packages.
 * Possibility to plug in external compiling services for supporting alternative script syntax (e.g. VB, C++).
 * Scripts can be executed on any OS that can host .NET5 (Windows, Linux and OSX).
 * Full integration with _Visual Studio_, _VSCode_, _Sublime Text 3_ and _Notepad++_ (CS-Script extension for Notepad++ brings true _IntelliSense_ to the 'people's editor').
 * ...
+_The complete list of the features can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#features),_
 
 You can find all the details about CLI script execution for the older versions in the legacy [Online documentation ](https://www.cs-script.net/cs-script/help-legacy/root/).
 
-The default CS-Script distribution includes various components that make scripting experience comfortable and yet it in many cases a single script engine file is sufficient for the scripting execution.
+The default CS-Script distribution includes various components that make the scripting experience comfortable and yet it in many cases a single script engine file is sufficient for the scripting execution.
 
 The most convenient way of installing CS-Script is to get it from [Chocolatey](https://chocolatey.org/) (Windows equivalent of Linux _apt-get_). And you can install CS-Script Debian package on Linux by following the setup instructions from the [Releases](https://github.com/oleg-shilo/cs-script/releases) page.
 
@@ -79,11 +79,11 @@ CS-Script allows executing entire script files or C# code fragments. And similar
 
 _**NOTE:** By default `CSScript.Evaluator` always returns a new instance of the evaluator, which implements `IEvaluator` interface (e.g. `RoslynEvaluator`). If this behavior is undesired change the evaluator access policy by setting `CSScript.EvaluatorConfig.Access` value._
 
-The evaluator allow executing either code fragments or entire class(es) definitions. Script can automatically access host types without any restrictions except type's visibility (public vs. private). Scripted objects can be accessed:
+The evaluator allows executing either code fragments or entire class(es) definitions. The script can automatically access host types without any restrictions except type's visibility (public vs. private). Scripted objects can be accessed:
 - dynamically (via 'dynamic')
 - statically via the interface  
 - duck-typing 
-- via strongly typed delegates:
+- via strongly-typed delegates:
 
 This is the example of accessing `Add` method that is implemented as a script:
 
