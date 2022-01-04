@@ -35,7 +35,7 @@ See [Visual Studio Gallery page](https://marketplace.visualstudio.com/items?item
 
 While arguably nothing can compete with the power of Visual Studio in many cases the 'peoples editor' Notepad++ is a more attractive and practical alternative.
 
-CS-Script products family include a powerful '[CS-Script (IntelliSense)](http://csscriptnpp.codeplex.com/)' Notepad++ plugin. While editing (with true IntelliSense), executing and even debugging the scripts you can also benefit from the lightning-fast nature and rich functionality of Notepad++.
+CS-Script products family include a powerful '[CS-Script (IntelliSense)](https://github.com/oleg-shilo/cs-script.npp)' Notepad++ plugin. While editing (with true IntelliSense), executing and even debugging the scripts you can also benefit from the lightning-fast nature and rich functionality of Notepad++.
 
 The plugin also offers an interesting deployment opportunity. It includes a copy of the CS-Script engine thus the only thing you need to work with CS-Script C# scripts on any Windows with .NET (v4.0{"+"}) installed is a copy of Notepad++ with this plugin enabled. The plugin also allows you to package your scripts so they can be brought and executed on other systems without the need for CS-Script to be installed.
 
