@@ -54,7 +54,7 @@ _Additional [[documentation|CLI-Script-Execution]]_
 
 The simplest way to execute the C# script is to run the script engine executable (css.exe) and pass the script file as a parameter. The script file is a file containing an ordinary ECMA-compliant C# code. CS-Script currently targets .NET 5 and above implementation of CLR. CS-Script implements script caching that ensures that the script file is never compiled unless it has changed since the first execution or it is the first execution. This in turn allows a remarkable performance for the script execution, which is identical to the performance of the fully compiled assembly. Thus, CS-Script implements JIT compilation but not within the scope of the code fragments (e.g. .NET JIT compilation) but within the scope of whole script file.
 
-These are only some of the important features of CS-Script are:
+These are only some of the important features of CS-Script:
 * Including (referencing) dependency scripts from the main script.
 * Referencing external assemblies from the script.
 * Automatic resolving (downloading and referencing) NuGet packages.
@@ -62,6 +62,7 @@ These are only some of the important features of CS-Script are:
 * Scripts can be executed on any OS that can host .NET5 (Windows, Linux and OSX).
 * Full integration with _Visual Studio_, _VSCode_, _Sublime Text 3_ and _Notepad++_ (CS-Script extension for Notepad++ brings true _IntelliSense_ to the 'people's editor').
 * ...
+
 _The complete list of the features can be found [here](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#features),_
 
 You can find all the details about CLI script execution for the older versions in the legacy [Online documentation ](https://www.cs-script.net/cs-script/help-legacy/root/).
