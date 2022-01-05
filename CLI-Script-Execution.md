@@ -1,3 +1,14 @@
+In this article:
+- [Overview](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#overview)
+- [Features](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#features)
+- [Script Directives](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#cs-script-directives)
+- [Editing scripts](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#editing-scripts)
+- [Installing CS-Script](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#installing-cs-script)
+- [Quick Start](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#quick-start)
+- [Command Line Interface (a few commands' samples)](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#command-line-interface)
+ 
+---
+
 ## Overview
 
 _Script stand-alone execution is the most mature and stable part of CS-Script feature set. Thus, the major documentation has been written quite some time ago and while it may currently have some referencing discrepancies (e.g. VS2012 instead of VS2015) it is still an accurate primary source of CS-Script knowledge. This Wiki article, on the other hand, is the most concise and concentrated description of the relevant content and in the vast majority of the cases, it will be fully sufficient for the majority of the readers. In all other cases (e.g. older versions of CS-Script) please refer to the legacy [Online documentation](https://www.cs-script.net/cs-script/help-legacy/root/)._
