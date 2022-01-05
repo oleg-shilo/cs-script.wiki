@@ -30,6 +30,11 @@ At this site you will find:
     You can either load the existing script into VSCode with `css -vscode .\script.cs` or [create a new script](https://user-images.githubusercontent.com/16729806/108838856-53b3e500-7628-11eb-8979-9b464484afec.gif) within the IDE if you install the [CS-Script extension](https://marketplace.visualstudio.com/items?itemName=oleg-shilo.cs-script).
     Alternatively, you can open the file in VSCode with its own CLI command: `code .\script.cs`
 
+The documentation map below will give you an idea about the structure of the wiki resources so you can find the required information the most efficient way:
+- Home: an overview 
+- Overview
+
+
 ## Overview
 
 The [documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview) is an excellent starting point for exploring CS-Script features. But if you want just to dive in then jump to the more focused pages for [CLI](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution) and [hosted](https://github.com/oleg-shilo/cs-script/wiki/Hosted-Script-Execution) script execution.
@@ -66,14 +71,7 @@ css -syntax
 
 Documentation: [Hosted Script Execution](Hosted-Script-Execution.md), [Samples](https://github.com/oleg-shilo/cs-script.core/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs)
 
-CS-Script can be hosted by any CLR application. The best way to bring scripting in your application is to add the corresponding NuGet package to your .NET project:
-```ps
-Install-Package CS-Script
-```
-
-After that you can execute either scripts with a complete class definitions:
-
-Or scripts with simple code fragments like a method body.
+CS-Script can be hosted by any CLR application. The best way to bring scripting in your application is to add the corresponding NuGet package to your .NET project. After that, you can execute either script with a complete class definition or scripts with simple code fragments like a method body.
 
 ### How to build
 
