@@ -9,11 +9,15 @@ Interestingly enough you can use CS-Script on a system that only has .NET Runtim
 
 ### Installing CS-Script engine
 
+#### Installing as a package on Windows 
+
 The simplest way to start using CS-Script is to install it from Chocolatey, which is a repository for the Windows software packages. Chocolatey it is a Windows version of Linux _apt-get_. CS-Script can be installed with the following command:
 
 ```txt
 C:\> choco install cs-script
 ```
+
+#### Installing a package on Linux
 
 If you want to install CS-Script on Linux (e.g. Ubuntu) you can use Debian package included in every release.
 
@@ -22,6 +26,18 @@ You can copy the terminal command for the specific release from the correspondin
 ```txt
 repo=https://github.com/oleg-shilo/cs-script/releases/download/v4.1.0.0/; file=cs-script_4.1-0.deb; rm $file; wget $repo$file; sudo dpkg -i $file
 ```
+
+#### Generic (manual) install
+
+Just unpack the corresponding 7z file from [Releases](https://github.com/oleg-shilo/cs-script/releases) page and start using the script engine executable cscs.
+
+If you prefer you can build a shim exe css for an easy launch of the script engine process:
+
+```txt
+cscs -self-exe
+```
+
+The same shim/symbolic link is created if you are installing the CS-Script as a package.
 
 ## Quick Start
 
