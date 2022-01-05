@@ -16,9 +16,9 @@ At this site you will find:
 
 ## How to use CS-Script resources
 
-* This very website (GitHub Wiki) is the best place to search for the latest documentation. Particularly regarding the hosted script execution as it is the most dynamic and actively changing part of the CS-Script interface/functionality. This is where you can find the most concise information about the mainstream features of CS-Script. You can also use the project GitHub [project page](https://github.com/oleg-shilo/cs-script/issues) to ask the questions, make feature requests and report defects.
+* This very website (GitHub Wiki) is the best place to search for the latest documentation. Particularly regarding the hosted script execution as it is the most dynamic and actively changing part of the CS-Script interface/functionality. This is where you can find the most concise information about the mainstream features of CS-Script. You can also use the project GitHub [project page](https://github.com/oleg-shilo/cs-script/issues) to ask questions, make feature requests and report defects.
 
-* The all released packages (including NuGet) contain CSScriptLib.chm file, which is an offline documentation for the CSScriptLib.dll assembly. This is the assembly that you need to use if you need to host CS-Script engine in your application. While it is a true API (not user manual) documentation, it is full of code samples that can be extremely useful during the development. This documentation is a SandCastle compiled version of the API XML documentation (CSCSriptLib.xml). Thus, it is also immediately and fully available via your IDE like VSCode or Visual Studio.
+* Al released packages (including NuGet) containing CSScriptLib.chm file, which is an offline documentation for the CSScriptLib.dll assembly. This is the assembly that you need to use if you need to host CS-Script engine in your application. While it is a true API (not user manual) documentation, it is full of code samples that can be extremely useful during development. This documentation is a SandCastle compiled version of the API XML documentation (CSCSriptLib.xml). Thus, it is also immediately and fully available via your IDE like VSCode or Visual Studio.
 
 * The easiest way to access the most versatile form of documentation for CS-Script CLI is the help output of the script engine itself (cscs.exe or css.exe). Just execute it with the `-?` or `-help` argument and it will print the whole help document.
 
@@ -31,9 +31,10 @@ At this site you will find:
     Alternatively, you can open the file in VSCode with its own CLI command: `code .\script.cs`
 
 The documentation map below will give you an idea about the structure of the wiki resources so you can find the required information the most efficient way:
-- Home: an overview 
-- Overview
-
+- **Home**: an overview of the project and a light guide on using documentation resources.
+- **Overview**: an overview of CS-Script compared to other scripting systems. Ans explanation of a few CS-Script fundamental concepts.
+  - **CLI Script Execution**: an overview of CS-Script as a product compared to other scripting systems. Ans explanation of CS-Script fundamental concepts and a user guide for the most common scripting tasks.
+- **Hosted Script Execution**: an overview of hosting the script engine from the applications. 
 
 ## Overview
 
@@ -51,21 +52,7 @@ Detailed Documentation: [CLI](https://github.com/oleg-shilo/cs-script/wiki/CLI-S
 
 CLI (`cscs.exe` or `css`) delivers Python inspired user experience when you can import (include) multiple scripts, reference assemblies and NuGet packages.
 
-_Create a script (e.g. console app):_
-```ps
-css -new:console my_script.cs
-```
-_run the script:_
-```ps
-css my_script.cs
-```
 The script itself is a plain-vanilla C#. It uses only a handful of custom directives ('//css_*') that are encoded as C# comments so the script can still be used with non-scripting tools (e.g. IDEs). This is a sample of the script that imports another script, references an assembly and a NuGet package:
-
-You can access CS-Script specific syntax help topics via CLI:
-
-```ps
-css -syntax
-```
 
 #### Hosting CS-Script engine
 
