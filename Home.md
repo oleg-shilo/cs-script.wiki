@@ -42,7 +42,7 @@ Hosting samples can be found [here](https://github.com/oleg-shilo/cs-script.core
 
 #### CS-Script CLI
 
-Documentation: [CLI](CLI-Script-Execution.md), [CLI User-guide](CLI---User-Guide.md)
+Detailed Documentation: [CLI](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution), [CLI User-guide](https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide)
 
 CLI (`cscs.exe` or `css`) delivers Python inspired user experience when you can import (include) multiple scripts, reference assemblies and NuGet packages.
 
@@ -55,17 +55,6 @@ _run the script:_
 css my_script.cs
 ```
 The script itself is a plain-vanilla C#. It uses only a handful of custom directives ('//css_*') that are encoded as C# comments so the script can still be used with non-scripting tools (e.g. IDEs). This is a sample of the script that imports another script, references an assembly and a NuGet package:
-
-```C#
-//css_inc web_api_host.cs
-//css_ref media_server.dll
-//css_nuget Newtonsoft.Json
-
-using System;
-
-WebApi.SimpleHost(args)
-      .StartAsConosle("http://localhost:8080");
-```
 
 You can access CS-Script specific syntax help topics via CLI:
 
@@ -84,33 +73,7 @@ Install-Package CS-Script
 
 After that you can execute either scripts with a complete class definitions:
 
-```C#
-ICalc calc = CSScript.Evaluator
-                     .LoadCode<ICalc>(@"using System;
-                                        public class Script : ICalc
-                                        {
-                                            public int Add(int a, int b)
-                                            {
-                                                return a + b;
-                                            }
-                                        }");
-
-int result = calc.Add(1, 2);
-```
-
-Or scripts with simple code fragments:
-
-```C#
-dynamic script = CSScript.Evaluator
-                         .LoadMethod(@"int Multiply(int a, int b)
-                                       {
-                                           return a * b;
-                                       }");
-
-int result = script.Multiply(3, 2);
-```
-
-
+Or scripts with simple code fragments like a method body.
 
 ### How to build
 
@@ -118,36 +81,3 @@ Source code includes `src\1.build-binaries.cmd`, which builds all CS-Script bina
 
 It also includes VS2019 solution for building script engine executable and the class library assemblies to allow more convenient debugging, troubleshooting.
 
-### Deployment
-
-#### CLI
-
-_**Ubuntu (terminal)**_
-```
-repo=https://github.com/oleg-shilo/cs-script.core/releases/download/v2.0.0.0/; file=cs-script_2.0-0.deb; rm $file; wget $repo$file; sudo dpkg -i $file
-```
-_**Windows (choco)**_
-```
-choco install cs-script
-```
-Read more on Chocolatey and how to enable it on your version of Windows here: https://chocolatey.org/
-
-_**Manual**_
-Just unpack the corresponding 7z file from [Releases](https://github.com/oleg-shilo/cs-script/releases) page and start using the script engine executable `cscs`.
-
-If you prefer you can build a shim exe `css` for an easy launch of the script engine process:
-```
-cscs -self-exe
-```
-The same shim/symbolic link is created if you are installing the CS-Script as a package.
-
-#### NuGet Package (class library)
-
-You can  host script engine in any .NET application.
-
-You can use Visual Studio console application project and [NuGet package](https://www.nuget.org/packages/CS-Script/) as the starting point.
-
-```
-Install-Package CS-Script
-```
-The hosting samples can be found here: https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs
