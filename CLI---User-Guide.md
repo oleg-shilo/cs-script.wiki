@@ -100,13 +100,16 @@ path with respect to the location of the file containing the directive being res
   ```
 
 ## Command Line Interface
-_Note, this section does not cover the whole CLI but only highlights its most important elements. The whole CLI documentation can be generated with the script engine itself by either of the methods below:
+
+The whole CLI documentation can be generated with the script engine itself by either of the methods below:
 - `cscs -? cli` command for printing CLI help as text. 
    You can also access its latest online copy of as text content [here](https://github.com/oleg-shilo/cs-script/blob/master/help.txt). 
 - `cscs -? cli:md` command for printing CLI help as markdown. 
    You can also access its latest online copy of as text content [here](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface). 
 
-Below are only a few commands samples:
+You can also access CS-Script specific syntax help topics via `cscs -syntax` command.
+
+Note, this page does not cover the [whole CLI](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface) but only highlights its most important elements. Below are only a few commands samples:
 
 ----
 
