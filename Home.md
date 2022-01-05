@@ -33,14 +33,14 @@ At this site you will find:
 The documentation map below will give you an idea about the structure of the wiki resources so you can find the required information the most efficient way:
 - **Home**: an overview of the project and a light guide on using documentation resources.
 - **Overview**: an overview of CS-Script compared to other scripting systems. Ans explanation of a few CS-Script fundamental concepts.
-  - **CLI Script Execution**: an overview of CS-Script as a product compared to other scripting systems. Ans explanation of CS-Script fundamental concepts and a user guide for the most common scripting tasks.
+- **CLI Script Execution**: an overview of CS-Script as a product compared to other scripting systems. Ans explanation of CS-Script fundamental concepts and a user guide for the most common scripting tasks.
 - **Hosted Script Execution**: an overview of hosting the script engine from the applications. 
 
 ## Overview
 
 The [documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview) is an excellent starting point for exploring CS-Script features. But if you want just to dive in then jump to the more focused pages for [CLI](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution) and [hosted](https://github.com/oleg-shilo/cs-script/wiki/Hosted-Script-Execution) script execution.
 
-CS-Script comes in two forms: CLI for stand alone execution and a class library for hosting script engine in applications. Thank .NET 5 transparent runtime target model both CLI and hosting script engine support script execution on both .NET Core and .NET Framework runtimes.
+CS-Script comes in two forms: CLI for stand-alone execution and a class library for hosting script engine in applications. Thank .NET 5 transparent runtime target model both CLI and hosting script engine support script execution on both .NET Core and .NET Framework runtimes.
 
 CLI can be installed from Chocolatey (or [Releases](https://github.com/oleg-shilo/cs-script/releases)). Nuget package (class library) from [https://www.nuget.org](https://www.nuget.org/packages/CS-Script). See [Deployment](#Deployment) section below for details.
 
