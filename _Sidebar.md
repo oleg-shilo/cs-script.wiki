@@ -3,7 +3,6 @@
 * [[Home|Home]]
 * [[Overview|CS-Script Overview]]
 * [[CLI Script Execution|CLI Script Execution]]
-  * [[User Guide|CLI - User Guide]]
   * [[Commands List|CS-Script---Command-Line-Interface]]
   * [[Running on Linux|CS-Script on Linux]]
 * [[Hosted Script Execution|Hosted Script Execution]]
