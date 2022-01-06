@@ -263,7 +263,7 @@ The convention for the classless (auto-class) code structure is as follows:
 - user code
 - optional //css_ac_end directive
 - optional user code that is not a subject of auto-class decoration(see
-https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class)
+https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#command-auto-class)
 
 A special case of auto-class use case is a freestyle C# code that has no entry point 'main' at all:
 
