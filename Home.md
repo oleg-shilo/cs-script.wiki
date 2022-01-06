@@ -10,9 +10,17 @@ On 15 April 2014 (10 years after the first public release) CS-Script was re-rele
 
 At this site you will find:
 
-* [Documentation](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview)
 * [Releases](https://github.com/oleg-shilo/cs-script/releases)
 * [Source code](https://github.com/oleg-shilo/cs-script)
+* Documentation<br>
+  You can always jump to the specific wiki article from the Pages section located on the top right corner of every wiki page.<br>
+  The documentation map below will give you an idea about the structure of the wiki resources layout so you can find the required information the most efficient way:
+  - [Home](https://github.com/oleg-shilo/cs-script/wiki/Home): an overview of the project and a light guide on using documentation resources.
+  - [Overview](https://github.com/oleg-shilo/cs-script/wiki/CS-Script-Overview): an overview of CS-Script compared to other scripting systems. Ans explanation of a few CS-Script fundamental concepts.
+  - [CLI Script Execution](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution): an overview of CS-Script as a product compared to other scripting systems. Ans explanation of CS-Script fundamental concepts and a user guide for the most common scripting tasks.
+  - [Hosted Script Execution](https://github.com/oleg-shilo/cs-script/wiki/Hosted-Script-Execution): an overview of hosting the script engine from the applications.
+  - The rest of the documentation is covering more advanced and more specific topics (e.g. performance tuning). 
+  
 
 ## How to use CS-Script resources
 
@@ -29,12 +37,6 @@ At this site you will find:
   * _**Linux/Windows**_
     You can either load the existing script into VSCode with `css -vscode .\script.cs` or [create a new script](https://user-images.githubusercontent.com/16729806/108838856-53b3e500-7628-11eb-8979-9b464484afec.gif) within the IDE if you install the [CS-Script extension](https://marketplace.visualstudio.com/items?itemName=oleg-shilo.cs-script).
     Alternatively, you can open the file in VSCode with its own CLI command: `code .\script.cs`
-
-The documentation map below will give you an idea about the structure of the wiki resources so you can find the required information the most efficient way:
-- **Home**: an overview of the project and a light guide on using documentation resources.
-- **Overview**: an overview of CS-Script compared to other scripting systems. Ans explanation of a few CS-Script fundamental concepts.
-- **CLI Script Execution**: an overview of CS-Script as a product compared to other scripting systems. Ans explanation of CS-Script fundamental concepts and a user guide for the most common scripting tasks.
-- **Hosted Script Execution**: an overview of hosting the script engine from the applications. 
 
 ## Overview
 
