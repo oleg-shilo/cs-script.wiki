@@ -50,7 +50,7 @@ Hosting samples can be found [here](https://github.com/oleg-shilo/cs-script.core
 
 #### CS-Script CLI
 
-Detailed Documentation: [CLI](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution), [CLI User-guide](https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide)
+Detailed Documentation: [CLI](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution)
 
 CLI (`cscs.exe` or `css`) delivers Python inspired user experience when you can import (include) multiple scripts, reference assemblies and NuGet packages.
 
