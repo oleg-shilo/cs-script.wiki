@@ -24,7 +24,7 @@ Note, depending on the scripting model being CLI or Hosted you may find that you
 
 ## Compiling engines summary
 
-Engine Name                     | dotnet     | csc       | Roslyn
+Engine Name                     | dotnet     | csc       | roslyn
 :------------------------------ | :--------- | :-------- | :---------
 Available for CS-Script CLI     | yes        | yes       | yes
 Available for CS-Script Hosted  | no         | yes       | yes
