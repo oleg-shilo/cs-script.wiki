@@ -15,12 +15,27 @@ This engine is the most versatile engine that can be. It is capable of running s
 However... it is slow and it is only available with .NET 5 SDK. Meaning that in order to run scripts having .NET 5 runtime installed is not enough and you need to deploy .NET SDK as well.
 
 Thus, in order to overcome these limitations and after the initial feedback from users, CS-Script v4.0.3 was extended with support for extra new compiling engines: in-process Roslyn and `csc.exe` compiling services.
-
 ---
 
 Note, depending on the scripting model being CLI or Hosted you may find that your choice of the compiler engine needs to be based on different criteria. That is why this page describes these criteria in separate independent sections "CS-Script CLI" and "Hosting CS-Script". 
 
 ---
+
+## Compiling engines summary
+
+Engine Name                     | dotnet     | csc       | Roslyn
+:------------------------------ | :--------- | :-------- | :---------
+Available for CS-Script CLI     | yes        | yes       | yes
+Available for CS-Script Hosted  | no         | yes       | yes
+File                            | dotnet.exe | csc.exe   | Microsoft.CodeAnalysis.CSharp.Scripting.dll
+Prerequisite                    | .NET SDK   | .NET SDK  | .NET Runtime
+Performance (first run)         | poor       | very good | very good
+Performance (consecutive runs)  | perfect    | perfect   | perfect
+Multi-module scripts            | yes        | yes       | yes (conditional)
+Support WPF                     | yes        | no        | no
+
+A more detailed comparative review of the engines in the specific scenarios is provided in the [Compiler technology comparison](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison) section of this article.
+
 
 ## Configuring compiling engine
 
@@ -56,7 +71,7 @@ The default engine is `dotnet` for Windows and `csc` for all other OS.
 ### Hosting CS-Script (CSScriptLib.dll)
 
 When hosting CS-Script `CSScriptLib.dll` you have to choose the desired compiling engines: `EvaluatorEngine.Roslyn` and `EvaluatorEngine.CodeDom`.
-Note, the _CodeDom_ engine redirects the compiling requests to the out-of-process `csc.exe` compiler and _Roslyn_ (default) is redirects the requests to the in-process Roslyn compiling service.
+Note, the _CodeDom_ engine redirects the compiling requests to the out-of-process `csc.exe` compiler and _Roslyn_ (default) redirects the requests to the in-process Roslyn compiling service.
 
 #### _Per-evaluator instance_
 
@@ -110,11 +125,11 @@ _<sub>1 - The execution of the script that was just created or modified.<br></su
 
 ![](res/engines.hosting.png)
 
-| Features                       | EvaluatorEngine.CodeDom | EvaluatorEngine.Roslyn (default) |
-| ------------------------------ | ----------------------- | -------------------------------- |
-| Performance<sup>1</sup>        | very good               | excellent                        |
-| Namespace declarations allowed | yes                     | no                               |
-| Need SDK installed             | yes                     | no                               |
+| Features                       | EvaluatorEngine.CodeDom/csc | EvaluatorEngine.Roslyn/roslyn (default) |
+| ------------------------------ | --------------------------- | -------------------------------- |
+| Performance<sup>1</sup>        | very good                   | excellent                        |
+| Namespace declarations allowed | yes                         | no                               |
+| Need SDK installed             | yes                         | no                               |
 
 _<sub>1 - If your scripting scenario involves executing the same script(s) again and again you can improve performance up to the level of the compiled assembly by enabling caching. Caching is disabled by default.
 </sub>_
