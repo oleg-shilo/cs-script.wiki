@@ -139,20 +139,18 @@ _<sub>1 - The execution of the script that was just created or modified.<br></su
 
 
 _<sub>1 - If your scripting scenario involves executing the same script(s) again and again ("next execution" o the same script) you can improve performance up to the level of the compiled assembly by enabling caching. Caching is disabled by default.
-</sub>_
+<br></sub>_
 ```C#
 CSScript.Evaluator
         .With(eval => eval.IsCachingEnabled = true)
         .LoadMethod(<script code>);
 ```
 
-_<sub>2 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details._
-_<sub>3 - CS-Script WinForm support is about being able to start the scripted app without the console window attached. So it is not applicable to the hosted script execution as the application startup is completely managed by the host application.
-</sub>_
+_<sub>2 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details.<br></sub>_
+_<sub>3 - CS-Script WinForm support is about being able to start the scripted app without the console window attached. So it is not applicable to the hosted script execution as the application startup is completely managed by the host application.<br></sub>_
 _<sub>4 - Dynamic downloading of the dependency packages is not applicable to the script engine as it is the responsibility of the host application. This approach is consistent with the majority of the scripting frameworks (e.g. Python).
-</sub>_
-_<sub>5 - Roslyn API does not allow multi-module scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).
-</sub>_
+<br></sub>_
+_<sub>5 - Roslyn API does not allow multi-module scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br></sub>_
 
 ### Pros and Cons
 
