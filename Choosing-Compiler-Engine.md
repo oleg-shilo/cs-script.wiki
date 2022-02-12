@@ -22,6 +22,22 @@ Note, depending on the scripting model being CLI or Hosted you may find that you
 
 ---
 
+## Compiling engines summary
+
+Engine Name                      | dotnet     | csc       | roslyn
+:------------------------------- | :--------- | :-------- | :---------
+Available for CS-Script CLI      | yes        | yes       | yes
+Available for CS-Script Hosted   | no         | yes       | yes
+File                             | dotnet.exe | csc.exe   | Microsoft.CodeAnalysis.CSharp.Scripting.dll
+Prerequisite                     | .NET SDK   | .NET SDK  | .NET Runtime
+Performance (first run)          | poor       | very good | very good
+Performance (consecutive runs)   | perfect    | perfect   | perfect
+Multi-module scripts             | yes        | yes       | yes (conditional)
+Support XAML compilation (WPF)   | yes        | no        | no
+Namespace declarations allowed   | yes        | yes       | no
+
+A more detailed comparative review of the engines in the specific scenarios is provided in the [Compiler technology comparison](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison) section of this article. This is because some of the limitations are imposed not by the engine itself but by the hosting model chosen.
+
 ## Configuring compiling engine
 
 ### CS-Script CLI
@@ -56,7 +72,7 @@ The default engine is `dotnet` for Windows and `csc` for all other OS.
 ### Hosting CS-Script (CSScriptLib.dll)
 
 When hosting CS-Script `CSScriptLib.dll` you have to choose the desired compiling engines: `EvaluatorEngine.Roslyn` and `EvaluatorEngine.CodeDom`.
-Note, the _CodeDom_ engine redirects the compiling requests to the out-of-process `csc.exe` compiler and _Roslyn_ (default) is redirects the requests to the in-process Roslyn compiling service.
+Note, the _CodeDom_ engine redirects the compiling requests to the out-of-process `csc.exe` compiler and _Roslyn_ (default) redirects the requests to the in-process Roslyn compiling service.
 
 #### _Per-evaluator instance_
 
@@ -91,10 +107,10 @@ This section contains a detailed analysis of the aspects of compiler engine sele
 | Features                                       | dotnet (default on Windows)  | csc (default on non-Windows)| roslyn                |
 | ---------------------------------------------- | ---------------------------- | ----------------------------| --------------------- |
 | Performance<br>(first execution)<sup>1</sup>   | poor                         | excellent<sup>2</sup>       | very good<sup>3</sup> |
-| Performance<br>("next" execution)<sup>4</sup>  | perfect                      | perfect                     | perfect               |
+| Performance<br>(next execution)<sup>4</sup>    | perfect                      | perfect                     | perfect               |
 | Need SDK installed  <sup>6</sup>               | yes                          | yes                         | no                    |
 | Namespace declarations allowed                 | yes                          | yes                         | no                    |
-| WPF                                            | yes                          | no                          | yes                   |
+| Support XAML compilation (WPF)                 | yes                          | no                          | yes                   |
 | WinForms                                       | yes                          | yes                         | yes                   |
 | Support for NuGet packages                     | full                         | full                        | no                    |
 | Support for `//css_include` and `//css_import` | full                         | full                        | partial<sup>5</sup>   |
@@ -110,19 +126,31 @@ _<sub>1 - The execution of the script that was just created or modified.<br></su
 
 ![](res/engines.hosting.png)
 
-| Features                       | EvaluatorEngine.CodeDom | EvaluatorEngine.Roslyn (default) |
-| ------------------------------ | ----------------------- | -------------------------------- |
-| Performance<sup>1</sup>        | very good               | excellent                        |
-| Namespace declarations allowed | yes                     | no                               |
-| Need SDK installed             | yes                     | no                               |
+| Features                                       | EvaluatorEngine.CodeDom/csc | EvaluatorEngine.Roslyn/roslyn (default) |
+| ---------------------------------------------- | --------------------------- | -------------------------------- |
+| Performance (first execution)                  | very good                   | excellent                        |
+| Performance (next execution)<sup>1</sup>       | perfect                     | perfect                          |
+| Need SDK installed <sup>2</sup>                | yes                         | no                               |
+| Namespace declarations allowed                 | yes                         | no                               |
+| Support XAML compilation (WPF)                 | no                          | no                               |
+| WinForms <sup>3</sup>                          | n/a                         | n/a                              |
+| Support for NuGet packages <sup>4</sup>        | n/a                         | n/a                              |
+| Support for `//css_include` and `//css_import` | full                        | partial<sup>5</sup>              |
 
-_<sub>1 - If your scripting scenario involves executing the same script(s) again and again you can improve performance up to the level of the compiled assembly by enabling caching. Caching is disabled by default.
-</sub>_
+
+_<sub>1 - If your scripting scenario involves executing the same script(s) again and again ("next execution" o the same script) you can improve performance up to the level of the compiled assembly by enabling caching. Caching is disabled by default.
+<br></sub>_
 ```C#
 CSScript.Evaluator
         .With(eval => eval.IsCachingEnabled = true)
         .LoadMethod(<script code>);
 ```
+
+_<sub>2 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details.<br></sub>_
+_<sub>3 - CS-Script WinForm support is about being able to start the scripted app without the console window attached. So it is not applicable to the hosted script execution as the application startup is completely managed by the host application.<br></sub>_
+_<sub>4 - Dynamic downloading of the dependency packages is not applicable to the script engine as it is the responsibility of the host application. This approach is consistent with the majority of the scripting frameworks (e.g. Python).
+<br></sub>_
+_<sub>5 - Roslyn API does not allow multi-module scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br></sub>_
 
 ### Pros and Cons
 
@@ -141,7 +169,7 @@ _Cons_
 
 _Pros_
 
-- It is quite flexible as as it is tunnelling the script compilation to the C# compiler `csc.exe`.
+- It is quite flexible as it is tunnelling the script compilation to the C# compiler `csc.exe`.
 - It is very fast to load.
 
   Note: Requires _csc_ out-of-process compiling service running.
