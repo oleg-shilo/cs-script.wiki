@@ -37,7 +37,7 @@ Compiles script into console application executable.
 ---
 
 ### `-ew`
-Compiles script into Windows application executable.
+Compiles script into Windows application executable (applicable only on Windows).
 
 ---
 
@@ -105,7 +105,7 @@ Forces compilation to be done by one of the supported .NET engines.
 
 `dotnet` - dotnet.exe compiler; this is the most versatile compilation engine though it does have a startup overhead when running the script for the first time. It requires .NET SDK to be installed on the target system.
 
-`csc`   - csc.exe compiler; the fastest compiler available. It is not suitablefor WPF scripts as csc.exe cannot compile XAML.
+`csc`   - csc.exe compiler; the fastest compiler available. It is not suitable for WPF scripts as csc.exe cannot compile XAML.
           The compilation is performed in the separate child process build.exe which is somewhat equivalent to VBCSCompiler.exe (build server) from .NET toolset. It requires .NET SDK to be installed on the target system.
           CS-Script communicates with build.exe build server via socket (default port 17001). You can control port value via the environment variable 'CSS_BUILDSERVER_CSC_PORT'
           Value `csc-inproc` will suppress spinning off an build server process and .NET csc.exe will be called directly instead. This option convenient when socket communication is undesirable for whatever reason. Though in this case all the performance benefits of `-ng:csc` will be lost and then you are better off using `-ng:dotnet` instead.
@@ -229,9 +229,9 @@ The acceptable 'instance entry point' signatures are:
     int main()
     int main(string[] args)
 
-Note, having any active code above the entry point is acceptable though it complicates the troubleshooting if such a code contains errors. (see https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution#command-auto-class)
+Note, having any active code above entry point is acceptable though it complicates the troubleshooting if such a code contains errors. (see https://github.com/oleg-shilo/cs-script/wiki/CLI---User-Guide#command-auto-class)
 
-By default, CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class closing bracket to the end. This may have an unintended effect as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases it may be undesired for just a few scenarios. For example, any class containing method extensions must be a top-level static class, which conflicts with the auto-class decoration algorithm.
+By default CS-Script decorates the script by adding a class declaration statement to the start of the script routine and a class closing bracket to the end. This may have an unintended effect as any class declared in the script becomes a 'nested class'. While it is acceptable for practically all use-cases it may be undesired for just a few scenarios. For example, any class containing method extensions must be a top-level static class, which conflicts with the auto-class decoration algorithm.
 
 The solution to this problem is to allow some user code to be protected from being included in the decorated code.
 Users can achieve this by placing '//css_ac_end' statement into the code. Any user code below this statement will be excluded from the decoration and stay unchanged.
@@ -273,8 +273,8 @@ It is a convenient way of testing performance of the .NET distribution.
 ### `-server[:<start|stop|restart|add|remove|ping>]`
 Prints the information about build server.
 Note, the server starts automatically on the script execution that is configured to use the 'csc' or 'roslyn' engine.
-Build server is a background process which implements hop loading of C# compiler csc.exe. Somewhat similar to VBCSCompiler.exe.
-This options are only relevant if the compiler engine is set to 'csc' (see '-engine' command).
+Build server is a background process, which implements hop loading of C# compiler csc.exe. Somewhat similar to VBCSCompiler.exe.
+These options are only relevant if the compiler engine is set to 'csc' (see '-engine' command).
 ```
  -server:start   - deploys and starts build server. Useful if you want to start the server on system startup.
  -server:stop    - stops build server
@@ -347,7 +347,7 @@ It is required only for rare cases when namespace cannot be resolved into assemb
 
 ### `-dir:<directory 1>,<directory N>`
 Adds path(s) to the assembly probing directory list.
-You can use a reserved word 'show' as a directory name to print the configured probing directories.
+You can use the reserved word 'show' as a directory name to print the configured probing directories.
 (e.g. `cscs -dir:C:\MyLibraries myScript.cs; cscs -dir:show`).
 
 ### `-precompiler[:<file 1>,<file N>]`
