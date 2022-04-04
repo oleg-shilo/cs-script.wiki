@@ -52,4 +52,4 @@ choco install cs-syntaxer
 ```
 On Linux manual deployment is the only option.
 
-And manual installation is ultimately simple. Download the package from the [Releases page](https://github.com/oleg-shilo/syntaxer.core/releases) or from [Chocolatey] (https://community.chocolatey.org/packages/cs-syntaxer) and simply extract its content in any location of your choice. That's it. 
+And manual installation is ultimately simple. Download the package from the [Releases page](https://github.com/oleg-shilo/syntaxer.core/releases) or from [Chocolatey](https://community.chocolatey.org/packages/cs-syntaxer) and simply extract its content in any location of your choice. That's it. 
