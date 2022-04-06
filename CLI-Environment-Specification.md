@@ -4,15 +4,25 @@ UNDER CONSTRUCTION
 
 _This article is describing the steps required for preparing the environment for executing C# scripts with CS-Script and also using various IDEs that are integrated with CS-Script (Notepad++, VSCode, Sublime Text)._
 
-The scripts can be prepared by using any text editor but the most convenient way to do that is to use an editor/IDE that has specific CS-Script integration. All these tools are distributed with the CS-Script engine and CS-Script syntax services included. Thus such an editor can be used with CS-Script just out of the box. However, in many cases, it is more beneficial to install and maintain the script engine and syntax services separately to allow updates without waiting for the next version of the editor. This is the complete set of dependemcies that needs to be installed in such a case:
+The scripts can be prepared by using any text editor but the most convenient way to do that is to use an editor/IDE that has specific CS-Script integration. All these tools are distributed with the CS-Script engine and CS-Script syntax services included. Thus such an editor can be used with CS-Script just out of the box. The only dependency you need to satisfy is to install .NET:
+
+1. [.NET](https://dotnet.microsoft.com/en-us/download/dotnet) 
+
+However, in many cases, it is more beneficial to install and maintain the script engine and syntax services separately to allow updates without waiting for the next version of the editor. This is the complete set of dependencies that needs to be installed in such a case:
 
 1. [.NET](https://dotnet.microsoft.com/en-us/download/dotnet) 
 2. [CS-Script](https://github.com/oleg-shilo/cs-script)
 3. [Syntaxer (syntax services)](https://github.com/oleg-shilo/syntaxer)
 
-The installations are simple and do not take too much effort to accomplish. After that, you can simply configure your editor to use freshly installed services from the location where they are installed. Below an example of such configuration in Sublime Text:
+The installations are simple and do not take too much effort to accomplish. After that, you can simply configure your editor to use freshly installed services from the location where they are installed. Below an example of such configuration in:
+
+_**Sublime Text:**_
 
 ![image](https://user-images.githubusercontent.com/16729806/161536566-fdf00833-083a-4fdf-9bda-52e452e51c01.png)
+
+_**VSCode**_
+
+![image](https://user-images.githubusercontent.com/16729806/161976975-0e4244ba-a859-409d-8fe6-dd69e95ddcbe.png)
 
 # Deployment steps
 
