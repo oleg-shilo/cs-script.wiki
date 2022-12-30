@@ -14,6 +14,13 @@ The important point of WDBG is that it is not relying on rather undocumented/une
 
 While the choice of this approach brings very strong benefits it also exhibits some strong limitations. Meaning that it's unlikely that it will ever replace proper, industry-strength debuggers. Thus before explaining in detail what WDBG is it's important to explain what it is not.
 
+**Pros**
+- No deployment dependency. You only need a browser and CS-Script present on the target system.
+- Portable. Any OS can use it.
+- A very simple architecture. Developers can use injection and dbg-runtime as is but they can easily replace the server and front end with their own implementation.
+- 
+
+**Cons**
 
 
 
