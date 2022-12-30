@@ -1,10 +1,14 @@
 # CS-Script Web Debugger - Stack Analyser 
 
+## Background
+
 _CS-Script Web Debugger_ is an experiential effort that was triggered by the [requests](https://github.com/oleg-shilo/cs-script/issues/309) from users for providing scaffolding for lightweight debugging of scripts hosted in the applications. However, the problem itself is generic by nature and simple debugging would be highly beneficial for both CLI and hosted execution scenarios.
 
 Currently, CS-Script offers full integration with the two most popular IDEs Visual Studio and VSCode. Any other IDE or debugger capable of debugging managed applications can also be used for debugging scripts with only a few simple extra steps. Thus currently available tools fully cover an average developer debugging needs. 
 
 Though, when debugging is needed on the system where development tools (e.g. IDE) are not available or the user (not the developer) does not have adequate SW development skills, a simple low-dependency debugging infrastructure would be highly beneficial.
+
+## Overview
 
 WDBG is an example of such infrastructure and a ready-to-go debugger with no dependency on any other product. While WDBG implementation is rather of a prototype level, it is fully capable to be used as is or as a starting point for further development of product-specific lightweight debuggers. 
 
@@ -12,7 +16,7 @@ WDBG concept is simple. Before the start, the script is analysed and special ins
 
 The important point of WDBG is that it is not relying on rather undocumented/unexposed largely proprietary debugging API and instead uses an injection technique well known in the AOP domain. Thus the only thing you need to have on your system is CS-Script and any web browser. 
 
-While the choice of this approach brings very strong benefits it also exhibits some strong limitations. Meaning that it's unlikely that it will ever replace proper, industry-strength debuggers. Thus before explaining in detail what WDBG is it's important to explain what it is not.
+While the choice of this approach brings very strong benefits it also exhibits some strong limitations.
 
 **Pros**
 - No deployment dependency. You only need a browser and CS-Script present on the target system.
@@ -21,8 +25,11 @@ While the choice of this approach brings very strong benefits it also exhibits s
 - 
 
 **Cons**
+- It's not a true debugger. IE when stopped at the breakpoint, none of the process threads is suspended. 
+- Some advanced debugging features are impossible to implement. IE Visual Studio "edit and continue" feature that allows editing the code being debugged without stopping the debug session.
+- User experience may not be as polished as with some leading IDEs. 
 
-
+## How to use
 
 
 ...
