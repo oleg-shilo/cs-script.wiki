@@ -28,6 +28,22 @@ While the choice of this approach brings very strong benefits it also exhibits s
 - Some advanced debugging features are impossible to implement. IE Visual Studio "edit and continue" feature that allows editing the code being debugged without stopping the debug session.
 - User experience may not be as polished as with some leading IDEs. IE due to the absence of public API for discovering mapping of execution scopes and discoverable variables breakpoints placement may potentially lead to "jump over to the next". Thus using curly brackets for scope eliminates this possibility.
 
+### Available Features
+- Debugging commands: Start, Step Over, Step Into, Stop
+- Toggle breakpoints
+- Inspect local variables
+- Watch local and static objects based on custom expressions. Currently, only fields and properties are evaluated. Thus expression `Environment.TickCount` is valid but `Environment.TickCount.ToString()` is not.
+- Serialize inspected object. Similar to the "Immediate Window" in Visual Studio. 
+- Load/Save a script. 
+- Capture script console output stream.
+- Tunnel user input to the script console input stream.
+
+### Current Limitations
+
+These limitations are not conceptual and can be addressed in future releases.
+- Only one debugging session at a time. 
+- Single-file scripts only.
+
 ## How to use
 
 After installing CS-Script just execute your script with the `-wdbg` switch:
@@ -42,6 +58,15 @@ Now do the usual F10 or place a breakpoint and hit F5.
 
 ![image](https://user-images.githubusercontent.com/16729806/210049516-de1425ff-2fd1-4acc-9896-ed6b5599cbda.png)
 
-...
+## Roadmap
 
-============== under construction ====================
+The debugging API/communication is very simple and can be understood by analysing the -wdbg folder in the distro. Though an API documentation and architecture overview will be provided as the very next step.
+
+After that, depending on the user feedback WDBG will either stay as is or will start growing in some features. Though I do not see it ever replacing industry-strength IDEs.
+
+### Possible future features
+
+- Intellisense. CS-Script already has a syntax provider ([syntaxer](https://github.com/oleg-shilo/syntaxer.core)), which drives VS, VSCode, ST3 and Notepad++ integration with CS-Script. 
+- Syntax highlighting
+- Support for multi-file scripts. Currently, it supports single-file scripts.
+- More polished UI
