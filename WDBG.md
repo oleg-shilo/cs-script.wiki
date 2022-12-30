@@ -22,15 +22,25 @@ While the choice of this approach brings very strong benefits it also exhibits s
 - No deployment dependency. You only need a browser and CS-Script present on the target system.
 - Portable. Any OS can use it.
 - A very simple architecture. Developers can use injection and dbg-runtime as is but they can easily replace the server and front end with their own implementation.
-- 
 
 **Cons**
 - It's not a true debugger. IE when stopped at the breakpoint, none of the process threads is suspended. 
 - Some advanced debugging features are impossible to implement. IE Visual Studio "edit and continue" feature that allows editing the code being debugged without stopping the debug session.
-- User experience may not be as polished as with some leading IDEs. 
+- User experience may not be as polished as with some leading IDEs. IE due to the absence of public API for discovering mapping of execution scopes and discoverable variables breakpoints placement may potentially lead to "jump over to the next". Thus using curly brackets for scope eliminates this possibility.
 
 ## How to use
 
+After installing CS-Script just execute your script with the `-wdbg` switch:
+
+![image](https://user-images.githubusercontent.com/16729806/210049312-1ebcda08-aff9-42e2-a1db-475ecb49d652.png)
+
+This will automatically start the browser with the debugger web page loaded:
+
+![image](https://user-images.githubusercontent.com/16729806/210049369-5eb9fc74-f49d-4420-80e1-3f023c13c34e.png)
+
+Now do the usual F10 or place a breakpoint and hit F5.
+
+![image](https://user-images.githubusercontent.com/16729806/210049516-de1425ff-2fd1-4acc-9896-ed6b5599cbda.png)
 
 ...
 
