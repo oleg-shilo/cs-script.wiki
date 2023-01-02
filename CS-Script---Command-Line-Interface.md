@@ -11,7 +11,7 @@ Usage: cscs <switch 1> <switch 2> <file> [params] [//x]
 ---
 ### <switch 1>
 
-### `--help|-help|-? [<command>|<scope[:md]>]`
+### `--help|-help|-? [<command>|<scope[:md]>|<-out:<file>>]`
 Displays either generic or command specific help info.
 ```
    <command> - one of the supported CLI commands
@@ -20,6 +20,7 @@ Displays either generic or command specific help info.
          `syntax` - print the complete documentation for scripting syntax
          `md`     - print the documentation in GitHub markdown format
          (e.g. `-help cli:md`)
+   <file>    - output file for the help content
 ```
 Reversed order of parameters for the command specific help is also acceptable. The all following argument combinations print the same help topic for 'cache' command:
 ```
@@ -33,6 +34,7 @@ Reversed order of parameters for the command specific help is also acceptable. T
 
 ### `-e`
 Compiles script into console application executable.
+Note this switch will force the use of `dotnet` compiler as `csc` is not capable of building executable assemblies. Thus `//css_engine` and `-engine` options will always be ignored.
 
 ---
 
@@ -71,9 +73,12 @@ Shows script 'project info' - script and all its dependencies.
 
 ---
 
-### `-vs`
+### `-vs <script>|-vs:init [index_of_detected_VS_executable]`
 Generates .NET project file and opens it in Visual Studio.
 The path to the Visual Studio executable (devenv.exe) needs to be defined in the environment variable `CSSCRIPT_VSEXE`.
+You can let CS-Script to detect installed Visual Studio executable and interactively select the detected executable for integrating it with CS-Script by using `-vs:init` option.
+Alternatively, you can even ask to integrate the first detected executable with:
+      cscs -vs:init 0
 
 ---
 
@@ -145,7 +150,7 @@ winform-vb      Windows Forms (WinForms) VB script application
 wpf             WPF script application
 wpf-cm          Caliburn.Micro based WPF script application
 toplevel|top    Top-level class script application with no entry point
-                (available on C# 9 only)
+toplevel-x      Top-level class script application with no entry point; an advanced CS-Script integration samples.
 
 Legacy templates:
 auto            Auto-class (classless) script application; use 'toplevel' instead
@@ -246,7 +251,7 @@ Forces compiler to include debug information.
 ### `-l[:<0|1>]`
 'local' (makes the script directory a 'current directory'). '1' is a default value.
 
-### `-v|-ver|--version`
+### `-v|-ver|--version [output file]`
 Prints CS-Script version information.
 
 ### `-dbgprint[:<0:1>]`
