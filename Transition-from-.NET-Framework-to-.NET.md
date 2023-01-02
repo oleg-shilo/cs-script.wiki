@@ -49,6 +49,6 @@ _CSScript.Evaluator_ is now more than 2 years old and it is mature enough to rep
 
 Of course, this can impact your products/solutions. And if you do not care about C# syntax higher than C#5 you can still use the latest release of CS-Script that targets .NET FX. Otherwise, you are much better off switching to _CSScript.Evaluator_ interface of CS-Script for .NET 5.
 
-**IMPORTANT: Please make no mistake of assuming that dropping decommissioning CS-Script direct support for .NET FX is a pure CS-Script decision. It's not. Simply if the whole .NET movement decided to drop .NET FX and focus on a more beneficial development direction, the CS-Script has no choice but to follow the move. Which is a very beneficial move anyway.**
+**IMPORTANT: Please make no mistake of assuming that dropping/decommissioning CS-Script direct support for .NET FX is a pure CS-Script decision. It's not. Simply if the whole .NET movement decided to drop .NET FX and focus on a more beneficial development direction, the CS-Script has no choice but to follow the move. Which is a beneficial move anyway.**
 
 The majority of development for .NET 5 is done and the most impactful side-effect of relying on Roslyn compilers (performance) has been already fully addressed. The further release candidates will become available ~Jan 2021.

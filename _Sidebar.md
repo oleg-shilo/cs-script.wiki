@@ -5,6 +5,7 @@
 * [[CLI Script Execution|CLI Script Execution]]
   * [[Commands List|CS-Script---Command-Line-Interface]]
   * [[Running on Linux|CS-Script on Linux]]
+  * [[CLI Environment Specification|CLI-Environment-Specification]]
 * [[Hosted Script Execution|Hosted Script Execution]]
   * [[Script Syntax|Script Syntax]]
 * Advanced topics
