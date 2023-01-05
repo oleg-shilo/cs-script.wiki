@@ -68,4 +68,48 @@ All this is orchestrated by the `-wdbg/-run.cs` script. Thus when you execute `c
 The REST server is running by default on localhost at port 5001. 
 The REST API can be explored through swagger (https://localhost:5001/swagger)  
 
+
+### GET: /dbg/breakpoints
+
+_Description:_<br> 
+Dbg Agent sends this request to Dbg Client to obtain breakpoints defined by the user.
+
+_Response:_<br> a multiline text where each line is a single breakpoint info `<file>:<line_number>`.
+
+_Example:_
+ ```txt
+D:\dev\Galos\cs-script\src\out\static_content\-wdbg\test\script.cs:8
+D:\dev\Galos\cs-script\src\out\static_content\-wdbg\test\script.cs:10
+D:\dev\Galos\cs-script\src\out\static_content\-wdbg\test\script.cs:14
+```
+
+### GET: /dbg/userrequest
+
+_Description:_<br> 
+Dbg Agent sends this request to Dbg Client to obtain any pending user request for a debugging action.
+
+_Response:_<br> 
+Possible responses are:
+- `step_over`<br>
+   The user requested a "step over" action.
+- `step_in`<br>
+  The user requested a "step into" action.
+- `resume`<br>
+  The user requested a "resume execution" action.
+- `evaluate:<expression>`<br>
+  The user requested to evaluate an expression. The expression is either the name of the local variable or a C# code expression that dereferences public properties or fields. IE `evaluate:Environment.TickCount`, `evaluate:this.Name` <br>
+  When Dbg Agent receives this user request it evaluates the expression and posts the result with `/dbg/expressions` request.
+
+- `serializeObject:<expression>`<br>
+  The user requested to serialize an expression. It is similar to the expression evaluation in the Immediate Window of Visual Studio.<br>
+  The expression format is the same as for `evaluate:<expression>` user request.<br>
+  When Dbg Agent receives this user request it evaluates the expression and posts the result with `/dbg/object` request.
+
+
+### POST: /dbg/object
+
+### POST: /dbg/break
+
+### POST: /dbg/expressions
+
 --- under construction ---
