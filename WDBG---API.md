@@ -60,9 +60,12 @@ There are two distinct phases of debugging: debug preparation and the debugging 
 
 ![image](https://user-images.githubusercontent.com/16729806/210770521-0fea00cd-0906-4256-b816-3550bb3130b4.png)
 
-All this is orchestrated by the `/-wdbg/-run.cs` script. Thus when you execute `css -wdbg script.cs` the script engine interprets it as `css -wdbg/-run.cs script.cs`.
+All this is orchestrated by the `-wdbg/-run.cs` script. Thus when you execute `css -wdbg script.cs` the script engine interprets it as `css -wdbg/-run.cs script.cs`.
 
 
+## Debugging REST interface
 
+The REST server is running by default on localhost at port 5001. 
+The REST API can be explored through swagger (https://localhost:5001/swagger)  
 
 --- under construction ---
