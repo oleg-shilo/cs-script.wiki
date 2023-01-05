@@ -54,3 +54,17 @@ The plugin home page contains plenty of details about the product but to put it 
 Another great and lightweight option is the [CS-Script extension for _Sublime Text_ editor](https://github.com/oleg-shilo/cs-script-sublime). The user experience is very similar to _Notepad++_:
 
 ![](https://github.com/oleg-shilo/cs-script-sublime/blob/master/images/main_image.gif)
+
+### Built-in Debugger
+
+You can also use a built-in debugger, which is a no-dependency debugging solution that is available with any deployment of CS-Script. 
+It is an experimental feature that was triggered by user feedback and does not require any additional tools and simply allows using a web app as a debugger. Read more [here](https://github.com/oleg-shilo/cs-script/wiki/WDBG).
+
+```ps
+CSS -wdbg script.cs
+```
+
+![image](https://user-images.githubusercontent.com/16729806/210049312-1ebcda08-aff9-42e2-a1db-475ecb49d652.png)
+
+![image](https://user-images.githubusercontent.com/16729806/210049369-5eb9fc74-f49d-4420-80e1-3f023c13c34e.png)
+
