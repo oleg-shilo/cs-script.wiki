@@ -60,7 +60,7 @@ Now do the usual F10 or place a breakpoint and hit F5.
 
 ## Roadmap
 
-The debugging API/communication is very simple and can be understood by analysing the -wdbg folder in the distro. Though an API documentation and architecture overview will be provided as the very next step.
+The debugging API/communication is very simple and can be understood by analysing the -wdbg folder in the distro. Though an [API documentation](/WDBG---API) and architecture overview will be provided as the very next step.
 
 After that, depending on the user feedback WDBG will either stay as is or will start growing in some features. Though I do not see it ever replacing industry-strength IDEs.
 
