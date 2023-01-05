@@ -99,14 +99,16 @@ Possible responses are:
 - `evaluate:<expression>`<br>
   The user requested to evaluate an expression. The expression is either the name of the local variable or a C# code expression that dereferences public properties or fields. IE `evaluate:Environment.TickCount`, `evaluate:this.Name` <br>
   When Dbg Agent receives this user request it evaluates the expression and posts the result with `/dbg/expressions` request.
-
 - `serializeObject:<expression>`<br>
-  The user requested to serialize an expression. It is similar to the expression evaluation in the Immediate Window of Visual Studio.<br>
+  The user requested to serialize an expression. It is similar to the expression evaluation in Immediate Window of Visual Studio.<br>
   The expression format is the same as for `evaluate:<expression>` user request.<br>
   When Dbg Agent receives this user request it evaluates the expression and posts the result with `/dbg/object` request.
 
 
 ### POST: /dbg/object
+_Description:_<br> 
+Dbg Agent posts this request to Dbg Client to in response to the user request `serializeObject:<expression>`. The payload is defined in the format `<expression>:<serialized_object_stringt>`. The serialization technic is similar to the one that is used in Immediate Window of Visual Studio. 
+_Response:_ _not in use_.
 
 ### POST: /dbg/break
 
