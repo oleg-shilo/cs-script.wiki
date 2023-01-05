@@ -54,14 +54,13 @@ dbg_inspect()
 }
 ```
 
-The file `dbg-runtime.cs` is an implementation of the WDBG _Debug Agent_ component. This component interacts with the Debugger Client via REST interface. 
+The file `dbg-runtime.cs` is an implementation of the _Debug Agent_ component. This component interacts with the Debugger Client via REST interface. 
 
-There are two distinct phases of debugging: debug preparation and the debugging session as on the diagram below.
+There are two distinct phases of debugging: debug preparation and the debugging session as in the diagram below.
 
-![image](https://user-images.githubusercontent.com/16729806/210770521-0fea00cd-0906-4256-b816-3550bb3130b4.png)
+![image](https://user-images.githubusercontent.com/16729806/210810468-26a8bac1-0453-4349-95e6-073eff15b547.png)
 
 All this is orchestrated by the `-wdbg/-run.cs` script. Thus when you execute `css -wdbg script.cs` the script engine interprets it as `css -wdbg/-run.cs script.cs`.
-
 
 ## Debugging REST interface
 
@@ -104,14 +103,52 @@ Possible responses are:
   The expression format is the same as for `evaluate:<expression>` user request.<br>
   When Dbg Agent receives this user request it evaluates the expression and posts the result with `/dbg/object` request.
 
+### POST: /dbg/break
+_Description:_<br> 
+Dbg Agent posts this request to Dbg Client in when it pauses on break point. The payload is defined in the format 
+"{sourceFilePath}|{sourceLineNumber - 1}|{variables.ToJson()}"
+
+`<source_file_path>|<line_number>|<variables>`. Where 'variables 'is a single-line JSON serialization of the list of values of anonymous type: 
+```c#
+{
+   string Name,  // 'expression' from `evaluate:<expression>` request
+   string Value, // display value of the expression evaluation result
+   string Type   // type of the value of the expression evaluation result
+}
+```
+_Example:_ `D:\dev\Galos\cs-script\src\out\static_content\-wdbg\test\script.cs|8|[{"Name":"this","Value":"null","Type":"string"}]`
+_Response:_ _not in use_.
 
 ### POST: /dbg/object
 _Description:_<br> 
-Dbg Agent posts this request to Dbg Client to in response to the user request `serializeObject:<expression>`. The payload is defined in the format `<expression>:<serialized_object_stringt>`. The serialization technic is similar to the one that is used in Immediate Window of Visual Studio. 
+Dbg Agent posts this request to Dbg Client in response to the user request `serializeObject:<expression>`. The payload is defined in the format `<expression>:<serialized_object_stringt>`. The serialization technique is similar to the one that is used in Immediate Window of Visual Studio. 
 _Response:_ _not in use_.
-
-### POST: /dbg/break
 
 ### POST: /dbg/expressions
 
---- under construction ---
+_Description:_<br> 
+Dbg Agent posts this request to Dbg Client in response to the user request `evaluate:<expression>`. The payload is a JSON serialized list of values of anonymous type: 
+```c#
+{
+   string Name,  // 'expression' from `evaluate:<expression>` request
+   string Value, // display value of the expression evaluation result
+   string Type   // type of the value of the expression evaluation result
+}
+```
+_Example:_
+```js
+[
+   {
+      "Name":"Environment.TickCount",
+      "Value":"null",
+      "Type":"string"
+   },
+   {
+      "Name":"this",
+      "Value":"null",
+      "Type":"string"
+   }
+]
+```
+_Response:_ _not in use_.
+
