@@ -62,6 +62,8 @@ There are two distinct phases of debugging: debug preparation and the debugging 
 
 All this is orchestrated by the `-wdbg/-run.cs` script. Thus when you execute `css -wdbg script.cs` the script engine interprets it as `css -wdbg/-run.cs script.cs`.
 
+If you want to create your own debugger client then you should only provide a custom front-end for Debug Client. You can also reimplement the back end but you may also reuse the existing one. The rest of the architecture should stay unchanged.
+
 ## Debugging REST interface
 
 The REST server is running by default on localhost at port 5001. 
