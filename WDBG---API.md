@@ -48,7 +48,7 @@ dbg_inspect()
         REST.send_local_variables_to_debugger_client();
         while (!resume_requested_by_user)
         {
-            sleep(1000); 
+            sleep_one_second();
         }
     }
 }
@@ -56,7 +56,12 @@ dbg_inspect()
 
 The file `dbg-runtime.cs` is an implementation of the WDBG _Debug Agent_ component. This component interacts with the Debugger Client via REST interface. 
 
+There are two distinct phases of debugging: debug preparation and the debugging session as on the diagram below.
+
 ![image](https://user-images.githubusercontent.com/16729806/210770521-0fea00cd-0906-4256-b816-3550bb3130b4.png)
+
+All this is orchestrated by the `/-wdbg/-run.cs` script. Thus when you execute `css -wdbg script.cs` the script engine interprets it as `css -wdbg/-run.cs script.cs`.
+
 
 
 
