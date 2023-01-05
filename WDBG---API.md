@@ -46,7 +46,7 @@ dbg_inspect()
     if (current_line_has_breakpoint)
     {
         send_local_variables_to_debugger_client();
-        while (resume_requested_by_user)
+        while (!resume_requested_by_user)
         {
             sleep(1000); 
         }
