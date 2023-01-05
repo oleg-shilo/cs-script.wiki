@@ -28,7 +28,7 @@ While the choice of this approach brings very strong benefits it also exhibits s
 - Some advanced debugging features are impossible to implement. IE Visual Studio "edit and continue" feature that allows editing the code being debugged without stopping the debug session.
 - User experience may not be as polished as with some leading IDEs. IE due to the absence of public API for discovering mapping of execution scopes and discoverable variables breakpoints placement may potentially lead to "jump over to the next". Thus using curly brackets for scope eliminates this possibility.
 
-The debugging API/communication is very simple and can be understood by analysing the -wdbg folder in the distro. Though API documentation and architecture are described at [WDBG API pahe](https://github.com/oleg-shilo/cs-script/wiki/WDBG---API) .
+The debugging API/communication is very simple and can be understood by analysing the -wdbg folder in the distro. Though API documentation and architecture are described at [WDBG API page](https://github.com/oleg-shilo/cs-script/wiki/WDBG---API) .
 
 ### Available Features
 - Debugging commands: Start, Step Over, Step Into, Stop
