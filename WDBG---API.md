@@ -56,7 +56,7 @@ dbg_inspect()
 
 The file `dbg-runtime.cs` is an implementation of the WDBG _Debug Agent_ component. This component interacts with the Debugger Client via REST interface. 
 
-![image](https://user-images.githubusercontent.com/16729806/210770030-a045bac7-87dd-4c6b-ac25-785a6fb178cd.png)
+![image](https://user-images.githubusercontent.com/16729806/210770521-0fea00cd-0906-4256-b816-3550bb3130b4.png)
 
 
 
