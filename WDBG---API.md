@@ -1,6 +1,6 @@
 ## Architecture Overview
 
-WDBG is a lightweight stack analyser that delivers a debugging experience with no external dependency. Thus it is not based on true debugging API available on arguably all operating systems, but on the AOP injection technique that modifies the script at runtime by embedding inspection routines in the appropriate places of the script.
+WDBG is a lightweight stack analyser that delivers a debugging experience with no external dependency. Thus it is not based on true debugging API available on arguably all operating systems, but on the AOP injection technique that modifies the script at runtime by embedding inspection routines in the appropriate places of the script. 
 
 This is the script that we want to debug:
 
@@ -19,7 +19,7 @@ class Program
 }
 ```  
 
-And this is how this script is modified at runtime (pseudo-code):
+And this is how this script is modified at runtime by the _Debug Info Injector_ (pseudo-code):
 
 ```C#
 //css_inc C:\ProgramData\chocolatey\lib\cs-script\tools\-wdbg\dbg-runtime.cs
@@ -45,7 +45,7 @@ dbg_inspect()
 {
     if (current_line_has_breakpoint)
     {
-        send_local_variables_to_debugger_client();
+        REST.send_local_variables_to_debugger_client();
         while (!resume_requested_by_user)
         {
             sleep(1000); 
@@ -54,7 +54,10 @@ dbg_inspect()
 }
 ```
 
-The file `dbg-runtime.cs` is an implementation of the WDBG server.
+The file `dbg-runtime.cs` is an implementation of the WDBG _Debug Agent_ component. This component interacts with the Debugger Client via REST interface. 
+
+![image](https://user-images.githubusercontent.com/16729806/210770030-a045bac7-87dd-4c6b-ac25-785a6fb178cd.png)
+
 
 
 --- under construction ---
