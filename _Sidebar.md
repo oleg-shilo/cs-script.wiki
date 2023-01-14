@@ -14,4 +14,5 @@
   * [[Performance, Caching and Concurrency|Performance, Caching and Concurrency]]
   * [[IDE and OS integration|IDE and OS integration]]
     * [Web Debugger](https://github.com/oleg-shilo/cs-script/wiki/WDBG)
+    * [WDBG-API](https://github.com/oleg-shilo/cs-script/wiki/WDBG---API)
   * [[.NET Framework to .NET transition|Transition-from-.NET-Framework-to-.NET]]
