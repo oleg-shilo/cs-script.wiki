@@ -2,9 +2,9 @@
 
 From the very early stage, CS-Script supported importing NuGet packages by the script being executed.
 
-The initial integration of NuGet package manager (`nuget.exe`) was somewhat constrained. This is because .NET Framework and nuget.exe user experience was not fully consistent with the scripting paradigm as well as the .NET package importing workflow was heavily dependant on the IDE (Visual Studio).
+The initial integration of NuGet package manager (`nuget.exe`) was somewhat constrained. This is because .NET Framework and nuget.exe user experience were not fully consistent with the scripting paradigm as well as the .NET package importing workflow was heavily dependent on the IDE (Visual Studio).
 
-With the arriving of .NET Core situation has changed. Package manager becomes an integral part of the SDK and no longer depends on any IDE. On top of this, the user experience has dramatically improved because of the heavy investment in the CLI for NuGet.
+With the arrival of .NET Core situation has changed. Package manager becomes an integral part of the SDK and no longer depends on any IDE. On top of this, the user experience has dramatically improved because of the heavy investment in the CLI for NuGet.
 
 This created an opportunity for CS-SCript to realign its own NuGet support with one provided by .NET as a framework. Thus starting from v4.7.0 CS-Script implements new simplified NuGet support that is fully consistent with the package management provided by .NET:
 
@@ -26,7 +26,7 @@ In future releases `LegacyNugetSupport` will be disabled by default. And eventua
 
 With the new NuGet support many CLI and `//css_nuget` options will have very little value so they will be depreciated.
 The final minimalistic set of options will become gradually available after v4.7.0:
-- CLI: `-nuget:<restore|package>
+- CLI: `-nuget:<restore|package>`
 - Script directive: `//css_nuget [-ver:<version>] [-ng:<nuget arguments>] package` 
 
 
