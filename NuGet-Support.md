@@ -26,7 +26,7 @@ In future releases `LegacyNugetSupport` will be disabled by default. And eventua
 
 With the new NuGet support many CLI and `//css_nuget` options will have very little value so they will be depreciated.
 The final minimalistic set of options will become gradually available after v4.7.0:
-- CLI: `-nuget:<restore|package>`
+- CLI: `-nuget:restore`
 - Script directive: `//css_nuget [-ver:<version>] [-ng:<dotnet restore arguments>] package` 
 
 
