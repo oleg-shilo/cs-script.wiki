@@ -370,19 +370,28 @@ If set it forces script engine to use an alternative code compiler.
 C#7 support is implemented via Roslyn based provider: '-pvdr:CSSRoslynProvider.dll'.If the switch is not specified CSSRoslynProvider.dll file will be use as a code provider if it is found in the same folder where the script engine is. Automatic CSSRoslynProvider.dll loading can be disabled with a special 'none' argument: -pvdr:none.
 (see https://www.cs-script.net/cs-script/help-legacy/help/non_cs_compilers.html)
 
-### `-nuget[:<package|purge>]`
-Installs new or updates existing NuGet package.
+### `-nuget[:<package|restore>]`
+Note: A new NuGet support available from version 4.7.0 will obsolete some of the options of this command
+      New NuGet support can be enabled by setting `LegacyNugetSupport` option to false with `css -config:set:LegacyNugetSupport=false`)
+      Read more: https://github.com/oleg-shilo/cs-script/wiki/NuGet-Support
+
+Imports new or updates existing NuGet package.
 This command allows light management of the NuGet packages in the CS-Script local package repository (%PROGRAMDATA%\CS-Script\nuget).
 The tasks are limited to installing, updating and listing the local packages.
 
 ```
  -nuget           - prints the list of all root packages in the repository
+                    (Not available with new NuGet support)
  -nuget:<package> - downloads and installs the latest version of the package(s).
                     Wild cards can be used to update multiple packages. For example '-nuget:ServiceStack*' will update all already installed ServiceStack packages.
                     You can also use the index of the package instead of its full name.
+                    (Not available with new NuGet support)
 ```
 
 Installing packages this way is an alternative to having '//css_nuget -force ...' directive in the script code as it may be more convenient for the user to update packages manually instead of having them updated on every script execution/recompilation.
+```
+ -nuget:restore - downloads and installs all packages specified in the script without executing the script. ```
+Available only with new NuGet support.
 
 ### `-syntax`
 Prints documentation for CS-Script specific C# syntax.
