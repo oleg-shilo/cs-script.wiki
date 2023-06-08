@@ -75,10 +75,10 @@ In order to avoid this CS-Script uses global synchronization objects, which are 
 
 The concurrency model is controlled by the `ConcurrencyControl` configuration setting (see [-config](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface#-configoption)), which is set to `Standard` by default.
 
-* **Standard**: Simple model. The script engine doesn't start the timestamp validation and the script compilation until another engine validating finishes its job. Note: the compilation may be skipped if caching is enabled and the validation reviles that the previous compilation (cache) is still up to date. Due to the limited choices with the system wide named synchronization objects on Linux `Standard` is the only available synchronization model on Linux. Though it just happens to be a good default choice for Windows as well.
+* **Standard**: Simple model. The script engine delays the start of the timestamp validation and the script compilation until another engine validating finishes its job (or times out). Note: the compilation may be skipped if caching is enabled and the validation reviles that the previous compilation (cache) is still up to date. Due to the limited choices with the system-wide named synchronization objects on Linux `Standard` is the only available synchronization model on Linux. Though it just happens to be a good default choice for Windows as well.
 * **None**: No concurrency control is done by the script engine. All synchronization is the responsibility of the hosting environment.
 
-Another stage of script execution is invoking the script entry point. This stage cannot and should not be synchronized as it is reflecting the business logic it may require the script to be loaded (active) indefinitely. This, in turn, can lead to the undesired locking of the compiled script until its execution is complete and the assembly file is released. This unpleasant practical implication(s) can be fully addressed by forcing script engine to load the compiled script not as a file but rather as it's in-memory image - `InMemoryAssembly` mode. It can be enabled with the [-config switch](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface#-configoption):
+Another stage of script execution is invoking the script entry point. This stage cannot and should not be synchronized as it is reflecting the business logic it may require the script to be loaded (active) indefinitely. This, in turn, can lead to the undesired locking of the compiled script until its execution is complete and the assembly file is released. This unpleasant practical implication(s) can be fully addressed by forcing script engine to load the compiled script not as a file but rather as its in-memory image - `InMemoryAssembly` mode. It can be enabled with the [-config switch](https://github.com/oleg-shilo/cs-script/wiki/CS-Script---Command-Line-Interface#-configoption):
 
 Getting `InMemoryAssembly` value
 
@@ -93,4 +93,23 @@ PS C:\Users\user> sudo css -config:set:inmemoryassembly=true
 set: InMemoryAssembly: True
 ```
 
-`InMemoryAssembly` is an enormously convenient mode that solves many concurrency problems in a very elegant way.
+`InMemoryAssembly` is an enormously convenient mode that solves many concurrency problems in a very elegant way. Particularly because `ConcurrencyControl` is not as reliable a mechanism as needed.
+
+## Limitations
+
+`ConcurrencyControl.Standard` mode has a wait timeout of only 3 seconds. 
+Why the default timeout is not infinite (-1) but 3 seconds? 
+Achieving a reliable release of the system-wide synch object `compilingFileLock` was and still is problematic:
+- Win and Linux have different implementations for their mutex equivalents.
+- .NET Framework and Mono did not offer a consistent implementation either.
+- What is even more challenging is that the actual compilers csc.exe/mono.exe had the tendency to hang in memory even after successful compilation of the assembly. .NET Core is even more guilty of this. IE not terminating the forked dotnet.exe process in case of a compilation error.
+
+All this led to the frequent cases of the script engine waiting endlessly for no reason.
+Thus the ugly but more practical solution was to wait very conservatively for 3 seconds and then let cs-script proceed and either succeed (there is no active compiling at the time) or controllably fail (another compilation is still in progress).
+
+Thus, unfortunately, the initial proper implementation of `ConcurrencyControl` had to be diluted over time to the less reliable but more pragmatic level. Meaning that the only way to implement a deterministic concurrency control is to do it from the script engine host process (shell or app).
+
+What you can do in the situation. You can ensure that you are using in-memory assembly  (`InMemoryAssembly: True`) and/or set the timeout to any other value. It might help if in your environment you do not experience those mutex-release problems.
+
+Setting custom timeout will be available v4.7.2+. 
+A custom timeout can be achieved by setting set environment variable `CSSCRIPT_CONCURRENCY_TIMEOUT` to `-1` (or any other integer value).
