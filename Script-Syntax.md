@@ -75,20 +75,20 @@ Note, if you use a wildcard in the imported script name (e.g. \*_build.cs) the d
 Alias - `//css_imp`
 There are also another two aliases `//css_include` and `//css_inc`. They are equivalents of `//css_import <file>, preserve_main`
 
-This makes //css_import a more advanced version of //css_include. So you can use it to solve some more unusual runtime scenarios. It is recommended that you use //css_include if you can. And //css_import if you have to. The //css_include directive is simpler and requires no processing of the file being imported.
-This section only describes behavior specific for //css_import. Thus for the generic behavior of the directive go to the //css_include help.
-
-If `$this` (or `$this.name`) is specified as part of `<file>` it will be replaced at execution time with the main script full name (or file name only).
+_This makes //css_import a more advanced version of //css_include. So you can use it to solve some more unusual runtime scenarios. It is recommended that you use //css_include if you can. And //css_import if you have to. The //css_include directive is simpler and requires no processing of the file being imported._
+_This section only describes behavior specific for //css_import. Thus for the generic behavior of the directive go to the //css_include help_.
 
 `file`            - name of a script file to be imported at compile-time.<br>
 `<preserve_main>` - do not rename 'static Main'.
-..NET allows only one entry point 'static Main' method per application.Thus it is a problem if the primary and the imported scripts both contain 'static Main'.To avoid this the script engine searches the imported script for 'static Main' method and renames it in 'i_Main' and then uses a temporary copy of the processed imported script during the execution. If you need to use the imported script as is, then you should use 'preserve_main' argument with the '//css_import' directive.<br>
+.NET allows only one entry point 'static Main' method per application. Thus it is a problem if the primary and the imported scripts both contain 'static Main'.To avoid this the script engine searches the imported script for 'static Main' method and renames it in 'i_Main' and then uses a temporary copy of the processed imported script during the execution. If you need to use the imported script as is, then you should use 'preserve_main' argument with the '//css_import' directive.<br>
 `oldName`         - the name of a namespace to be renamed during importing<br>
-`newName`         - the new name of a namespace to be renamed during importing<br>
+`newName`         - the new name of a namespace to be renamed during importing<be>
 
 _**This directive is available for both CLI and hosted script execution**_
 
 This directive is used to import one script into another at compile time. Thus, code from one script can be exercised in another one. The 'rename_namespace` clause can appear in the directive multiple times.
+
+If `$this` (or `$this.name`) is specified as part of `<file>` it will be replaced at execution time with the main script full name (or file name only).
 
 ---
 
