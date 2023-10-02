@@ -131,6 +131,35 @@ ICalc calc = new_evaluator.LoadMethod<ICalc>("int Add(int a, int b) => a + b;");
 var result = calc.Add(7, 3);
 ```
 
+When it comes to the execution of simple C# expressions then `Eval` is arguably the best approach:
+
+```C#
+int sum = CSScript.Evaluator.Eval("6 + 3");
+```
+
+Though you can use this method even for more comprehensive scenarios: 
+
+```C#
+var calc = CSScript.Evaluator
+                   .Eval(@"using System;
+                           public class Script
+                           {
+                               public int Sum(int a, int b)
+                               {
+                                   return a+b;
+                               }
+                           }
+                           return new Script();");
+
+int sum = calc.Sum(1, 2);
+```
+
+**Note**
+The v4.8.3 release supports scripting from applications published with PublishSingleSingle (Roslyn defect https://github.com/dotnet/roslyn/issues/50719). Thanks to workaround described [here](https://github.com/andersstorhaug/SingleFileScripting) CS-Script provides a transparent way for supporting this deployment scenario. Thus the following code will work just fine regardless of how you built/published your application:
+
+The complete sample can be found [here](https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/Client.SingleFileBuild/Program.cs).
+
+
 #### Creating delegates
 
 Evaluator also allows compiling method scripts into class-less delegates:
