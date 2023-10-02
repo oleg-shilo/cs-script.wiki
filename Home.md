@@ -58,7 +58,7 @@ The script itself is a plain-vanilla C#. It uses only a handful of custom direct
 
 #### Hosting CS-Script engine
 
-Documentation: [Hosted Script Execution](Hosted-Script-Execution.md), [Samples](https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs)
+Documentation: [Hosted Script Execution](https://github.com/oleg-shilo/cs-script/wiki/Hosted-Script-Execution), [Samples](https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/CSScriptLib/samples.cs)
 
 CS-Script can be hosted by any CLR application. The best way to bring scripting in your application is to add the corresponding NuGet package to your .NET project. After that, you can execute either script with a complete class definition or scripts with simple code fragments like a method body.
 
