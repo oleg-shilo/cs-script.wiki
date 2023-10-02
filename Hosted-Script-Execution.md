@@ -155,7 +155,7 @@ int sum = calc.Sum(1, 2);
 ```
 
 **Note**
-The v4.8.3 release supports scripting from applications published with PublishSingleSingle (Roslyn defect https://github.com/dotnet/roslyn/issues/50719). Thanks to workaround described [here](https://github.com/andersstorhaug/SingleFileScripting) CS-Script provides a transparent way for supporting this deployment scenario. Thus the following code will work just fine regardless of how you built/published your application:
+The v4.8.3 release supports scripting from applications published with PublishSingleFile (Roslyn [defect #50719](https://github.com/dotnet/roslyn/issues/50719)). Thanks to workaround described [here](https://github.com/andersstorhaug/SingleFileScripting) CS-Script provides a transparent way for supporting this deployment scenario. Thus the following code will work just fine regardless of how you built/published your application:
 
 The complete sample can be found [here](https://github.com/oleg-shilo/cs-script/blob/master/src/CSScriptLib/src/Client.SingleFileBuild/Program.cs).
 
