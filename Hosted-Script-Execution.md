@@ -264,7 +264,7 @@ This referencing approach is based on the CS-Script special in-script directives
 
 ***
 
-_**Script unloading - avoiding memory leaks**_
+##### _**Script unloading - avoiding memory leaks**_
 
 Prior .NET Core 3.0, CLR had a fundamental by-design constraint/flaw that was preventing loaded assemblies from being unloaded. This in turn had a dramatic usability impact on scripting, as the script being executed must be loaded in a caller AppDomain as an assembly.
 
@@ -293,7 +293,7 @@ scriptAssemblyType.Assembly.Unload();
 Note, that assembly unloading needs to be enabled first by setting `IEvaluator.IsAssemblyUnloadingEnabled = true`. It is disabled by default because this .NET feature comes with limitations. One of them is that collectible (uploadable) assemblies cannot be referenced from any dynamically loaded assembly (e.g. scripts).
 Due to this limitation, even though minor, you should enable unloading only if it is truly required.
 
-_**Tips and Hints**_
+##### _**Tips and Hints**_
 
 - When running on Windows you may need to initiate your host application to the specific Apartment Threading Model (STA vs. MTA). This is needed for example when you display a file selection dialogue from your script. Since Apartment Thread cannot be changed after the process started, you have to make the decision about Apartment threading when you compile your hos application (not the script) and place `STAThread`/`MTAThread`attribute in your static main of the host application.
 
