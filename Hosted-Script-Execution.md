@@ -290,7 +290,7 @@ scriptAssemblyType.Assembly.Unload();
 
 ```
 
-Note, that assembly unloading needs to be enabled first by setting `IEvaluator.IsAssemblyUnloadingEnabled = true`. It is disabled by default because this .NET feature comes with limitations. One of them is that collectible (uploadable) assemblies cannot be referenced from any dynamically loaded assembly (e.g. scripts).
+Note, that assembly unloading needs to be enabled first by setting `IEvaluator.IsAssemblyUnloadingEnabled = true`. It is disabled by default because this .NET feature comes with some limitations. **_One of them is that collectible (unloadable) assemblies cannot be referenced from any dynamically loaded assembly (e.g. scripts)._**
 Due to this limitation, even though minor, you should enable unloading only if it is truly required.
 
 ##### _**Tips and Hints**_
