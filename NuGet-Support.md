@@ -22,6 +22,15 @@ The new NuGet support was initially released as an option that needs to be enabl
 css -config:set:LegacyNugetSupport=false
 ```
 
+### How does it work?
+
+- `LegacyNugetSupport=true`<br>
+  In this mode, cs-script tries to explore the whole package dependency tree by itself. This algorithm is not ideal and may not work as expected depending on the dependency complexity. This is the algorithm that was the only option in the releases before v4.7.0
+
+- `LegacyNugetSupport=false`<br>
+  In this mode, cs-script does not do any package handling. Instead, it calls `dotnet restore` for an on-fly project containing only nugep packages specified by the user in the script. Then it calls `dotnet publish`, analyses the output and collects all the locations of the resolved packages assemblies. And as a last step, it creates a new script file `<your scriptfile>.nuget.cs` next to the script being executed. This new file contains all the information about the package assemblies referenced by your script. Similar to the references in the .NET project file. The `*.nuget.cs`s file is processed by the script engine automatically. You do not need to do anything about it.
+   This algorithm became available only in v4.7.0
+
 In future releases `LegacyNugetSupport` will be disabled by default. And eventually, this option will be completely removed.
 
 With the new NuGet support many CLI and `//css_nuget` options will have very little value so they will be depreciated.
