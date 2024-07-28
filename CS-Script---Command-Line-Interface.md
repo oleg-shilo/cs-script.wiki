@@ -7,6 +7,12 @@ _This document is auto-generated with the command `css -help cli:md`._
 ```
 Usage: cscs <switch 1> <switch 2> <file> [params] [//x]
 ```
+- file
+  Specifies name of a script file to be run.
+- params
+  Specifies optional parameters for a script file to be run.
+- //x
+  Launch debugger just before starting the script.
 
 ---
 ### <switch 1>
@@ -40,6 +46,20 @@ Note this switch will force the use of `dotnet` compiler as `csc` is not capable
 
 ### `-ew`
 Compiles script into Windows application executable (applicable only on Windows).
+Note this switch will force the use of `dotnet` compiler as `csc` is not capable of building executable assemblies. Thus `//css_engine` and `-engine` options will always be ignored.
+
+---
+
+### `-rx`
+Run script as an external process. This option is incompatible with VB scripts.
+This mode allows execution of the scripts that are otherwise incompatible with the runtime of the script engine (e.g. x86 vs x64, .NETCore vs .NETFramework).
+Note, this execution mode comes with some limitations (depending on the compilation engine):
+ - `csc`
+   The compiled script is executed with dotnet.exe launcher (e.g. `dotnet script.dll`).
+ - `dotnet`
+   The compiled script is executed directly as exe(e.g. `script.exe`).
+ - `roslyn`
+   This mode is not supported as Roslyn scripts do not support `static main`.
 
 ---
 
@@ -70,6 +90,7 @@ Checks script for errors without execution.
 
 ### `-proj`
 Shows script 'project info' - script and all its dependencies.
+An internal-use version of this command '-proj:csproj' can be also useful for troubleshooting.
 
 ---
 
@@ -99,7 +120,8 @@ Performs script cache operations.
 ---
 
 ### `-co:<options>`
-Passes compiler options directly to the language compiler.
+Passes compiler options directly to the language compiler (e.g. csc.exe or dotnet.exe).
+Note, some compiler options may not be compatible if they are passed to the wrong compiler executable (see compiler documentation). Though the fundamental switches like `/platform:*` are converted by CS-Scriptint compatible version between csc.exe and dotnet.exe.
 (e.g.  `-co:/d:TRACE` pass `/d:TRACE` option to C# compiler
  or    `-co:/platform:x86` to produce Win32 executable)
 
@@ -151,6 +173,7 @@ wpf             WPF script application
 wpf-cm          Caliburn.Micro based WPF script application
 toplevel|top    Top-level class script application with no entry point
 toplevel-x      Top-level class script application with no entry point; an advanced CS-Script integration samples.
+cmd             Custom command script. See https://github.com/oleg-shilo/cs-script/wiki/Custom-Commands.
 
 Legacy templates:
 auto            Auto-class (classless) script application; use 'toplevel' instead
@@ -162,6 +185,7 @@ Examples:
     cscs -new:console console.cs
     cscs -new:winform myapp.cs
     cscs -new:wpf hello
+    cscs -new:cmd edit
 ```
 
 ---
@@ -276,15 +300,17 @@ You can use -ng option ()
 It is a convenient way of testing performance of the .NET distribution.
 
 ### `-install/-uninstall`
-Sets/unsets CSSCRIPT_ROOT environment variable to the location of the script enginebeing executed.
+Sets/unsets CSSCRIPT_ROOT environment variable to the location of the script engine being executed.
 This environment variable is required for integration of CS-Script with Notepad++,Sublime Text and some other editors, which require CS-Script installed on the host OS.
 This command is only supported on Windows
 
 ### `-server[:<start|stop|restart|add|remove|ping>]`
 Prints the information about build server.
 Note, the server starts automatically on the script execution that is configured to use the 'csc' or 'roslyn' engine.
-Build server is a background process, which implements hop loading of C# compiler csc.exe. Somewhat similar to VBCSCompiler.exe.
-These options are only relevant if the compiler engine is set to 'csc' (see '-engine' command).
+Build server is a background process, which implements top loading of C# compiler csc.exe. Somewhat similar to VBCSCompiler.exe.
+These options are only relevant if the compiler engine is set to 'csc' or `roslyn` (see '-engine' command).
+Note, the build server is deployed on the first execution of the script with `csc` or `roslyn` engine.
+Though on Linux it has to be an execution with root privileges. Or you can just run `sudo css -server:add`.
 ```
  -server:start   - deploys and starts build server. Useful if you want to start the server on system startup.
  -server:stop    - stops build server
@@ -306,6 +332,10 @@ And this is how you can start and stop both Roslyn and csc build servers with a 
  -servers:stop  - stops both Roslyn and csc build server
  -kill          - a complete equivalent of -servers:stop
 ```
+
+### `-netfx`
+Compile and execute the script on the latest .NET Framework compiler (csc.exe) found on the system.
+The script will be automatically executed as an external process thus the value of the -rx switchwill be ignored.
 
 ### `-tc`
 Trace compiler input produced by CS-Script code provider CSSRoslynProvider.dll.
@@ -403,6 +433,6 @@ Available only with new NuGet support.
 Prints documentation for CS-Script specific C# syntax.
 
 ### `-commands|-cmd`
-Prints list of supported commands (arguments).
+Prints list of supported commands (arguments) as well as the custom commands defined by user.
 
 
