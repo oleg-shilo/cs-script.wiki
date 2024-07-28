@@ -72,12 +72,12 @@ everything from the very first probing directory, which is typically a current d
 
 Alias - `//css_imp`
 
-This is a more specialized version of the default script importing directive //css_include (//css_inc).
-While //css_include simply includes a script file in the execution as is, //css_import analyzes the file being imported and renames namespaces and static Main(...) to avoid naming collisions. Thus you should use it only if you have naming collisions problems.
+This is a more specialized version of the default script importing directive //css_include (//css_inc) with some extra renaming functionality.
+While //css_include simply includes a script file in the execution as is, //css_import analyzes the file being imported and renames namespaces and static Main(...) to avoid naming collisions. Thus you should use it only if you have naming collision problems.
 ```txt
 file             - name of a script file to be imported at compile-time.
 preserve_main    - do not rename 'static Main'.
-                   .NET allows only one entry point 'static Main' method per application.Thus it is a problem if the primary and the imported scripts both contain 'static Main'.To avoid this the script engine searches the imported script for 'static Main' method and renames it in 'i_Main' and then
+                   .NET allows only one entry point 'static Main' method per application. Thus it is a problem if the primary and the imported scripts both contain 'static Main'.To avoid this the script engine searches the imported script for 'static Main' method and renames it in 'i_Main' and then
                    uses a temporary copy of the processed imported script during the execution. If you need to use the imported script as is, then you should use 'preserve_main' argument with the '//css_import' directive.
 rename_namespace - rename namespace clause, it can appear in the directive multiple times
 oldName          - name of a namespace to be renamed during importing
