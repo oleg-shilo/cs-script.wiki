@@ -403,7 +403,7 @@ Alias - `//css_post`
 These directives are used to execute secondary post-execution scripts.
 If $this (or $this.name) is specified as arg0..N it will be replaced at execution time with the main script full name (or file name only).
 
--------------------------------------
+---
 
 Note the script engine always sets the following environment variables:
  `pid`                     - host processId (e.g. Environment.GetEnvironmentVariable("pid")
