@@ -6,6 +6,7 @@
 Engine directives:
 - `//css_include <file>;`
 - `//css_import <file>[, preserve_main][, rename_namespace(<oldName>, <newName>)];`
+- `//css_nuget [-force] package0[,package1]..[,packageN];`
 - `//css_nuget [-noref] [-force[:delay]] [-ver:<version>] [-rt:<runtime>] [-ng:<nuget arguments>] package0[,package1]..[,packageN];`
 - `//css_args arg0[,arg1]..[,argN];`
 - `//css_reference <file>;`
@@ -88,15 +89,32 @@ newName          - new name of a namespace to be renamed during importing
 
 ### Directive `//css_nuget`
 
-`//css_nuget [-noref] [-force[:delay]] [-ver:<version>] [-rt:<runtime>] [-ng:<nuget arguments>] package0[,package1]..[,packageN];`
+`//css_nuget [-force] package0[,package1]..[,packageN];`
 
 Downloads/Installs the NuGet package. It also automatically references the downloaded package assemblies.
-Note: The directive switches need to be in the order as above.
-      A new NuGet support available from version 4.7.0 will obsolete some of the options of this directive
-      New NuGet support can be enabled by setting `LegacyNugetSupport` option to false with `css -config:set:LegacyNugetSupport=false`)
-      Read more: https://github.com/oleg-shilo/cs-script/wiki/NuGet-Support
-
 By default, the package is not downloaded again if it was already downloaded.
+CS-Script uses dotnet.exe to manage NuGet packages. This makes the developer experience fully consistent with traditional SW development of compiled .NET applications.
+```txt
+ -force - switch to force individual packages downloading even when they were already downloaded.
+```
+ Examples: //css_nuget cs-script;
+           //css_nuget -force NLog
+
+--- Legacy NuGet support ---
+
+Before v4.7.0 CS-SCript was relying on nuget.exe, the only option available in .NET at that time.
+To allow backwards compatibility this mode is still available and it can be enabled by setting `LegacyNugetSupport` configuration value option to false with `css -config:set:LegacyNugetSupport=true`
+Read more: https://github.com/oleg-shilo/cs-script/wiki/NuGet-Support
+
+Note: Legacy NuGet support is less reliable, predictable or flexible (e.g. does not support package native assets) thus it's highly recommend that you use this mode only if you have to.
+
+The legacy NuGet support CLI is somewhat different:
+---
+
+### Directive `//css_nuget`
+
+`//css_nuget [-noref] [-force[:delay]] [-ver:<version>] [-rt:<runtime>] [-ng:<nuget arguments>] package0[,package1]..[,packageN];`
+
 If no version is specified then the highest downloaded version (if any) will be used.
 Referencing the downloaded packages can only handle simple dependency scenarios when all downloaded assemblies are to be referenced.
 You should use '-noref' switch and reference assemblies manually for all other cases. For example multiple assemblies with the same file name that target different CLRs (e.g. v3.5 vs v4.0) in the same package.

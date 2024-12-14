@@ -44,9 +44,13 @@ Note this switch will force the use of `dotnet` compiler as `csc` is not capable
 
 ---
 
-### `-ew`
-Compiles script into Windows application executable (applicable only on Windows).
-Note this switch will force the use of `dotnet` compiler as `csc` is not capable of building executable assemblies. Thus `//css_engine` and `-engine` options will always be ignored.
+### `-c[:<0|1>]`
+Executes compiled script cache (e.g. <cache dir>/script.cs.dll) if found.
+This command improves performance by avoiding compiling the script if it was not changed since last execution.
+```
+   -c:1|-c  - enable caching
+   -c:0     - disable caching (which might be enabled globally)
+```
 
 ---
 
@@ -60,16 +64,6 @@ Note, this execution mode comes with some limitations (depending on the compilat
    The compiled script is executed directly as exe(e.g. `script.exe`).
  - `roslyn`
    This mode is not supported as Roslyn scripts do not support `static main`.
-
----
-
-### `-c[:<0|1>]`
-Executes compiled script cache (e.g. <cache dir>/script.cs.dll) if found.
-This command improves performance by avoiding compiling the script if it was not changed since last execution.
-```
-   -c:1|-c  - enable caching
-   -c:0     - disable caching (which might be enabled globally)
-```
 
 ---
 
