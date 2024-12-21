@@ -44,13 +44,9 @@ Note this switch will force the use of `dotnet` compiler as `csc` is not capable
 
 ---
 
-### `-c[:<0|1>]`
-Executes compiled script cache (e.g. <cache dir>/script.cs.dll) if found.
-This command improves performance by avoiding compiling the script if it was not changed since last execution.
-```
-   -c:1|-c  - enable caching
-   -c:0     - disable caching (which might be enabled globally)
-```
+### `-ew`
+Compiles script into Windows application executable (applicable only on Windows).
+Note this switch will force the use of `dotnet` compiler as `csc` is not capable of building executable assemblies. Thus `//css_engine` and `-engine` options will always be ignored.
 
 ---
 
@@ -64,6 +60,16 @@ Note, this execution mode comes with some limitations (depending on the compilat
    The compiled script is executed directly as exe(e.g. `script.exe`).
  - `roslyn`
    This mode is not supported as Roslyn scripts do not support `static main`.
+
+---
+
+### `-c[:<0|1>]`
+Executes compiled script cache (e.g. <cache dir>/script.cs.dll) if found.
+This command improves performance by avoiding compiling the script if it was not changed since last execution.
+```
+   -c:1|-c  - enable caching
+   -c:0     - disable caching (which might be enabled globally)
+```
 
 ---
 
@@ -400,33 +406,38 @@ If set it forces script engine to use an alternative code compiler.
 C#7 support is implemented via Roslyn based provider: '-pvdr:CSSRoslynProvider.dll'.If the switch is not specified CSSRoslynProvider.dll file will be use as a code provider if it is found in the same folder where the script engine is. Automatic CSSRoslynProvider.dll loading can be disabled with a special 'none' argument: -pvdr:none.
 (see https://www.cs-script.net/cs-script/help-legacy/help/non_cs_compilers.html)
 
-### `-nuget[:<package|restore>]`
-Note: A new NuGet support available from version 4.7.0 will obsolete some of the options of this command
-      New NuGet support can be enabled by setting `LegacyNugetSupport` option to false with `css -config:set:LegacyNugetSupport=false`)
-      Read more: https://github.com/oleg-shilo/cs-script/wiki/NuGet-Support
+### `-nuget[:restore]`
+Installs new or updates existing NuGet packages. It is a very close equivalent of `dotnet restore` command
+```
+ -nuget         - prints the list of all root packages in the repository
+ -nuget:restore - Downloads and installs all packages specified in the script without executing the script. Effectively it is an equivalent of -check but with the forced nuget packages restore operation.
+                  Using this option is an alternative to having '//css_nuget -force ...' directive in the script code as it may be a more convenient way of updating packages manually instead of having them updated on every script execution/recompilation.
+```
+---------------------------------------------
+Note: A the current NuGet support model is available since v4.7.0. The old options of this `-nuget` command that are only available with the legacy NuGet support algorithm. This mode can be enabled by setting `LegacyNugetSupport` option to false: `css -config:set:LegacyNugetSupport=true`. Read more: https://github.com/oleg-shilo/cs-script/wiki/NuGet-Support
 
-Imports new or updates existing NuGet package.
-This command allows light management of the NuGet packages in the CS-Script local package repository (%PROGRAMDATA%\CS-Script\nuget).
-The tasks are limited to installing, updating and listing the local packages.
+Legacy CLI:
 
+-nuget[:<package|restore>]
+This command allows a lightweight management of the NuGet packages. The functionality is limited to installing, restoring and updating the packages.
 ```
  -nuget           - prints the list of all root packages in the repository
-                    (Not available with new NuGet support)
  -nuget:<package> - downloads and installs the latest version of the package(s).
                     Wild cards can be used to update multiple packages. For example '-nuget:ServiceStack*' will update all already installed ServiceStack packages.
                     You can also use the index of the package instead of its full name.
                     (Not available with new NuGet support)
+ -nuget:restore   - Downloads and installs all packages specified in the script without executing the script.
 ```
-
-Installing packages this way is an alternative to having '//css_nuget -force ...' directive in the script code as it may be more convenient for the user to update packages manually instead of having them updated on every script execution/recompilation.
-```
- -nuget:restore - downloads and installs all packages specified in the script without executing the script. ```
-Available only with new NuGet support.
 
 ### `-syntax`
 Prints documentation for CS-Script specific C# syntax.
 
 ### `-commands|-cmd`
 Prints list of supported commands (arguments) as well as the custom commands defined by user.
+
+### `-list|-ls [kill|k]`
+Prints list of all currently running scripts. The current process is marked in the list with the '*' prefix in the process id (PID).
+If script execution tracking is undesirable you can disable it by setting DisableCSScriptProcessTracking environment variable to a non empty value.
+ kill|k   - Allow user to terminate any running script.
 
 
