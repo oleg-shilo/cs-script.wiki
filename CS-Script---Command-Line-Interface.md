@@ -121,13 +121,13 @@ Performs script cache operations.
 
 ### `-co:<options>`
 Passes compiler options directly to the language compiler (e.g. csc.exe or dotnet.exe).
-Note, some compiler options may not be compatible if they are passed to the wrong compiler executable (see compiler documentation). Though the fundamental switches like `/platform:*` are converted by CS-Scriptint compatible version between csc.exe and dotnet.exe.
+Note, some compiler options may not be compatible if they are passed to the wrong compiler executable (see compiler documentation). Though the fundamental switches like `/platform:*` are converted by CS-Script into compatible version between csc.exe and dotnet.exe.
 (e.g.  `-co:/d:TRACE` pass `/d:TRACE` option to C# compiler
  or    `-co:/platform:x86` to produce Win32 executable)
 
 ---
 
-### `-ng|-engine:<csc|dotnet|roslyn>]`
+### `-ng|-engine:<csc|dotnet|roslyn>`
 Forces compilation to be done by one of the supported .NET engines.
 
 `dotnet` - dotnet.exe compiler; this is the most versatile compilation engine though it does have a startup overhead when running the script for the first time. It requires .NET SDK to be installed on the target system.
@@ -144,8 +144,8 @@ Forces compilation to be done by one of the supported .NET engines.
 
 ```
 (e.g. cscs -engine:dotnet sample.cs
-      cscs -ng:csc sample.cs)
-      cscs -ng:roslyn-inproc sample.cs)
+      cscs -ng:csc sample.cs
+      cscs -ng:roslyn-inproc sample.cs
       cscs -ng:roslyn sample.cs)
 ```
 
@@ -213,9 +213,9 @@ Escaped         Interpreted character
 #r        ->    <\r>
 #''       ->    "
 ''        ->    "
-#``       ->    "
-`n        ->    <\n>
-`r        ->    <\r>
+#``         ->    "
+`n         ->    <\n>
+`r         ->    <\r>
 ``        ->    "
 ```
 
@@ -246,7 +246,7 @@ Automatically generates 'static entry point' class if the script doesn't define 
 
     void Main()
     {
-        Console.WriteLine("Hello World!";
+        Console.WriteLine("Hello World!");
     }
 
 ```
@@ -435,9 +435,11 @@ Prints documentation for CS-Script specific C# syntax.
 ### `-commands|-cmd`
 Prints list of supported commands (arguments) as well as the custom commands defined by user.
 
-### `-list|-ls [kill|k]`
-Prints list of all currently running scripts. The current process is marked in the list with the '*' prefix in the process id (PID).
+### `-list|-ls [<kill|k> | <kill-all|ka>`
+Prints list of all currently running scripts.
 If script execution tracking is undesirable you can disable it by setting DisableCSScriptProcessTracking environment variable to a non empty value.
- kill|k   - Allow user to terminate any running script.
+ kill|k      - Allow user to select and user to select and terminate any running script.
+ *           - Terminate all running scripts when 'kill' option is used.
+               (e.g. cscs -list kill * ).
 
 
