@@ -1,4 +1,3 @@
-
 # Compiler technology overview
 
 CS-Script is not a true interpreter like Python nor a compiler like C++. CS-Script is a hybrid script engine that uses .NET stock compilers to compile scripts on-fly and deliver true scripting experience without losing type safety and performance of the compiled execution.
@@ -8,7 +7,11 @@ Thus, CS-Script is heavily dependent on the .NET compiling tools. These tools we
 > _Despite the common belief, Roslyn is not the first release of compiler-as-service of .NET, CodeDom is. Though it is the first implementation that delivers complete in-process hosting.
 Interestingly enough, Mono has released its own version of compiler-as-service even before Roslyn, but now is obsolete._
 
-Prior .NET 5 release CS-Script allowed the users to select any desired compiling engine supported by .NET Framework: CodeDom, Mono or Roslyn. But with the release of .NET 5 which is effectively .NET Core all other compilers became completely obsolete so the only available engine out of box was Roslyn. However, even Roslyn was not well suited for comprehensive scripting since it has a few serious practical limitations. That's why the first release of CS-Script for .NET 5 used `dotnet.exe` as an out-of-process compiler-as-service compiling engine.
+Prior .NET 5 release CS-Script allowed the users to select any desired compiling engine supported by .NET Framework: CodeDom, Mono or Roslyn. But with the release of .NET 5 which is effectively .NET Core all other compilers became completely obsolete so the only available engine out of box was Roslyn. 
+
+Note, Roslyn as a dependency package was quite forgiving as it was distributed compiled for `netstandard2.0`. Thus if you are hosting CS-Script NuGet package v4.8.1 and earlier then you can host it in both .NET Framework and .NET (Core). But since then  Roslyn has gained some breaking changes incompatible with .NET Framework. That's why later versions of the C-Script nuget package only work on .NET runtime but not .NET Framework. 
+
+However, even Roslyn was not well suited for comprehensive scripting since it has a few serious practical limitations. That's why the first release of CS-Script for .NET 5 used `dotnet.exe` as an out-of-process compiler-as-service compiling engine.
 
 This engine is the most versatile engine that can be. It is capable of running scripts implementing WPF, ASP.NET, WinForms and any app type that .NET supports.
 
