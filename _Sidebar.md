@@ -17,3 +17,4 @@
     * [Web Debugger](https://github.com/oleg-shilo/cs-script/wiki/WDBG)
     * [WDBG-API](https://github.com/oleg-shilo/cs-script/wiki/WDBG---API)
   * [[.NET Framework to .NET transition|Transition-from-.NET-Framework-to-.NET]]
+* [Code Contributions Guideline](https://github.com/oleg-shilo/cs-script/wiki/Code-Contributions-Guideline)
