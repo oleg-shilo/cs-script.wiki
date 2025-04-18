@@ -8,7 +8,7 @@
   * [[Running on Linux|CS-Script on Linux]]
   * [[CLI Environment Specification|CLI-Environment-Specification]]
 * [[Hosted Script Execution|Hosted Script Execution]]
-  * [[Script Syntax|Script Syntax]]
+* [[Script Syntax|Script Syntax]]
 * Advanced topics
   * [[Choosing Compiler Engine|Choosing Compiler Engine]]
   * [[Runtime Environment (script reflection)|CS-Script Runtime Environment (script reflection)]]
