@@ -251,6 +251,24 @@ int result = script.Add(13, 2);
 
 ```
 
+##### _Referencing other dependencies_
+
+While you can reference the assemblies from the hosting code (recommended approach), an alternative mechanism for referencing dependencies (excluding NuGet packages) from the script itself is also available. This method is the only dependency definition mechanism available for CS-Script CLI execution since there is no hosting code.
+
+This referencing approach is based on the CS-Script special in-script directives `//css_*`. These directives are placed directly in the code and allow:
+- Referencing assemblies with [//css_reference](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_reference)
+- Importing other scripts with [//css_include](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_include)<br>
+  This directive is a lighter version of [//css_import](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_inmport). `//css_include` is a preferred option in most cases, as you only need to use `//css_import` if you are importing a script that already has _static main_ colliding with the _static main_ of your primary script in CLI scenarios.<br>
+  _While CodeDom engine supports `//css_include` fully, Roslyn engine does it with [limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#pros-and-cons).
+  Thus, Roslyn API does not allow multi-module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions)._
+
+If, for whatever reason, you want to disable referencing assemblies and importing other scripts and referencing assemblies from your script code. You can disable it as below:
+
+```c#
+CSScript.Evaluator
+        .With(eval => eval.DisableReferencingFromCode = true)
+        .CompileCode(...)
+```
 ##### _Referencing NuGet packages_
 
 In any language that supports package management, provisioning the runtime execution of a routine from the package requires two logical steps:
@@ -264,17 +282,6 @@ Executing hosted scripts with CS-Script follows the very same paradigm.
 The host application is responsible for preparing the script dependencies (ensuring the availability of NuGet packages and assemblies). That's why if you have `//css_nuget <package-name>` in your hosted script, it will be ignored. 
 
 _Note, this is very different to the [CLI script execution](https://github.com/oleg-shilo/cs-script/wiki/CLI-Script-Execution), which takes care of the whole dependency deployment business._
-
-##### _Referencing other dependencies_
-
-While you can reference the assemblies from the hosting code (recommended approach), an alternative mechanism for referencing dependencies (excluding NuGet packages) from the script itself is also available. This method is the only dependency definition mechanism available for CS-Script CLI execution since there is no hosting code.
-
-This referencing approach is based on the CS-Script special in-script directives `//css_*`. These directives are placed directly in the code and allow:
-- Referencing assemblies with [//css_reference](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_reference)
-- Importing other scripts with [//css_include](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_include)<br>
-  This directive is a lighter version of [//css_import](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_inmport). `//css_include` is a preferred option in most cases, as you only need to use `//css_import` if you are importing a script that already has _static main_ colliding with the _static main_ of your primary script in CLI scenarios.<br>
-  _While CodeDom engine supports `//css_include` fully, Roslyn engine does it with [limitations](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#pros-and-cons).
-  Thus, Roslyn API does not allow multi-module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions)._
 
 ***
 
