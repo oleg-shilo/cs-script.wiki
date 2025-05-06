@@ -314,6 +314,28 @@ scriptAssemblyType.Assembly.Unload();
 Note that assembly unloading needs to be enabled first by setting `IEvaluator.IsAssemblyUnloadingEnabled = true`. It is disabled by default because this .NET feature comes with some limitations. **_One of them is that collectible (unloadable) assemblies cannot be referenced from any dynamically loaded assembly (e.g. scripts)._**
 Due to this limitation, even though minor, you should enable unloading only if it is truly required.
 
+#### Publish a single-file app
+
+_.NET Documentation: [single file deployment](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview?tabs=cli#publish-a-single-file-app)_
+
+Publishing a single file requires special mention. 
+The whole concept of a single-file deployment is based on the idea that the application does not have any dependency on external files. Thus, when hosting CS-Script in such applications, the script engine cannot use any external compilers (dotnet.exe or csc.exe). This means that the only compiler that cand be used for that is Roslyn.
+
+However, Roslyn has the problem of this scenario, as it cannot reference the assemblies that are not loaded from the file, like the host application. 
+Fortunately, there is Roslin's special scripting format that allows implementing single-file scenarios: `SharpParseOptions.kind = SourceCodeKind.Script`.
+The [sample included](https://github.com/oleg-shilo/cs-script/issues/src/CSScriptLib/src/Client.SingleFileBuild/Program.cs) in the repository.
+
+There is a caveat, though. The sample shows how one can host the scripting engine directly in the host application. However, such a sample only works for publishing with `--self-contained false` switch. "Is it a Roslyn bug or a designer feature?" is not clear.
+
+However, during the work on the support issue, it has been discovered that the `--self-contained true` switch works OK if the script engine is hosted in a class library (assembly) that is referenced by the host application. Ironically, his shooting change breaks `--self-contained false` switch.
+
+While choosing a specific hosting model can help you with single-file app, it cannot be considered elegant. 
+
+The cause of such behaviour is unknown and lies in the depths of the Roslyn implementation. 
+
+You can find the whole discussion here: https://github.com/oleg-shilo/cs-script/issues/343#issuecomment-2841878623
+
+
 ##### _**Tips and Hints**_
 
 - When running on Windows, you may need to initiate your host application to the specific Apartment Threading Model (STA vs. MTA). This is needed, for example, when you display a file selection dialogue from your script. Since Apartment Thread cannot be changed after the process starts, you have to make the decision about Apartment threading when you compile your host application (not the script) and place `STAThread`/`MTAThread` attribute in your static main of the host application.
