@@ -1,4 +1,4 @@
-# Pages
+# Pages2
 
 * [[Home|Home]]
 * [[Overview|CS-Script Overview]]
