@@ -185,7 +185,7 @@ Examples:
     cscs -new:console console.cs
     cscs -new:winform myapp.cs
     cscs -new:wpf hello
-    cscs -new:cmd edit
+    cscs -new:cmd -edit
 ```
 
 ---
@@ -432,13 +432,14 @@ This command allows a lightweight management of the NuGet packages. The function
 ### `-syntax`
 Prints documentation for CS-Script specific C# syntax.
 
-### `-commands|-cmd`
+### `-commands|-cmd[:x]`
 Prints list of supported commands (arguments) as well as the custom commands defined by user.
+-cmd:x - Prints detailed information of the custom commands defined by user.
 
 ### `-list|-ls [<kill|k> | <kill-all|ka>`
 Prints list of all currently running scripts.
 If script execution tracking is undesirable you can disable it by setting DisableCSScriptProcessTracking environment variable to a non empty value.
- kill|k      - Allow user to select and user to select and terminate any running script.
+ kill|k      - Allow user to select and terminate any running script.
  *           - Terminate all running scripts when 'kill' option is used.
                (e.g. cscs -list kill * ).
 
