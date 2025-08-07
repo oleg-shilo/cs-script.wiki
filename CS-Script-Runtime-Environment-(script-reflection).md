@@ -1,19 +1,21 @@
 # Objective
-The script engine is a small runtime environment and as such, it has some characteristics, which may be accessed/analyzed at runtime from the script code itself (reflection). The most important aspects are the name/location of the script file itself and the compiled script assembly. While it may seem to be a trivial task in some cases, it can be challenging. For example, `Assembly.GetExecutingAssembly(). Location` will always be `null` if the script is executed as _in-memory_ assembly (setting in css_config.xml).
+The script engine is a small runtime environment, and as such, it has some characteristics, which may be accessed/analysed at runtime from the script code itself (reflection). The most important aspects are the name/location of the script file itself and the compiled script assembly. While it may seem to be a trivial task in some cases, it can be challenging. For example, `Assembly.GetExecutingAssembly().Location` will always be `null` if the script is executed as _in-memory_ assembly (setting in css_config.xml).
 
-The information about the location of the script can be vital for the scenarios that require deterministic knowledge about the location of the modules being executed. For example, a script running web server may need to service static web content located in the same directory where the script is. Thus, the webserver needs to map the physical location to the virtual path.
+The information about the location of the script can be vital for scenarios that require deterministic knowledge about the location of the modules being executed. For example, a script running a web server may need to service static web content located in the same directory where the script is. Thus, the webserver needs to map the physical location to the virtual path.
 
 Another example is a complicated custom assembly probing that needs to be done from script. In such case it's important to know the exact location of the script assembly even if it's not loaded as a memory copy.
 
-CS-Script stores the information about script related locations in environment variables, assembly metadata and global CLR object `CSSEnvironment`. Over the years of intensive use, it became apparent that the low-dependency approaches (envvars and metadata) are more practical, easier to use and in fact more accurate. Though if you are interested in learning about `CSSEnvironment` class you can find more details on this legacy documentation [page](https://www.cs-script.net/cs-script/help-legacy/Environment.html). But this article will only describe the most common scenarios involve the use of environment variables and metadata.
+CS-Script stores the information about script-related locations in environment variables, assembly metadata and global CLR object `CSSEnvironment`. Over the years of intensive use, it became apparent that the low-dependency approaches (envvars and metadata) are more practical, easier to use and in fact more accurate. Though if you are interested in learning about `CSSEnvironment` class, you can find more details on this legacy documentation [page](https://www.cs-script.net/cs-script/help-legacy/Environment.html). But this article will only describe the most common scenarios involving the use of environment variables and metadata.
 
 # Solution
 ## Location of script file
-The simplest way of finding the file name of the script being executed is by querying environment variable `EntryScript`:
+The simplest way of finding the file name of the script being executed is by querying the environment variable `EntryScript`:
+
 ```C#
 string scriptFile = Environment.GetEnvironmentVariable("EntryScript");
 ```
-However the most accurate approach is to analyze the script assembly metadata. Specifically `AssemblyDescriptionAttribute` attribute, which the script engine embeds into every compiled script.
+However, the most accurate approach is to analyse the script assembly metadata. Specifically `AssemblyDescriptionAttribute` attribute, which the script engine embeds into every compiled script.
+
 ```C#
 static public string GetScriptName(this Assembly assembly)
 {
@@ -26,7 +28,7 @@ string scriptFile = Assembly.GetExecutingAssembly().GetScriptName();
 ```
 The second approach is more accurate as you can use it when you host the script engine in your application and potentially multiple scripts can be executed during the session.
 
-Note: CS-Script always injects AssemblyDescriptionAttibute with the path of the script providing that all conditions below are met:
+Note: CS-Script always injects AssemblyDescriptionAttibute with the path of the script provided that all conditions below are met:
 
 1. `Settins.InjectScriptAssemblyAttribute` is set to `true`. _This is the default configuration._
 2. The engine is configured to use the embedded CodeProvider. _This is the default configuration._
@@ -34,16 +36,19 @@ Note: CS-Script always injects AssemblyDescriptionAttibute with the path of the 
 
 
 ## Location of the script assembly file
-The simplest way of finding the file name of the script being executed is by querying environment variable `EntryScriptAssembly`;
+The simplest way of finding the file name of the script being executed is by querying the environment variable `EntryScriptAssembly`:
+
 ```C#
 string asmFile = Environment.GetEnvironmentVariable("EntryScriptAssembly");
 ```
-However, similarly to the _script name_, the most accurate approach is to analyze the data, which is specific to the assembly being executed. This can also be done via the environment variable. The name of the variable is composed of the fixed common prefix and the hash code that identifies the assembly in the current process:
+However, similarly to the _script name_, the most accurate approach is to analyse the data, which is specific to the assembly being executed. This can also be done via the environment variable. The name of the variable is composed of the fixed common prefix and the hash code that identifies the assembly in the current process:
+
 ```C#
 string asmFile = Environment.GetEnvironmentVariable("location:" + Assembly.GetExecutingAssembly().GetHashCode());
 ```
-## Information about script engine
-The script engine always set some environment variables at startup:
+## Information about the script engine
+
+The script engine always sets some environment variables at startup:
 * `CSScriptRuntime` - version of the script engine.
 * `CSScriptRuntimeLocation` - location of the script engine.
 * `css_nuget` - location of the NuGet packages, scripts can load/reference (applicable only for Windows).
@@ -62,7 +67,7 @@ CS-Script release contains at least builds targeting the two latest .NET version
 <img width="679" height="482" alt="image" src="https://github.com/user-attachments/assets/46bf7192-7f6a-49bc-90ff-1f9801a74c65" />
 
 Thus, when you have multiple SDK installed, CS-Script launcher will even be hosted on the most compatible version of CLR.
-Below is the test on the environment with both .NET8 and .NET9 installed amdn .NET9 being the active version:
+Below is the test on the environment with both .NET8 and .NET9 installed and .NET9 being the active version:
 
 <img width="464" height="41" alt="image" src="https://github.com/user-attachments/assets/0e62d742-3786-482a-8564-2f2570a7d8ba" />
 
@@ -86,6 +91,41 @@ If you have multiple SDK installed, the .NET Tool manager installs all builds fr
 
 ### Hosted execution (in .NET application)
 
-TBD (see https://github.com/oleg-shilo/cs-script/issues/423#issuecomment-3135867321)
+When hosting your script engine in .NET application, the choice of the script C# compiler is fully determined by the host application runtime. If you are running the .NET8 application, then your scripts will be compiled and executed by .NET8. 
 
+```c#
+using CSScriptLib;
 
+namespace ConsoleApp3
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            CSScript.EvaluatorConfig.DebugBuild = true;
+
+            System.Console.WriteLine("Host: " + typeof(System.Threading.Tasks.Task).Assembly.Location);
+
+            dynamic script = CSScript
+                .Evaluator
+                .LoadMethod(@"public void print()
+                              {
+                                  System.Console.WriteLine(""Script: "" + typeof(System.Threading.Tasks.Task).Assembly.Location);
+                              }");
+
+            script.print(); // F11 and you can debug `print()`
+        }
+    }
+}
+```
+
+<img width="884" height="97" alt="Image" src="https://github.com/user-attachments/assets/1def8f61-d575-40b5-bbef-8408bf7ddf62" />
+
+And if I change it to .NET9:
+
+<img width="872" height="84" alt="Image" src="https://github.com/user-attachments/assets/aaf6efdf-e934-43b7-8b57-aab1300504d0" />
+
+Hope it helps: 
+  
+
+[ConsoleApp3.zip](https://github.com/user-attachments/files/21508550/ConsoleApp3.zip)
