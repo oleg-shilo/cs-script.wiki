@@ -80,8 +80,9 @@ typeof(System.Threading.Tasks.Task).Assembly.Location.print();
 
 If you are installing CS-Script with .NET Tool manager, then both versions will be deployed and configured automatically by the package manager (NuGet). IE If your latest installed SDK is .NET8 then .NET8 version of CS-Script will be installed.   
 
-If you have multiple SDK installed the .NET Tool manager installs the package version corresponding the .NET version that is configured to be the default on your PC. 
+If you have multiple SDK installed, the .NET Tool manager installs all builds from the package. But is mapse the launcher `css.exe` to the version of the script engine that corresponds to the .NET version configured to be the default on your PC. 
 
+<img width="545" height="242" alt="image" src="https://github.com/user-attachments/assets/e5fbd56b-e2d6-4b36-8da8-0fc662bb6bb1" />
 
 ### Hosted execution (in .NET application)
 
