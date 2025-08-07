@@ -113,7 +113,7 @@ namespace ConsoleApp3
                                   System.Console.WriteLine(""Script: "" + typeof(System.Threading.Tasks.Task).Assembly.Location);
                               }");
 
-            script.print(); // F11 and you can debug `print()`
+            script.print(); 
         }
     }
 }
