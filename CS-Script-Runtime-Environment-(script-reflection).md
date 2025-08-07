@@ -46,9 +46,45 @@ string asmFile = Environment.GetEnvironmentVariable("location:" + Assembly.GetEx
 The script engine always set some environment variables at startup:
 * `CSScriptRuntime` - version of the script engine.
 * `CSScriptRuntimeLocation` - location of the script engine.
-* `css_nuget` - location of the NuGet packages scripts can load/reference (applicable only for Windows).
+* `css_nuget` - location of the NuGet packages, scripts can load/reference (applicable only for Windows).
 * `cscs_exe_dir`            - script engine directory.
 ***
-_For the most accurate list of environment variables execute `cscs -help`_.
+_For the most accurate list of environment variables, execute `cscs -help`_.
+
+## Choosing hosting CLR
+
+When running C# scripts, you can control, to a degree, which CLR version it is going to run.
+
+### CLI execution (in shell/terminal)
+
+CS-Script release contains at least builds targeting the two latest .NET versions. Thus, if you are using the portable version (zip file), you need to download the package targeting your desired runtime.
+
+<img width="679" height="482" alt="image" src="https://github.com/user-attachments/assets/46bf7192-7f6a-49bc-90ff-1f9801a74c65" />
+
+Thus, when you have multiple SDK installed, CS-Script launcher will even be hosted on the most compatible version of CLR.
+Below is the test on the environment with both .NET8 and .NET9 installed amdn .NET9 being the active version:
+
+<img width="464" height="41" alt="image" src="https://github.com/user-attachments/assets/0e62d742-3786-482a-8564-2f2570a7d8ba" />
+
+This is the capture of the script execution on .NET8. Note that cscs.exe belonged to the `cs-script.win.net8.v*.*.*.*.7z` package:
+
+__test.cs__
+```c#
+using System;
+using static dbg;
+
+typeof(System.Threading.Tasks.Task).Assembly.Location.print();
+```
+
+<img width="787" height="45" alt="image" src="https://github.com/user-attachments/assets/9a1fdacb-1125-4e88-9b6a-b20abd3643bb" />
+
+If you are installing CS-Script with .NET Tool manager, then both versions will be deployed and configured automatically by the package manager (NuGet). IE If your latest installed SDK is .NET8 then .NET8 version of CS-Script will be installed.   
+
+If you have multiple SDK installed the .NET Tool manager installs the package version corresponding the .NET version that is configured to be the default on your PC. 
+
+
+### Hosted execution (in .NET application)
+
+TBD (see https://github.com/oleg-shilo/cs-script/issues/423#issuecomment-3135867321)
 
 
