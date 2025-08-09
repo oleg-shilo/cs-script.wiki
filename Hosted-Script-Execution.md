@@ -347,7 +347,7 @@ You can find the whole discussion here: https://github.com/oleg-shilo/cs-script/
 - Error handling can be tricky with scripting. The errors that are the result of the script's business logic are trivial to handle with a canonical exception handling technique. But the errors that are the result of the script definition mistake (e.g. syntax errors) require extra attention. Thus, any script syntax error will throw a special type of exception - `CompilerException`:<br>
 ![](https://raw.githubusercontent.com/wiki/oleg-shilo/cs-script/res/compiler_ex.png)
 
-- When building a self-contained host application (Native AOT), you can only use the Roslyn evaluator since Native AOT does not allow loading external assemblies (e.g. assemblies compiled with CodeDom evaluator).
+- When building a self-contained host application, you need to take special care of how you structure and build your application.
 This thread provides a complete breakdown of the problem and the working samples: [issue#343-comment](https://github.com/oleg-shilo/cs-script/issues/343#issuecomment-2841878623)
 
 ***
