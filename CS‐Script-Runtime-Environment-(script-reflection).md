@@ -1,0 +1,1 @@
+Moved to https://github.com/oleg-shilo/cs-script/wiki/CS%E2%80%90Script-Runtime-Environment
