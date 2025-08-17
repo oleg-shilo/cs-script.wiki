@@ -89,6 +89,12 @@ If you have multiple SDK installed, the .NET Tool manager installs all builds fr
 
 <img width="545" height="242" alt="image" src="https://github.com/user-attachments/assets/e5fbd56b-e2d6-4b36-8da8-0fc662bb6bb1" />
 
+And of course, you can always set a preferred SDV version for .NET globally (not for the CS-script engine). Even though it's a less flexible approach:
+
+```txt
+sudo dotnet new globaljson --sdk-version 8.0.100
+```
+
 ### Hosted execution (in .NET application)
 
 When hosting your script engine in .NET application, the choice of the script C# compiler is fully determined by the host application runtime. If you are running the .NET8 application, then your scripts will be compiled and executed by .NET8. 
