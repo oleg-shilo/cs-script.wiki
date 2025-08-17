@@ -44,13 +44,9 @@ Note this switch will force the use of `dotnet` compiler as `csc` is not capable
 
 ---
 
-### `-c[:<0|1>]`
-Executes compiled script cache (e.g. <cache dir>/script.cs.dll) if found.
-This command improves performance by avoiding compiling the script if it was not changed since last execution.
-```
-   -c:1|-c  - enable caching
-   -c:0     - disable caching (which might be enabled globally)
-```
+### `-ew`
+Compiles script into Windows application executable (applicable only on Windows).
+Note this switch will force the use of `dotnet` compiler as `csc` is not capable of building executable assemblies. Thus `//css_engine` and `-engine` options will always be ignored.
 
 ---
 
@@ -64,6 +60,16 @@ Note, this execution mode comes with some limitations (depending on the compilat
    The compiled script is executed directly as exe(e.g. `script.exe`).
  - `roslyn`
    This mode is not supported as Roslyn scripts do not support `static main`.
+
+---
+
+### `-c[:<0|1>]`
+Executes compiled script cache (e.g. <cache dir>/script.cs.dll) if found.
+This command improves performance by avoiding compiling the script if it was not changed since last execution.
+```
+   -c:1|-c  - enable caching
+   -c:0     - disable caching (which might be enabled globally)
+```
 
 ---
 
@@ -115,21 +121,22 @@ Performs script cache operations.
 
 ### `-co:<options>`
 Passes compiler options directly to the language compiler (e.g. csc.exe or dotnet.exe).
-Note, some compiler options may not be compatible if they are passed to the wrong compiler executable (see compiler documentation). Though the fundamental switches like `/platform:*` are converted by CS-Scriptint compatible version between csc.exe and dotnet.exe.
+Note, some compiler options may not be compatible if they are passed to the wrong compiler executable (see compiler documentation). Though the fundamental switches like `/platform:*` are converted by CS-Script into compatible version between csc.exe and dotnet.exe.
 (e.g.  `-co:/d:TRACE` pass `/d:TRACE` option to C# compiler
  or    `-co:/platform:x86` to produce Win32 executable)
 
 ---
 
-### `-ng|-engine:<csc|dotnet|roslyn>]`
+### `-ng|-engine:<csc|dotnet|roslyn>`
 Forces compilation to be done by one of the supported .NET engines.
 
 `dotnet` - dotnet.exe compiler; this is the most versatile compilation engine though it does have a startup overhead when running the script for the first time. It requires .NET SDK to be installed on the target system.
 
-`csc`   - csc.exe compiler; the fastest compiler available. It is not suitable for WPF scripts as csc.exe cannot compile XAML.
-          The compilation is performed in the separate child process build.exe which is somewhat equivalent to VBCSCompiler.exe (build server) from .NET toolset. It requires .NET SDK to be installed on the target system.
-          CS-Script communicates with build.exe build server via socket (default port 17001). You can control port value via the environment variable 'CSS_BUILDSERVER_CSC_PORT'
-          Value `csc-inproc` will suppress spinning off an build server process and .NET csc.exe will be called directly instead. This option convenient when socket communication is undesirable for whatever reason. Though in this case all the performance benefits of `-ng:csc` will be lost and then you are better off using `-ng:dotnet` instead.
+`csc`   - csc.exe compiler; the fastest compiler available. It is not suitable for WPF scripts as csc.exe cannot compile XAML. It requires .NET SDK to be installed on the target system.
+          This value is just a shorter form of the full equivalent `csc-inproc`.
+          Legacy:
+          Value `csc-outproc` triggers the compilation in the separate child process `build.exe` which is somewhat equivalent to VBCSCompiler.exe from .NET toolset. CS-Script communicates with build.exe build server via socket (default port 17001). You can control port value via the environment variable 'CSS_BUILDSERVER_CSC_PORT'.
+          This functionality was implemented before VBCSCompiler.exe became fully functional in the .NET Core family distributions. And it's only retained for the compatibility reasons. Starting from v4.10.0 the use of `csc-outproc` offers no benefits.
 
 `roslyn` - Microsoft.CodeAnalysis.CSharp.Scripting.dll compiler; this is the most portable compilation engine. It does not require .NET SDK being installed. Though it does have limitations (see documentation).
            The compilation is performed in the separate child process cscs (another instance of script engine) which is somewhat equivalent of VBCSCompiler.exe (build server) from .NET toolset.
@@ -138,8 +145,8 @@ Forces compilation to be done by one of the supported .NET engines.
 
 ```
 (e.g. cscs -engine:dotnet sample.cs
-      cscs -ng:csc sample.cs)
-      cscs -ng:roslyn-inproc sample.cs)
+      cscs -ng:csc sample.cs
+      cscs -ng:roslyn-inproc sample.cs
       cscs -ng:roslyn sample.cs)
 ```
 
@@ -179,7 +186,7 @@ Examples:
     cscs -new:console console.cs
     cscs -new:winform myapp.cs
     cscs -new:wpf hello
-    cscs -new:cmd edit
+    cscs -new:cmd -edit
 ```
 
 ---
@@ -207,9 +214,9 @@ Escaped         Interpreted character
 #r        ->    <\r>
 #''       ->    "
 ''        ->    "
-#``       ->    "
-`n        ->    <\n>
-`r        ->    <\r>
+#``         ->    "
+`n         ->    <\n>
+`r         ->    <\r>
 ``        ->    "
 ```
 
@@ -240,7 +247,7 @@ Automatically generates 'static entry point' class if the script doesn't define 
 
     void Main()
     {
-        Console.WriteLine("Hello World!";
+        Console.WriteLine("Hello World!");
     }
 
 ```
@@ -400,33 +407,42 @@ If set it forces script engine to use an alternative code compiler.
 C#7 support is implemented via Roslyn based provider: '-pvdr:CSSRoslynProvider.dll'.If the switch is not specified CSSRoslynProvider.dll file will be use as a code provider if it is found in the same folder where the script engine is. Automatic CSSRoslynProvider.dll loading can be disabled with a special 'none' argument: -pvdr:none.
 (see https://www.cs-script.net/cs-script/help-legacy/help/non_cs_compilers.html)
 
-### `-nuget[:<package|restore>]`
-Note: A new NuGet support available from version 4.7.0 will obsolete some of the options of this command
-      New NuGet support can be enabled by setting `LegacyNugetSupport` option to false with `css -config:set:LegacyNugetSupport=false`)
-      Read more: https://github.com/oleg-shilo/cs-script/wiki/NuGet-Support
+### `-nuget[:restore]`
+Installs new or updates existing NuGet packages. It is a very close equivalent of `dotnet restore` command
+Note, using nuget directives in the script text aoffers more flexibility (e.g. version support. See `cscs -syntax //css_nuget`
+```
+ -nuget         - prints the list of all root packages in the repository
+ -nuget:restore - Downloads and installs all packages specified in the script without executing the script. Effectively it is an equivalent of -check but with the forced nuget packages restore operation.
+                  Using this option is an alternative to having '//css_nuget -force ...' directive in the script code as it may be a more convenient way of updating packages manually instead of having them updated on every script execution/recompilation.
+                  You can set CSS_RESTORE_DONOT_CLEAN environment variable to disable removing temporary folders created during restore operations. This can be useful for troubleshooting NuGet packages restoring.```
+---------------------------------------------
+Note: A the current NuGet support model is available since v4.7.0. The old options of this `-nuget` command that are only available with the legacy NuGet support algorithm. This mode can be enabled by setting `LegacyNugetSupport` option to false: `css -config:set:LegacyNugetSupport=true`. Read more: https://github.com/oleg-shilo/cs-script/wiki/NuGet-Support
 
-Imports new or updates existing NuGet package.
-This command allows light management of the NuGet packages in the CS-Script local package repository (%PROGRAMDATA%\CS-Script\nuget).
-The tasks are limited to installing, updating and listing the local packages.
+Legacy CLI:
 
+-nuget[:<package|restore>]
+This command allows a lightweight management of the NuGet packages. The functionality is limited to installing, restoring and updating the packages.
 ```
  -nuget           - prints the list of all root packages in the repository
-                    (Not available with new NuGet support)
  -nuget:<package> - downloads and installs the latest version of the package(s).
                     Wild cards can be used to update multiple packages. For example '-nuget:ServiceStack*' will update all already installed ServiceStack packages.
                     You can also use the index of the package instead of its full name.
                     (Not available with new NuGet support)
+ -nuget:restore   - Downloads and installs all packages specified in the script without executing the script.
 ```
-
-Installing packages this way is an alternative to having '//css_nuget -force ...' directive in the script code as it may be more convenient for the user to update packages manually instead of having them updated on every script execution/recompilation.
-```
- -nuget:restore - downloads and installs all packages specified in the script without executing the script. ```
-Available only with new NuGet support.
 
 ### `-syntax`
 Prints documentation for CS-Script specific C# syntax.
 
-### `-commands|-cmd`
+### `-commands|-cmd[:x]`
 Prints list of supported commands (arguments) as well as the custom commands defined by user.
+-cmd:x - Prints detailed information of the custom commands defined by user.
+
+### `-list|-ls [<kill|k> | <kill-all|ka>`
+Prints list of all currently running scripts.
+If script execution tracking is undesirable you can disable it by setting DisableCSScriptProcessTracking environment variable to a non empty value.
+ kill|k      - Allow user to select and terminate any running script.
+ *           - Terminate all running scripts when 'kill' option is used.
+               (e.g. cscs -list kill * ).
 
 

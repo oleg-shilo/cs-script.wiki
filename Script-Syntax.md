@@ -6,7 +6,7 @@
 Engine directives:
 - `//css_include <file>;`
 - `//css_import <file>[, preserve_main][, rename_namespace(<oldName>, <newName>)];`
-- `//css_nuget [-force] [-ver:<version>] package0[,package1]..[,packageN];`
+- `//css_nuget [-force] [-ver:<version>] [-pre|--prerelease] package0[,package1]..[,packageN];`
 - `//css_nuget [-noref] [-force[:delay]] [-ver:<version>] [-rt:<runtime>] [-ng:<nuget arguments>] package0[,package1]..[,packageN];`
 - `//css_args arg0[,arg1]..[,argN];`
 - `//css_reference <file>;`
@@ -89,17 +89,19 @@ newName          - new name of a namespace to be renamed during importing
 
 ### Directive `//css_nuget`
 
-`//css_nuget [-force] [-ver:<version>] package0[,package1]..[,packageN];`
+`//css_nuget [-force] [-ver:<version>] [-pre|--prerelease] package0[,package1]..[,packageN];`
 
 Downloads/Installs the NuGet package. It also automatically references the downloaded package assemblies.
 By default, the package is not downloaded again if it was already downloaded.
 CS-Script uses dotnet.exe to manage NuGet packages. This makes the developer experience fully consistent with traditional SW development of compiled .NET applications.
 ```txt
  -force - switch to force individual packages downloading even when they were already downloaded.
- -ver:<version> - switch to download/reference a specific package version.
+ <-ver|-v>:<version> - switch to download/reference a specific package version.
+ -pre|--prerelease   - allows prerelease packages to be used.
 ```
  Examples: //css_nuget cs-script;
-           //css_nuget -force NLog
+           //css_nuget -force -pre NLog
+           //css_nuget -pre Microsoft.SqlServer.SqlManagementObjects, Microsoft.SqlServer.ConnectionInfo
 
 --- Legacy NuGet support ---
 
@@ -344,10 +346,8 @@ This directive is used to select compiler services for building a script into an
           This is a default compiler engine that handles well even complicated heterogeneous multi-file scripts like WPF scripts.
  csc    - use `csc.exe`.
           This compiler shows much better performance. Though it is not suitable for WPF scripts.
-          For `csc-inproc` version of this parameter see `css -ng ?` help documentation.
-This feature is conceptually similar to the VBCSCompiler.exe build server, which is not available in in .NET5/.NET-Core. Even though available on .NET-Fx (Roslyn).
           Using this option can in order of magnitude improve compilation speed. However it's not suitable for compiling WPF scripts because csc.exe cannot compile XAML.
-          While this feature is useful it will be deprecated when .NET5+ starts distributing its own properly working build server VBCSCompiler.exe.
+          For `csc more detailed information see `css -ng ?` help documentation.
 roslyn - use `Microsoft.CodeAnalysis.CSharp.Scripting.dll` (Roslyn).
          This compiler shows good performance and does not require .NET SDK. Though, it is not suitable for WPF scripts.           ${<==}For `roslyn-inproc` version of this parameter see `css -ng ?` help documentation.
 See [this wiki](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine) for details.
