@@ -62,12 +62,14 @@ When running C# scripts, you can control, to a degree, which CLR version it is g
 
 ### CLI execution (in shell/terminal)
 
+#### Running CLR-specific binaries
+
 CS-Script release contains at least builds targeting the two latest .NET versions. Thus, if you are using the portable version (zip file), you need to download the package targeting your desired runtime.
 
 <img width="679" height="482" alt="image" src="https://github.com/user-attachments/assets/46bf7192-7f6a-49bc-90ff-1f9801a74c65" />
 
 Thus, when you have multiple SDK installed, CS-Script launcher will even be hosted on the most compatible version of CLR.
-Below is the test on the environment with both .NET8 and .NET9 installed and .NET9 being the active version:
+Below is the test on the environment with both .NET8 and .NET9 installed and .NET9 is the active version:
 
 <img width="464" height="41" alt="image" src="https://github.com/user-attachments/assets/0e62d742-3786-482a-8564-2f2570a7d8ba" />
 
@@ -83,17 +85,23 @@ typeof(System.Threading.Tasks.Task).Assembly.Location.print();
 
 <img width="787" height="45" alt="image" src="https://github.com/user-attachments/assets/9a1fdacb-1125-4e88-9b6a-b20abd3643bb" />
 
-If you are installing CS-Script with .NET Tool manager, then both versions will be deployed and configured automatically by the package manager (NuGet). IE If your latest installed SDK is .NET8 then .NET8 version of CS-Script will be installed.   
+If you are installing CS-Script with .NET Tool manager, then both versions will be deployed and configured automatically by the package manager (NuGet). if your latest installed SDK is .NET8 then .NET8 version of CS-Script will be installed.   
 
-If you have multiple SDK installed, the .NET Tool manager installs all builds from the package. But is mapse the launcher `css.exe` to the version of the script engine that corresponds to the .NET version configured to be the default on your PC. 
+If you have multiple SDK installed, the .NET Tool manager installs all builds from the package. But is maps the launcher `css.exe` to the version of the script engine that corresponds to the .NET version configured to be the default on your PC. 
 
 <img width="545" height="242" alt="image" src="https://github.com/user-attachments/assets/e5fbd56b-e2d6-4b36-8da8-0fc662bb6bb1" />
 
 And of course, you can always set a preferred SDV version for .NET globally (not for the CS-script engine). Even though it's a less flexible approach:
 
+#### Running a single script engine on a specific CLR
+
+.NET allows configuring a given managed application on a specific .NET runtime. Thus, CS-Script uses this approach to allow targeting various CLR versions without resorting to the use of multiple builds of the script engine by specifying the desired CLR version in the script engine assembly's `*.runtimeconfig.json` file. Such an approach is somewhat more flexible. You can modify the `*.runtimeconfig.json` or, starting from v4.11.1, you can use CS-Script custom-command to do it:
+
 ```txt
-sudo dotnet new globaljson --sdk-version 8.0.100
+css -self-rt
 ```
+<img width="681" height="312" alt="image" src="https://github.com/user-attachments/assets/7bf1e9b4-89eb-4876-934e-d47ceb11bab7" />
+
 
 ### Hosted execution (in .NET application)
 
