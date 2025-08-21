@@ -56,7 +56,7 @@ css -wdbg hello.cs
 
 And this will start the debugger web server and the default browser with your script loaded.
 
-<img width="850" height="510" alt="image" src="https://github.com/user-attachments/assets/a340f192-68f9-4c3a-a0f1-b8dd30ed83d8" />
+<img width="920" height="510" alt="image" src="https://github.com/user-attachments/assets/a340f192-68f9-4c3a-a0f1-b8dd30ed83d8" />
 
 The debugger features are quite standard and listed in the Misc tab:
 
