@@ -24,18 +24,18 @@ While the choice of this approach brings very strong benefits it also exhibits s
 - A very simple architecture. Developers can use injection and dbg-runtime as is but they can easily replace the server and front end with their own implementation.
 
 **Cons**
-- It's not a true debugger. IE when stopped at the breakpoint, none of the process threads is suspended. 
+- It's not a true debugger. IE when stopped at the breakpoint, none of the process threads are suspended. 
 - Some advanced debugging features are impossible to implement. IE Visual Studio "edit and continue" feature that allows editing the code being debugged without stopping the debug session.
-- User experience may not be as polished as with some leading IDEs. IE due to the absence of public API for discovering mapping of execution scopes and discoverable variables breakpoints placement may potentially lead to "jump over to the next". Thus using curly brackets for scope eliminates this possibility.
+- User experience may not be as polished as with some leading IDEs. IE, due to the absence of a public API for discovering mapping of execution scopes and discoverable variables, breakpoints placement may potentially lead to "jump over to the next". Thus, using curly brackets for scope eliminates this possibility.
 
-The debugging API/communication is very simple and can be understood by analysing the -wdbg folder in the distro. Though API documentation and architecture are described at [WDBG API page](https://github.com/oleg-shilo/cs-script/wiki/WDBG---API) .
+The debugging API/communication is very simple and can be understood by analysing the -wdbg folder in the distro. Though API documentation and architecture are described at [WDBG API page](https://github.com/oleg-shilo/cs-script/wiki/WDBG---API).
 
 ### Available Features
 - Debugging commands: Start, Step Over, Step Into, Stop
 - Toggle breakpoints
 - Inspect local variables
-- Watch local and static objects based on custom expressions. Currently, only fields and properties are evaluated. Thus expression `Environment.TickCount` is valid but `Environment.TickCount.ToString()` is not.
-- Serialize inspected object. Similar to the "Immediate Window" in Visual Studio. 
+- Watch local and static objects based on custom expressions. Currently, only fields and properties are evaluated. Thus expression `Environment.TickCount` is valid, but `Environment.TickCount.ToString()` is not.
+- Serialise inspected object. Similar to the "Immediate Window" in Visual Studio. 
 - Load/Save a script. 
 - Capture script console output stream.
 - Tunnel user input to the script console input stream.
@@ -50,23 +50,15 @@ These limitations are not conceptual and can be addressed in future releases.
 
 After installing CS-Script just execute your script with the `-wdbg` switch:
 
-![image](https://user-images.githubusercontent.com/16729806/210049312-1ebcda08-aff9-42e2-a1db-475ecb49d652.png)
+```txt
+css -wdbg hello.cs
+```
 
-This will automatically start the browser with the debugger web page loaded:
+And this will start the debugger web server and the default browser with your script loaded.
 
-![image](https://user-images.githubusercontent.com/16729806/210049369-5eb9fc74-f49d-4420-80e1-3f023c13c34e.png)
+<img width="1923" height="650" alt="image" src="https://github.com/user-attachments/assets/a340f192-68f9-4c3a-a0f1-b8dd30ed83d8" />
 
-Now do the usual F10 or place a breakpoint and hit F5.
+The debugger features are quite standard and listed in the Misc tab:
+<img width="314" height="741" alt="image" src="https://github.com/user-attachments/assets/31713f4a-5648-47d7-a55f-d55cf220540a" />
 
-![image](https://user-images.githubusercontent.com/16729806/210049516-de1425ff-2fd1-4acc-9896-ed6b5599cbda.png)
-
-## Roadmap
-
-After that, depending on the user feedback WDBG will either stay as is or will start growing in some features. Though I do not see it ever replacing industry-strength IDEs.
-
-### Possible future features
-
-- Intellisense. CS-Script already has a syntax provider ([syntaxer](https://github.com/oleg-shilo/syntaxer.core)), which drives VS, VSCode, ST3 and Notepad++ integration with CS-Script. 
-- Syntax highlighting
-- Support for multi-file scripts. Currently, it supports single-file scripts.
-- More polished UI
+While the debugger is fully functional, it's not intended to ever replace industry-strength IDEs.
