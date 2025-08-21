@@ -39,12 +39,12 @@ The debugging API/communication is very simple and can be understood by analysin
 - Load/Save a script. 
 - Capture script console output stream.
 - Tunnel user input to the script console input stream.
-
-### Current Limitations
-
-These limitations are not conceptual and can be addressed in future releases.
-- Only one debugging session at a time. 
-- Single-file scripts only.
+- Intellisense experience
+  - Autocompletion (suggestion)
+  - Find references
+  - GoTo definition
+  - Format code
+  - Syntax highlight
 
 ## How to use
 
@@ -56,9 +56,10 @@ css -wdbg hello.cs
 
 And this will start the debugger web server and the default browser with your script loaded.
 
-<img width="1923" height="650" alt="image" src="https://github.com/user-attachments/assets/a340f192-68f9-4c3a-a0f1-b8dd30ed83d8" />
+<img width="1923" height="640" alt="image" src="https://github.com/user-attachments/assets/a340f192-68f9-4c3a-a0f1-b8dd30ed83d8" />
 
 The debugger features are quite standard and listed in the Misc tab:
+
 <img width="314" height="741" alt="image" src="https://github.com/user-attachments/assets/31713f4a-5648-47d7-a55f-d55cf220540a" />
 
 While the debugger is fully functional, it's not intended to ever replace industry-strength IDEs.
