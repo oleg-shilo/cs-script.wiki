@@ -7,7 +7,6 @@ Engine directives:
 - `//css_include <file>;`
 - `//css_import <file>[, preserve_main][, rename_namespace(<oldName>, <newName>)];`
 - `//css_nuget [-force] [-ver:<version>] [-pre|--prerelease] package0[,package1]..[,packageN];`
-- `//css_nuget [-noref] [-force[:delay]] [-ver:<version>] [-rt:<runtime>] [-ng:<nuget arguments>] package0[,package1]..[,packageN];`
 - `//css_args arg0[,arg1]..[,argN];`
 - `//css_reference <file>;`
 - `//css_precompiler <file 1>,<file 2>;`
@@ -90,6 +89,7 @@ newName          - new name of a namespace to be renamed during importing
 ### Directive `//css_nuget`
 
 `//css_nuget [-force] [-ver:<version>] [-pre|--prerelease] package0[,package1]..[,packageN];`
+Note: .NET 10 file-based execution directive '#:package' is also supported by internally converting it to the //css_nuget equivalent.
 
 Downloads/Installs the NuGet package. It also automatically references the downloaded package assemblies.
 By default, the package is not downloaded again if it was already downloaded.
@@ -112,11 +112,7 @@ Read more: https://github.com/oleg-shilo/cs-script/wiki/NuGet-Support
 Note: Legacy NuGet support is less reliable, predictable or flexible (e.g. does not support package native assets) thus it's highly recommend that you use this mode only if you have to.
 
 The legacy NuGet support CLI is somewhat different:
----
-
-### Directive `//css_nuget`
-
-`//css_nuget [-noref] [-force[:delay]] [-ver:<version>] [-rt:<runtime>] [-ng:<nuget arguments>] package0[,package1]..[,packageN];`
+`(Legacy) - //css_nuget [-noref] [-force[:delay]] [-ver:<version>] [-rt:<runtime>] [-ng:<nuget arguments>] package0[,package1]..[,packageN];`
 
 If no version is specified then the highest downloaded version (if any) will be used.
 Referencing the downloaded packages can only handle simple dependency scenarios when all downloaded assemblies are to be referenced.
@@ -167,8 +163,9 @@ Note: the arguments must be coma separated.
 Alias - `//css_ref`
 
 `file` - name of the assembly file to be loaded at run-time.
+Note: .NET 10 file-based execution directive '#r' is also supported the same way as //css_reference.
 _**This directive is used to reference assemblies required at run time.**_
-The assembly must be in GAC, the same folder with the script file or in the 'Script Library' folders (see 'CS-Script settings').
+The assembly must be in one of the search directories (in config file), the same folder with the script file or in the 'Script Library' folders (see 'CS-Script settings').
 
 Note if you use wildcard in the referenced assembly name (e.g. socket.*.dll) the directive will only reference from the first probing directory where the matching file(s) is found. Be careful with the wide wildcard as '*.dll' as they may lead to unpredictable behavior. For example they may match
 everything from the very first probing directory, which is typically a current directory. Using more specific wildcards is arguably more practical (e.g. 'utils/*.dll', '*Helper.dll', './*.dll')
@@ -446,7 +443,7 @@ The following is the optional set of environment variables that the script engin
       location of the NuGet packages, which scripts can load/reference
 
  'CSSCRIPT_ROOT'
-      script engine location. Used by the engine to locate dependencies (e.g. resgen.exe). Typically this variable is during the CS-Script installation.
+      script engine location. Used by the engine to locate dependencies (e.g. resgen.exe). Typically this variable is set during the CS-Script installation.
 
  'CSSCRIPT_CONSOLE_ENCODING_OVERWRITE'
       script engine output encoding if the one from the css_confix.xml needs to be overwritten.

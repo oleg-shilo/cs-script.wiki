@@ -100,6 +100,7 @@ The path to the Visual Studio executable (devenv.exe) needs to be defined in the
 You can let CS-Script to detect installed Visual Studio executable and interactively select the detected executable for integrating it with CS-Script by using `-vs:init` option.
 Alternatively, you can even ask to integrate the first detected executable with:
       cscs -vs:init 0
+`-vs:init 0` is also an instruction of selecting the latest version of detected Visual Studio executable since the list is of available versions is ordered by the latest version first.
 
 ---
 
@@ -130,15 +131,20 @@ Note, some compiler options may not be compatible if they are passed to the wron
 ### `-ng|-engine:<csc|dotnet|roslyn>`
 Forces compilation to be done by one of the supported .NET engines.
 
-`dotnet` - dotnet.exe compiler; this is the most versatile compilation engine though it does have a startup overhead when running the script for the first time. It requires .NET SDK to be installed on the target system.
+`dotnet` - dotnet.exe compiler
+This is the most versatile compilation engine though it does have a startup overhead when running the script for the first time. It requires .NET SDK to be installed on the target system.
 
-`csc`   - csc.exe compiler; the fastest compiler available. It is not suitable for WPF scripts as csc.exe cannot compile XAML. It requires .NET SDK to be installed on the target system.
+`csc`   - csc.exe compiler; the fastest compiler available.
+Though it is not suitable for WPF scripts as csc.exe cannot compile XAML.
+It also requires .NET SDK to be installed on the target system.
           This value is just a shorter form of the full equivalent `csc-inproc`.
           Legacy:
           Value `csc-outproc` triggers the compilation in the separate child process `build.exe` which is somewhat equivalent to VBCSCompiler.exe from .NET toolset. CS-Script communicates with build.exe build server via socket (default port 17001). You can control port value via the environment variable 'CSS_BUILDSERVER_CSC_PORT'.
           This functionality was implemented before VBCSCompiler.exe became fully functional in the .NET Core family distributions. And it's only retained for the compatibility reasons. Starting from v4.10.0 the use of `csc-outproc` offers no benefits.
 
-`roslyn` - Microsoft.CodeAnalysis.CSharp.Scripting.dll compiler; this is the most portable compilation engine. It does not require .NET SDK being installed. Though it does have limitations (see documentation).
+`roslyn` - Microsoft.CodeAnalysis.CSharp.Scripting.dll compiler
+This is the most portable compilation engine. It does not require .NET SDK being installed.
+Though it does have limitations. The script must have `static Main()`, you cannot have nested namespaces etc. (see documentation).
            The compilation is performed in the separate child process cscs (another instance of script engine) which is somewhat equivalent of VBCSCompiler.exe (build server) from .NET toolset.
            CS-Script communicates with cscs build server via socket (default port 17002). You can control port value via the environment variable 'CSS_BUILDSERVER_ROSLYN_PORT'
            Value `roslyn-inproc` will suppress spinning off an external process and Roslyn compiler will be hosted in the original process of script engine instead. This option is convenient when socket communication is undesirable for whatever reason. Though in this case performance will be effected on the first run of the script.
@@ -181,12 +187,12 @@ auto            Auto-class (classless) script application; use 'toplevel' instea
 freestyle       Freestyle (no entry point) script application; use 'toplevel' instead
 
 Examples:
-    cscs -new script
-    cscs -new:toplevel script.cs
-    cscs -new:console console.cs
-    cscs -new:winform myapp.cs
-    cscs -new:wpf hello
-    cscs -new:cmd -edit
+    css -new script
+    css -new:toplevel script.cs
+    css -new:console console.cs
+    css -new:winform myapp.cs
+    css -new:wpf hello
+    css -new:cmd -edit
 ```
 
 ---
@@ -203,10 +209,10 @@ cscs -code "SetEnvironmentVariable(`ntp`,`notepad.exe`, EnvironmentVariableTarge
 
 The -code argument must be the last argument in the command. The only argument that is allowed after the `<script code>` is `//x`
 
-Escaping special characters sometimes can be problematic as many shells have their own techniques (e.g. PowerShell collapses two single quote characters) that may conflict with CS-Script escaping approach.This is the reason why CS-Script offers multiple escape techniques.
+Escaping special characters sometimes can be problematic as many shells have their own techniques (e.g. PowerShell collapses two single quote characters) that may conflict with other shells' escaping approaches.This is the reason why CS-Script offers multiple escape techniques.
 It can be beneficial during the troubleshooting to use `-code:show` command that outputs the received CLI arguments and the interpreted C# code without the execution.
 
-Since command-line interface does not allow some special characters they need to be escaped.
+CS-Script character escaping summary:
 ```
 Escaped         Interpreted character
 -------------------------------------
@@ -214,10 +220,10 @@ Escaped         Interpreted character
 #r        ->    <\r>
 #''       ->    "
 ''        ->    "
-#``         ->    "
-`n         ->    <\n>
-`r         ->    <\r>
+#``       ->    "
 ``        ->    "
+`n        ->    <\n>
+`r        ->    <\r>
 ```
 
 ---
@@ -275,6 +281,7 @@ Forces compiler to include debug information.
 
 ### `-l[:<0|1>]`
 'local' (makes the script directory a 'current directory'). '1' is a default value.
+Note, updating current directory this way is disabled for all custom command scripts.
 
 ### `-v|-ver|--version [output file]`
 Prints CS-Script version information.
@@ -355,8 +362,8 @@ Performs various CS-Script config operations
 ```
  -config:none                   - ignores config file (uses default settings)
  -config:create                 - creates config file with default settings
- -config:default                - prints default config file
- -config:<raw|xml>              - prints current config file content
+ -config:default                - prints default config file content
+ -config:<raw>                  - prints current config file content
  -config[:ls]                   - lists/prints current config values
  -config:<name> ?               - prints help for the configuration value specified by name
  -config:get:<name>             - prints current config value
@@ -371,7 +378,7 @@ Note: The property name in -config:set and -config:set is case insensitive and c
 ```
 (e.g. cscs -config:none sample.cs
       cscs -config:default > css_VB.xml
-      cscs -config:set:DefaultCompilerEngine=dotnet
+      cscs -config:set:DefaultCompilerEngine=csc
       cscs -config:set:DefaultArguments=add:-ac
       cscs -config:set:default_arguments=del:-ac
       cscs -config:c:\cs-script\css_VB.xml sample.vb)
@@ -409,7 +416,7 @@ C#7 support is implemented via Roslyn based provider: '-pvdr:CSSRoslynProvider.d
 
 ### `-nuget[:restore]`
 Installs new or updates existing NuGet packages. It is a very close equivalent of `dotnet restore` command
-Note, using nuget directives in the script text aoffers more flexibility (e.g. version support. See `cscs -syntax //css_nuget`
+Note, using nuget directives in the script text offers more flexibility (e.g. version support. See `cscs -syntax //css_nuget`
 ```
  -nuget         - prints the list of all root packages in the repository
  -nuget:restore - Downloads and installs all packages specified in the script without executing the script. Effectively it is an equivalent of -check but with the forced nuget packages restore operation.
