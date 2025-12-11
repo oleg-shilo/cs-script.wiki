@@ -396,6 +396,15 @@ It is required only for rare cases when namespace cannot be resolved into assemb
 
 ### `-dir:<directory 1>,<directory N>`
 Adds path(s) to the assembly probing directory list.
+Directory probing order:
+  0: script dir
+  1: current dir
+  2: script host/engine dir
+  3: dirs from cmd args
+  4: dirs from code
+  5: dirs from config
+  6: csscript special dirs, e.g. cache dir
+The precise runtime order can be discovered by executing the script with the `-verbose` switch.
 You can use the reserved word 'show' as a directory name to print the configured probing directories.
 (e.g. `cscs -dir:C:\MyLibraries myScript.cs; cscs -dir:show`).
 
@@ -445,11 +454,16 @@ Prints documentation for CS-Script specific C# syntax.
 Prints list of supported commands (arguments) as well as the custom commands defined by user.
 -cmd:x - Prints detailed information of the custom commands defined by user.
 
-### `-list|-ls [<kill|k> | <kill-all|ka>`
+### `-list|-ls [<kill|k> | <kill-all|ka|*>`
 Prints list of all currently running scripts.
 If script execution tracking is undesirable you can disable it by setting DisableCSScriptProcessTracking environment variable to a non empty value.
  kill|k      - Allow user to select and terminate any running script.
  *           - Terminate all running scripts when 'kill' option is used.
                (e.g. cscs -list kill * ).
+
+### `-kill>`
+Terminates all instances of running scripts and CS-Script build services.
+This command is the easiest way of ensuring no CS-Script files are locked.
+E.g. before updating CS-Script installation.
 
 

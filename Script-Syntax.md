@@ -182,7 +182,7 @@ Alias - `//css_pc`
 
 This directive is used to specify the CS-Script precompilers to be loaded and exercised against script at run time just before compiling it. Precompilers are typically used to alter the script coder before the execution. Thus CS-Script uses built-in precompiler to decorate classless scripts executed
 with -autoclass switch.
-(see http://www.csscript.net/help/precompilers.html
+(see http://www.csscript.net/help/precompilers.html)
 
 ---
 
@@ -194,17 +194,26 @@ Alias - `//css_dir`
 
 directory - name of the directory to be used for script and assembly probing at run-time.
 
-This directive is used to extend set of search directories (script and assembly probing).
-The directory name can be a wildcard based expression.In such a case all directories matching the pattern will be this case all directories will be probed.
+This directive is used to extend the set of search directories (script and assembly probing).
+The directory name can be a wildcard-=based expression. In such a case all directories matching the pattern will be this case all directories will be probed.
 The special case when the path ends with '**' is reserved to indicate 'sub directories' case. Examples:
 ```C#
     //css_dir packages\ServiceStack*.1.0.21\lib\net40
     //css_dir packages\**
 ```
+Directory probing order:
+  0: script dir
+  1: current dir
+  2: script host/engine dir
+  3: dirs from cmd args
+  4: dirs from code
+  5: dirs from config
+  6: csscript special dirs, e.g. cache dir
+The precise runtime order can be discovered by executing the script with the `-verbose` switch.
 
 ---
 
-### Directive `//css_winapp``
+### Directive `//css_winapp`
 
 `//css_winapp`
 
@@ -216,7 +225,7 @@ Alternatively you can set environment variable 'CSS_WINAPP' to non empty value a
 
 ---
 
-### Directive `//css_webapp``
+### Directive `//css_webapp`
 
 `//css_webapp`
 
@@ -365,7 +374,7 @@ This directive is used to prevent CS-Script from resolving the referenced namesp
 
 ---
 
-### Directive `//css_ac_end``
+### Directive `//css_ac_end`
 
 `//css_ac_end`
 
