@@ -1,6 +1,7 @@
 # Support for .NET 5
 
-_Note, the .NET 5 roadmap has been already achieved. But the Wiki page is kept as a historical record of the transitioning from .NET Framework to .NET._
+_Note 1, the .NET 5 roadmap has been already achieved. But the Wiki page is kept as a historical record of the transition from .NET Framework to .NET._
+_Note 2, Hosting CS-Script on .NET Framework is still possible even though it's not a primarily supported hosting scenario.See [these samples](https://github.com/oleg-shilo/cs-script/tree/master/src/CSScriptLib/src/Client.NET-Framework%20(Roslyn%2BCodeDom))._
 
 ## History
 
