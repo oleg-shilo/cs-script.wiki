@@ -38,10 +38,10 @@ The samples in the repository are part of the complete Visual Studio solution, s
 
 ## Limitations
 
-- The .NET Framework support is not guaranteed.
-  CS-Script NuGet package is compiled against `netstandard2.0`, so it can be hosted on any edition of .NET. However, its dependency packages (e.g. Microsoft.CodeAnalysis) may or may not be available for your exact hosting application runtime. And this is fully controlled by the dependencies' vendors. IE, the code samples in the repos stopped working in 2024 (after dependency updates) and then started working again in 2025 without any changes in the sample code. Only the package updates to the latest versions.
-- The latest version of C# is not supported since MS stopped updating .NET Framework a long time ago. While the samples show the workaround, it does not feel as natural as one would want it to be.
-- Some legacy API from early CS-Script pre-.Net Core versions is no longer available since it has no equivalent in .NET Core family.
+- The .NET Framework support is only guaranteed for the CS-Script package itself, but not for its dependencies.
+  CS-Script NuGet package is compiled against `netstandard2.0`, so it can be hosted on any edition of .NET. However, its dependency packages (e.g. Microsoft.CodeAnalysis) may or may not be available for your exact hosting application runtime. And this is fully controlled by the dependencies' vendors. Ie, the code samples in the repos stopped working in 2024 (after dependency updates) and then started working again in 2025 without any changes in the sample code. Only the package updates to the latest versions.
+- The latest version of C# is not supported out-of-the-box since MS stopped updating .NET Framework a long time ago. While the samples show the workaround, it does not feel as natural as one would want it to be.
+- Some legacy API from early CS-Script pre-.NET Core versions is no longer available since it has no equivalent in .NET Core family.
 
 
 
