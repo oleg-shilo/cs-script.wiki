@@ -112,18 +112,19 @@ This section contains a detailed analysis of the aspects of compiler engine sele
 | Performance<br>(first execution)<sup>1</sup>   | poor                         | excellent<sup>2</sup>       | very good<sup>3</sup> |
 | Performance<br>(next execution)<sup>4</sup>    | perfect                      | perfect                     | perfect               |
 | Need SDK installed  <sup>6</sup>               | yes                          | yes                         | no                    |
-| Namespace declarations allowed                 | yes                          | yes                         | no                    |
+| Namespace declarations allowed <sup>7</sup>                | yes                          | yes                         | no                    |
 | Support XAML compilation (WPF)                 | yes                          | no                          | yes                   |
 | WinForms                                       | yes                          | yes                         | yes                   |
 | Support for NuGet packages                     | full                         | full                        | no                    |
 | Support for `//css_include` and `//css_import` | full                         | full                        | partial<sup>5</sup>   |
 
-_<sub>1 - The execution of the script that was just created or modified.<br></sub>
- <sub>2 - The `csc.exe` based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17001 (can be overwritten via environment variable CSS_BUILDSERVER_CSC_PORT)<br></sub>
- <sub>3 - The Roslyn based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17002 (can be overwritten via environment variable CSS_BUILDSERVER_ROSLYN_PORT)<br></sub>
- <sub>4 - Any execution that is not "first execution" while CS-Script caching is enabled (see CLI `-c`). It's enabled by default.<br></sub>
- <sub>5 - Roslyn API does not allow multi-module (e.g. multi-file) scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br>Multi-module scripting is the use case when a script code is loaded into the script engine, and the engine detects that some other fragments of C# code need to be pulled into the compilation (e.g. via `/css_import` directive).<br></sub>
- <sub>6 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details._
+_<sub>1 - The execution of the script that was just created or modified.<br></sub>_
+_<sub>2 - The `csc.exe` based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17001 (can be overwritten via environment variable CSS_BUILDSERVER_CSC_PORT)<br></sub>_
+_<sub>3 - The Roslyn based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17002 (can be overwritten via environment variable CSS_BUILDSERVER_ROSLYN_PORT)<br></sub>_
+_<sub>4 - Any execution that is not "first execution" while CS-Script caching is enabled (see CLI `-c`). It's enabled by default.<br></sub>_
+_<sub>5 - Roslyn API does not allow multi-module (e.g. multi-file) scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br>Multi-module scripting is the use case when a script code is loaded into the script engine, and the engine detects that some other fragments of C# code need to be pulled into the compilation (e.g. via `/css_import` directive).<br></sub>_
+_<sub>6 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details.<br></sub>_
+_<sub>7 - Roslyn design limitation.<br></sub>_
 
 ### Hosting CS-Script (CSScriptLib.dll)
 
