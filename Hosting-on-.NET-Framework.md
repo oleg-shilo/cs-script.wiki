@@ -6,7 +6,7 @@ The CS-Script is developed on and for the latest .NET. Meaning that it primarily
  
 However, since the CS-Script class library NuGet package is compiled against .NET Standard, it makes it possible to host even on the older runtime versions, such as .NET Framework.
 
-_**Note, while hosting on .NET Framework is possible, it is not the major intended use, thus the support is somewhat limited. For the full-fledged support, you will need to use [CS-Script.net-framework](https://github.com/oleg-shilo/cs-script.net-framework), which is specifically designed for that.**_
+_**Note, hosting on .NET Framework is possible, and it can even allow using scripts of the latest versions of C# syntax. However, such scenarios are not the major intended use, thus their support is [somewhat limited](https://github.com/oleg-shilo/cs-script/wiki/Hosting-on-.NET-Framework#limitations). For the full-fledged support, you will need to use [CS-Script.net-framework](https://github.com/oleg-shilo/cs-script.net-framework), which was specifically designed for that. Though it's no longer actively maintained as well as the .NET Framework itself.**_
 
 ## How To?
 
