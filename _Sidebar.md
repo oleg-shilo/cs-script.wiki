@@ -16,5 +16,5 @@
   * [[IDE and OS integration|IDE and OS integration]]
     * [Web Debugger](https://github.com/oleg-shilo/cs-script/wiki/WDBG)
     * [WDBG-API](https://github.com/oleg-shilo/cs-script/wiki/WDBG---API)
-  * [[.NET Framework to .NET transition|Transition-from-.NET-Framework-to-.NET]]
+  * [[Hosting on .NET Framework|Hosting-on-.NET-Framework]]
 * [Code Contributions Guideline](https://github.com/oleg-shilo/cs-script/wiki/Code-Contributions-Guideline)

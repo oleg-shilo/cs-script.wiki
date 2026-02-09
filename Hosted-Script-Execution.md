@@ -58,7 +58,7 @@ CSScript.RoslynEvaluator.LoadMethod(...
 CSScript.CodeDomEvaluator.LoadMethod(...
 ```
 
-You may want to choose one or another engine depending on the scripting scenario. In most cases, `Roslyn` engine (default) is a good choice as it does not require any other dependencies on the hosting environment except .NET 5 runtime. Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).
+You may want to choose one or another engine depending on the scripting scenario. In most cases, `Roslyn` engine (default) is a good choice as it does not require any other dependencies on the hosting environment except .NET 5 runtime (and the CS-Script package itself). Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).
 
 Every time a `CSScript.*Evaluator` property is accessed, a new instance of the corresponding evaluator is created and returned to the caller. Though this can be changed by re-configuring the evaluator access type to return the reference to the global evaluator object:
 
