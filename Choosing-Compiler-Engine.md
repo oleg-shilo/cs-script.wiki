@@ -9,7 +9,7 @@ Interestingly enough, Mono has released its own version of compiler-as-service e
 
 Prior .NET 5 release CS-Script allowed the users to select any desired compiling engine supported by .NET Framework: CodeDom, Mono or Roslyn. But with the release of .NET 5 which is effectively .NET Core all other compilers became completely obsolete so the only available engine out of box was Roslyn. 
 
-Note, Roslyn as a dependency package was quite forgiving as it was distributed compiled for `netstandard2.0`. Thus if you are hosting CS-Script NuGet package v4.8.1 and earlier then you can host it in both .NET Framework and .NET (Core). But since then  Roslyn has gained some breaking changes incompatible with .NET Framework. That's why later versions of the C-Script nuget package only work on .NET runtime but not .NET Framework. 
+Note, Roslyn as a dependency package was quite forgiving as it was distributed compiled for `netstandard2.0`. Thus if you are hosting CS-Script NuGet package v4.8.1 and earlier then you can host it in both .NET Framework and .NET (Core). But since then  Roslyn has gained some breaking changes incompatible with .NET Framework. That's why later versions of the CS-Script nuget package only work on .NET runtime but not .NET Framework. 
 
 However, even Roslyn was not well suited for comprehensive scripting since it has a few serious practical limitations. That's why the first release of CS-Script for .NET 5 used `dotnet.exe` as an out-of-process compiler-as-service compiling engine.
 
@@ -122,7 +122,7 @@ _<sub>1 - The execution of the script that was just created or modified.<br></su
  <sub>2 - The `csc.exe` based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17001 (can be overwritten via environment variable CSS_BUILDSERVER_CSC_PORT)<br></sub>
  <sub>3 - The Roslyn based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17002 (can be overwritten via environment variable CSS_BUILDSERVER_ROSLYN_PORT)<br></sub>
  <sub>4 - Any execution that is not "first execution" while CS-Script caching is enabled (see CLI `-c`). It's enabled by default.<br></sub>
- <sub>5 - Roslyn API does not allow multi-module scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br></sub>
+ <sub>5 - Roslyn API does not allow multi-module (e.g. multi-file) scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br></sub>. Multi-module scripting is the use case when a script code loaded into the script engine and the engine detects that some other fragments of C# code need to be pulled into the compilation (e.g. via `/css_import` directive).
  <sub>6 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details._
 
 ### Hosting CS-Script (CSScriptLib.dll)
@@ -133,7 +133,7 @@ _<sub>1 - The execution of the script that was just created or modified.<br></su
 | ---------------------------------------------- | --------------------------- | -------------------------------- |
 | Performance (first execution)                  | very good                   | excellent                        |
 | Performance (next execution)<sup>1</sup>       | perfect                     | perfect                          |
-| Need SDK installed <sup>2</sup>                | yes                         | no                               |
+| Need SDK or Microsoft.Net.Compilers NuGet package <sup>2</sup>                | yes                         | no                               |
 | Namespace declarations allowed                 | yes                         | no                               |
 | Support XAML compilation (WPF)                 | no                          | no                               |
 | WinForms <sup>3</sup>                          | n/a                         | n/a                              |
@@ -149,8 +149,8 @@ CSScript.Evaluator
         .LoadMethod(<script code>);
 ```
 
-_<sub>2 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details.<br></sub>_
-_<sub>3 - CS-Script WinForm support is about being able to start the scripted app without the console window attached. So it is not applicable to the hosted script execution as the application startup is completely managed by the host application.<br></sub>_
+_<sub>2 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details.<br> The SDK comes with the C# CLI compiler that is used by CS-Script engine at runtime in this mode. Distributing this compiler individually is beyond CS-Script responsibility as it is effectively an another product with it's own deployment model, release process, etc. If installing SDK is not desirable, then the host application can get the compilers as Nuget package Microsoft.Net.Compilers or via direct download. See [this sample](https://github.com/oleg-shilo/cs-script/blob/4a85892ab7fdddd1509ac67b077fd72b178b2b11/src/CSScriptLib/src/Client.NET472%20(Roslyn%2BCodeDom)/Program.cs#L29)</sub>_
+_<sub>3 - CS-Script WinForms support is about being able to start the scripted app without the console window attached. So it is not applicable to the hosted script execution as the application startup is completely managed by the host application.<br></sub>_
 _<sub>4 - Dynamic downloading of the dependency packages is not applicable to the script engine as it is the responsibility of the host application. This approach is consistent with the majority of the scripting frameworks (e.g. Python).
 <br></sub>_
 _<sub>5 - Roslyn API does not allow multi-module scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br></sub>_
@@ -187,8 +187,8 @@ _Cons_
 
 _Pros_
 
-- It is the only engine that does not require SDK installed. .NET 5 runtime is fully sufficient to run the scripts.
-- It is very fast to load.
+- It is the only engine that does not require SDK installed. .NET runtime is fully sufficient to run the scripts.
+- It is very fast to load the scripts.
 
   Note: Requires _roslyn_ out-of-process compiling service running.
   It starts on the first execution of a script and remains active till the OS restarts. It is conceptually similar to `VBCSCompiler.exe` as it simply ensures hot-start launching `cscs.exe` (another instance of CS-Script process) that uses Roslyn compiler to compile the scripts into assemblies.
@@ -197,5 +197,4 @@ _Cons_
 
 - Cannot reference Nuget packages.
 - Requires special considerations when importing other scripts into the master script as they are simply merged together. This may lead to the collisions of the `using <namespace>;` statements.
-- Does not allow multi-module scripting. Meaning that when importing the scripts, CS-Script simply merges imported scripts with the primary script into a single combined script. And this in turn can potentially lead to C# syntax errors (e.g. namespaces collisions).
 - Declaring namespaces is prohibited by the underlying Roslyn compiler.
