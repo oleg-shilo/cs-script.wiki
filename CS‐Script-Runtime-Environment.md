@@ -150,7 +150,7 @@ Host application and the script engine may share some dependencies like Microsof
 
 .NET offers vstandard mechanizm of resolving such conflicts. The host application should be built and distributed with the package version compatible with all components of teh application. The diagram below illustrates the approach. The application should be distributed with the package v1.2 or higher.
 
-<img width="1726" height="745" alt="image" src="https://github.com/user-attachments/assets/735260d6-cdc8-44da-a22b-23ae7a993eea" />
+<img width="1382" height="605" alt="image" src="https://github.com/user-attachments/assets/345a28c2-1d3b-4f45-97f8-ccd23d46e93f" />
 
 It can be tempting to try to disassemble the dependency package and distribute only a minimal set of the package components that seem to be required at runtime. Ie, if you want to distribute all that uses CS-Script CodeDom evaluator but not Roslyn, you may assume that you do not need to distribute Microsoft.CodeAnalysis.CSharp.Scripting, which predominantly implements Roslyn. However, CS-Scripts needs other transitive packages that are brought by Microsoft.CodeAnalysis.CSharp.Scripting. Thus, tweaking with Microsoft.CodeAnalysis.CSharp.Scripting will most likely lead to teh runtime problems.
 
