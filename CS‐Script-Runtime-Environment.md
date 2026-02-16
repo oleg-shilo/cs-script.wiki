@@ -143,3 +143,15 @@ Hope it helps:
   
 
 [ConsoleApp3.zip](https://github.com/user-attachments/files/21508550/ConsoleApp3.zip)
+
+### Hosted Execution and shared dependencies
+
+Host application and the script engine may share some dependencies like Microsoft.CodeAnalysis.Common nuget package. In such cases there can be different dependency expectations - each package consumer may depend on a different version of the dependency package.
+
+.NET offers vstandard mechanizm of resolving such conflicts. The host application should be built an distributed with the package version compatible with the all components of teh application. The diagram below illustrates the approach. This the application should be distributed with the package v1.2 or higher.
+
+It can be tempting top try to disassemble the dependency package and distributite only a minimal set of the package components that seems to be required at runtime. Ie, if you want to distribute the al that uses CS-Script CodeDom evaluator but not Roslyn you may assume that you do not need to distribute Microsoft.CodeAnalysis.CSharp.Scripting, which predominantly implements Roslyn. However CS-Scripts needs other transitive packages that are brought by the Microsoft.CodeAnalysis.CSharp.Scripting. Thus tweeking with Microsoft.CodeAnalysis.CSharp.Scripting will most likely lead to teh runtime problems.
+
+It is strongly recommented to avoid the antipattern of disassembling the nuget packes as it can lead to the unpredictable runtime behavier. 
+
+The .NET Packaging architecture is based on the pconcept of the package being a minimal deployable distribution unit that has been tested and waranteed to bring the required dependency for the cpmplete functionality of teh product.
