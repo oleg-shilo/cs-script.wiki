@@ -73,8 +73,8 @@ CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 |`Compile*`|compiles the script content into an assembly, loads the assembly into the current AppDomain.| Returns the loaded Assembly object.|   
 |`Load*`|compiles the script content into an assembly, loads the assembly into the current AppDomain.| Returns the instance of the type defined in the script assembly| 
 |`*File`|takes the script content as an ordinary C# file (file path),|compiles, loads it and then returns the instance of the type defined in the script.| 
-|`*Code`|takes the script content fragment (e.g. method body) of C# code (string),|compiles, loads it and then returns the instance of the type defined in the script.| 
-|`*Method`|takes the script content as an ordinary C# code (string),|compiles, loads it and then returns the instance of the type defined in the script.|   
+|`*Code`|takes the script content as an ordinary C# code (string),|compiles, loads it and then returns the instance of the type defined in the script.| 
+|`*Method`|takes the script content fragment (e.g. method body) of C# code (string),|compiles, loads it and then returns the instance of the type defined in the script.|   
 |`*AssemblyFromCode`|takes the script content as a string,|compiles it without loading and returns the assembly file path.|   
 |`*AssemblyFromFile`|takes the script content as a text file,|compiles it without loading and returns the assembly file path.|   
 
