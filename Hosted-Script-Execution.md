@@ -66,6 +66,18 @@ Every time a `CSScript.*Evaluator` property is accessed, a new instance of the c
 CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 ```
 
+#### Evaluator API Naming Convention
+
+| Name  | Action| Context  | 
+|:---|:---|:---|
+|`Compile*`|compiles the script content into an assembly, |saves it to the file and returns the assembly file path.|   
+|`Load*`|compiles the script content into an assembly, | loads the assembly to the current AppDomain.| 
+|`*File`|takes the script content as an ordinary C# file (file path),|compiles, loads it and then returns an instance of the type defined in the script.| 
+|`*Code`|takes the script content fragment (e.g. method body) of C# code (string),|compiles, loads it and then returns an instance of the type defined in the script.| 
+|`*Method`|takes the script content as an ordinary C# code (string),|compiles, loads it and then returns an instance of the type defined in the script.|   
+|`*AssemblyFromCode`|takes the script content as a string,|compiles it without loading and returns the assembly file path.|   
+|`*AssemblyFromFile`|takes the script content as a text file,|compiles it without loading and returns the assembly file path.|   
+
 #### Debugging
 
 If you want to debug your script, you will need to indicate that scripts need to be compiled with debug info available. You can do it via `EvaluatorConfig.DebugBuild`:
@@ -81,18 +93,6 @@ dynamic script = CSScript.RoslynEvaluator
 
 (int, int) result = script.func(); // put the breakpoint at the start of this line, and when it breaks, you just "step in" (e.g. F11).
 ```  
-#### Evaluator API NamingConvention
-
-| Name  | Functionality| Context  | 
-|---|---|---|
-|`Compile*`|compiles the script content into an assembly, |saves it to the file and returns the assembly file path.|   
-|`Load*`|compiles the script content into an assembly, | loads the assembly to the current AppDomain.| 
-|`*File`|takes the script content as an ordinary C# file (file path),|compiles, loads it and then returns an instance of the type defined in the script.| 
-|`*Code`|takes the script content fragment (e.g. method body) of C# code (string),|compiles, loads it and then returns an instance of the type defined in the script.| 
-|`*Method`|takes the script content as an ordinary C# code (string),|compiles, loads it and then returns an instance of the type defined in the script.|   
-|`*AssemblyFromCode`|takes the script content as a string,|compiles it without loading and returns the assembly file path.|   
-|`*AssemblyFromFile`|takes the script content as a text file,|compiles it without loading and returns the assembly file path.|   
-
 
 #### _Executing scripts_
 
