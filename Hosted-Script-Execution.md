@@ -70,8 +70,8 @@ CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 
 | Name  | Action| Context  | 
 |:---|:---|:---|
-|`Compile*`|compiles the script content into an assembly, |loads the assembly to the current AppDomain. Returns loaded Assembly object.|   
-|`Load*`|compiles the script content into an assembly, | loads the assembly to the current AppDomain. Then returns an instance of the type defined in the script assembly| 
+|`Compile*`|compiles the script content into an assembly, loads the assembly into the current AppDomain.| Returns loaded Assembly object.|   
+|`Load*`|compiles the script content into an assembly, loads the assembly into the current AppDomain. Returns an instance of the type defined in the script assembly| 
 |`*File`|takes the script content as an ordinary C# file (file path),|compiles, loads it and then returns an instance of the type defined in the script.| 
 |`*Code`|takes the script content fragment (e.g. method body) of C# code (string),|compiles, loads it and then returns an instance of the type defined in the script.| 
 |`*Method`|takes the script content as an ordinary C# code (string),|compiles, loads it and then returns an instance of the type defined in the script.|   
@@ -80,7 +80,7 @@ CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 
 #### Debugging
 
-If you want to debug your script, you will need to indicate that scripts need to be compiled with debug info available. You can do it via `EvaluatorConfig.DebugBuild`:
+If you want to debug your script, you will need to indicate that the scripts need to be compiled with debug info available. You can do it via `EvaluatorConfig.DebugBuild`:
 
 ```C#
 CSScript.EvaluatorConfig.DebugBuild = true;
