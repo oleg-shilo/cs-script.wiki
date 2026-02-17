@@ -70,8 +70,8 @@ CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 
 | Name  | Action| Context  | 
 |:---|:---|:---|
-|`Compile*`|compiles the script content into an assembly, |saves it to the file and returns the assembly file path.|   
-|`Load*`|compiles the script content into an assembly, | loads the assembly to the current AppDomain.| 
+|`Compile*`|compiles the script content into an assembly, |loads the assembly to the current AppDomain. Returns loaded Assembly object.|   
+|`Load*`|compiles the script content into an assembly, | loads the assembly to the current AppDomain. Then returns an instance of the type defined in the script assembly| 
 |`*File`|takes the script content as an ordinary C# file (file path),|compiles, loads it and then returns an instance of the type defined in the script.| 
 |`*Code`|takes the script content fragment (e.g. method body) of C# code (string),|compiles, loads it and then returns an instance of the type defined in the script.| 
 |`*Method`|takes the script content as an ordinary C# code (string),|compiles, loads it and then returns an instance of the type defined in the script.|   
