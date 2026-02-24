@@ -41,6 +41,8 @@ Namespace declarations allowed   | yes        | yes       | no
 
 A more detailed comparative review of the engines in the specific scenarios is provided in the [Compiler technology comparison](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison) section of this article. This is because some of the limitations are imposed not by the engine itself but by the hosting model chosen.
 
+Note, when using CodeDomEvaluator you will need to take special steps for distributing runtime dependencies. Read [more here](https://github.com/oleg-shilo/cs-script/blob/master/src/docs/CodeDom-Evaluator-Dependencies.md).
+
 ## Configuring compiling engine
 
 ### CS-Script CLI
