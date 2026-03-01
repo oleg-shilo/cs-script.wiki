@@ -11,11 +11,12 @@ Prior .NET 5 release CS-Script allowed the users to select any desired compiling
 
 Note, Roslyn as a dependency package was quite forgiving as it was distributed compiled for `netstandard2.0`. Thus if you are hosting CS-Script NuGet package v4.8.1 and earlier then you can host it in both .NET Framework and .NET (Core). But since then  Roslyn has gained some breaking changes incompatible with .NET Framework. That's why later versions of the CS-Script nuget package only work on .NET runtime but not .NET Framework. 
 
-However, even Roslyn was not well suited for comprehensive scripting since it has a few serious practical limitations. That's why the first release of CS-Script for .NET 5 used `dotnet.exe` as an out-of-process compiler-as-service compiling engine.
+However, even Roslyn was not well-suited for comprehensive scripting since it has a few serious practical limitations. That's why the first release of CS-Script for .NET 5 used `dotnet.exe` as an out-of-process compiler-as-service compiling engine.
 
 This engine is the most versatile engine that can be. It is capable of running scripts implementing WPF, ASP.NET, WinForms and any app type that .NET supports.
 
-However... it is slow and it is only available with .NET 5 SDK. Meaning that in order to run scripts having .NET 5 runtime installed is not enough and you need to deploy .NET SDK as well.
+However..., it is only available with .NET 5 SDK. Meaning that in order to run scripts, having .NET 5 runtime installed is not enough, and you need to deploy .NET SDK as well. If you prefer not to install a complete SDK, you can bring only the required tools as NuGet packages by executing CS-Script own CLI command: `css -deploy-csc`. 
+
 
 Thus, in order to overcome these limitations and after the initial feedback from users, CS-Script v4.0.3 was extended with support for extra new compiling engines: in-process Roslyn and `csc.exe` compiling services.
 
@@ -122,10 +123,10 @@ This section contains a detailed analysis of the aspects of compiler engine sele
 
 _<sub>1 - The execution of the script that was just created or modified.<br></sub>_
 _<sub>2 - The `csc.exe` based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17001 (can be overwritten via environment variable CSS_BUILDSERVER_CSC_PORT)<br></sub>_
-_<sub>3 - The Roslyn based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17002 (can be overwritten via environment variable CSS_BUILDSERVER_ROSLYN_PORT)<br></sub>_
+_<sub>3 - The Roslyn-based compiling service needs to be running. It is started automatically if it is not already running. Service runs on socket port 17002 (can be overwritten via environment variable CSS_BUILDSERVER_ROSLYN_PORT)<br></sub>_
 _<sub>4 - Any execution that is not "first execution" while CS-Script caching is enabled (see CLI `-c`). It's enabled by default.<br></sub>_
 _<sub>5 - Roslyn API does not allow multi-module (e.g. multi-file) scripting thus CS-Script merges multiple scripts into a single script. This can potentially lead to C# syntax errors (e.g. namespace collisions).<br>Multi-module scripting is the use case when a script code is loaded into the script engine, and the engine detects that some other fragments of C# code need to be pulled into the compilation (e.g. via `/css_import` directive).<br></sub>_
-_<sub>6 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details.<br></sub>_
+_<sub>6 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details.<br>Alternatively, you can bring only the required tools as NuGet packages by executing CS-Script own CLI command: `css -deploy-csc`.<br></sub>_
 _<sub>7 - Roslyn design limitation.<br></sub>_
 
 ### Hosting CS-Script (CSScriptLib.dll)
@@ -136,7 +137,7 @@ _<sub>7 - Roslyn design limitation.<br></sub>_
 | ---------------------------------------------- | --------------------------- | -------------------------------- |
 | Performance (first execution)                  | very good                   | excellent                        |
 | Performance (next execution)<sup>1</sup>       | perfect                     | perfect                          |
-| Need SDK or Microsoft.Net.Compilers NuGet package <sup>2</sup>                | yes                         | no                               |
+| Need SDK or Microsoft.Net.Compilers NuGet package <sup>2</sup>               | yes                              | no   |
 | Namespace declarations allowed                 | yes                         | no                               |
 | Support XAML compilation (WPF)                 | no                          | no                               |
 | WinForms <sup>3</sup>                          | n/a                         | n/a                              |
@@ -152,7 +153,7 @@ CSScript.Evaluator
         .LoadMethod(<script code>);
 ```
 
-_<sub>2 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details.<br> The SDK comes with the C# CLI compiler that is used by CS-Script engine at runtime in this mode. Distributing this compiler individually is beyond CS-Script responsibility as it is effectively an another product with its own deployment model, release process, etc. If installing the SDK is not desirable, then the host application can get the compilers as NuGet package Microsoft.Net.Compilers or via direct download. See [this sample](https://github.com/oleg-shilo/cs-script/blob/4a85892ab7fdddd1509ac67b077fd72b178b2b11/src/CSScriptLib/src/Client.NET472%20(Roslyn%2BCodeDom)/Program.cs#L29)<br></sub>_
+_<sub>2 - Deployment of SDK is beyond this article scope. Visit [.NET Download](https://dotnet.microsoft.com/en-us/download/dotnet) for details.<br> The SDK comes with the C# CLI compiler that is used by CS-Script engine at runtime in this mode. If installing the SDK is not desirable, then the host application can get the compilers as NuGet packages. See [this sample](https://github.com/oleg-shilo/cs-script/blob/8119e58cdd7991e62b707e03d34143e4369c8465/src/CSScriptLib/src/Client.NET472/Program.cs#L16)<br></sub>_
 _<sub>3 - CS-Script WinForms support is about being able to start the scripted app without the console window attached. So it is not applicable to the hosted script execution as the application startup is completely managed by the host application.<br></sub>_
 _<sub>4 - Dynamic downloading of the dependency packages is not applicable to the script engine as it is the responsibility of the host application. This approach is consistent with the majority of the scripting frameworks (e.g. Python).
 <br></sub>_
