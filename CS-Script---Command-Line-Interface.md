@@ -110,12 +110,13 @@ The path to the Visual Studio Code executable (code.exe) needs to be defined in 
 
 ---
 
-### `-cache[:<ls|trim|clear>]`
+### `-cache[:<ls|trim|clear>] [script]`
 Performs script cache operations.
 ```
  ls    - lists all cache items.
  trim  - removes all abandoned cache items.
  clear - removes all cache items.
+ script - prints location of the cache folder.
 ```
 
 ---
@@ -285,6 +286,20 @@ Note, updating current directory this way is disabled for all custom command scr
 
 ### `-v|-ver|--version [output file]`
 Prints CS-Script version information.
+
+### `-deploy-csc[:<sdk|fx|full|pre>]`
+Downloads and deploys C# compiler packages from NuGet.
+Usage:
+  -deploy-csc            - Deploy full toolset with references to teh system NuGet location (default)
+  -deploy-csc [path]     - Deploy full SDK compiler toolset to specified folder
+  -deploy-csc:pre        - Include pre-release versions
+  -deploy-csc:fx [path]  - Deploy Framework compiler toolset
+
+Examples:
+  css -deploy-csc
+  css -deploy-csc C:\Compilers
+
+The deployed compiler can be used when .NET SDK is not installed.
 
 ### `-dbgprint[:<0:1>]`
 Controls whether to enable Python-like print methods (e.g. dbg.print(DateTime.Now)).
