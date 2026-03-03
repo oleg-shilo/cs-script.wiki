@@ -66,9 +66,21 @@ Every time a `CSScript.*Evaluator` property is accessed, a new instance of the c
 CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 ```
 
+#### Evaluator API Naming Convention
+
+| Name  | Action| Context  | 
+|:---|:---|:---|
+|`Compile*`|compiles the script content into an assembly, loads the assembly into the current AppDomain.| Returns the loaded Assembly object.|   
+|`Load*`|compiles the script content into an assembly, loads the assembly into the current AppDomain.| Returns the instance of the type defined in the script assembly| 
+|`*File`|takes the script content as an ordinary C# file (file path),|compiles, loads it and then returns the instance of the type defined in the script.| 
+|`*Code`|takes the script content as an ordinary C# code (string),|compiles, loads it and then returns the instance of the type defined in the script.| 
+|`*Method`|takes the script content fragment (e.g. method body) of C# code (string),|compiles, loads it and then returns the instance of the type defined in the script.|   
+|`*AssemblyFromCode`|takes the script content as a string,|compiles it without loading and returns the assembly file path.|   
+|`*AssemblyFromFile`|takes the script content as a text file,|compiles it without loading and returns the assembly file path.|   
+
 #### Debugging
 
-If you want to debug your script you will need to indicate that scripts need to be compiled with debug info available. You can do it via `EvaluatorConfig.DebugBuild`:
+If you want to debug your script, you will need to indicate that the scripts need to be compiled with debug info available. You can do it via `EvaluatorConfig.DebugBuild`:
 
 ```C#
 CSScript.EvaluatorConfig.DebugBuild = true;
@@ -79,7 +91,7 @@ dynamic script = CSScript.RoslynEvaluator
                                            return (0,5);
                                        }");
 
-(int, int) result = script.func(); // put the breakpoint at the start of this line and when it breaks, you just "step in" (e.g. F11).
+(int, int) result = script.func(); // put the breakpoint at the start of this line, and when it breaks, you just "step in" (e.g. F11).
 ```  
 
 #### _Executing scripts_
