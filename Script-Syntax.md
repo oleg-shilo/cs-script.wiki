@@ -355,7 +355,8 @@ This directive is used to select compiler services for building a script into an
           Using this option can in order of magnitude improve compilation speed. However it's not suitable for compiling WPF scripts because csc.exe cannot compile XAML.
           For `csc more detailed information see `css -ng ?` help documentation.
 roslyn - use `Microsoft.CodeAnalysis.CSharp.Scripting.dll` (Roslyn).
-         This compiler shows good performance and does not require .NET SDK. Though, it is not suitable for WPF scripts.           ${<==}For `roslyn-inproc` version of this parameter see `css -ng ?` help documentation.
+         This compiler shows good performance and does not require .NET SDK. Though, it is not suitable for WPF scripts.
+         For `roslyn-inproc` version of this parameter see `css -ng ?` help documentation.
 See [this wiki](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine) for details.
 ```
  Example: //css_engine csc
@@ -464,7 +465,26 @@ The following is the optional set of environment variables that the script engin
       the location of the log file that will be created during the script execution with the 'csc' compiler engine.the file will contain the command line that is used to start `csc.exe` to compile the script. This behavior is useful for the advanced debugging scenarios. Of the environment variable
       is not set or the value is not a valid file path then no log file will be created.
 
+ 'css_cli_roslyn_new_algorithm'
+      a non empty envar will trigger the use of a new algorithm of the Roslyn compiler in CLI scenarios.
+      This algorithm allows using a normal C# syntax that allows namespaces.
+
+ 'css_csc_file'
+      the location of the csc.dll from the SDK folder. Useful if the default probing algorithm of the script engine cannot find the right compiler file.
+      Ie, 'C:\Program Files\dotnet\sdk\10.0.103\Roslyn\bincore\csc.dll'.
+
+ 'css_csc_asm_refs_dir'
+      the location of the csc.dll from the SDK folder. Useful if the default probing algorithm of the script engine cannot find the right compiler file.
+      Ie, 'C:\Users\user\.nuget\packages\microsoft.AspNetCore.app.ref\10.0.3\ref\net10.0'.
+
+ 'css_prefer_sdk_toolset_nuget'
+      controls whether SDK tools are preferred over the SDK NuGet Toolset package. Used when locating csc.exe/dll compilers.
+
 ---------
+
+ 'css_csc_file'
+      the location of the csc.dll from the SDK folder.
+
 During the script execution CS-Script always injects a little object inspector class 'dbg'. This class contains static printing methods that mimic Python's 'print()'. It is particularly useful for object inspection in the absence of a proper debugger.
 
 Examples:
