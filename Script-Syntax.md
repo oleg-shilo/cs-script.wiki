@@ -41,27 +41,25 @@ The script engine also defines another conditional symbol `NETCORE` to allow use
 
 ---
 
-### Directive Support: CLI vs. Hosted Execution
+### Directive Support: CLI vs. Hosted Execution (CSScriptLib)
 
-|Directive|	Parsed by parser|	Applied by RoslynEvaluator	|Status|
-|:---     |:---             |:---                       |:---  |
-|//css_ref<br>//css_reference	|✅	|✅|Supported|
-|//css_dir<br>//css_searchdir	|✅	|✅|Supported (used as probing dirs)|
-|//css_ignore_ns<br>//css_ignore_namespace|✅|✅|	Supported (namespace probing filter)|
-|//css_imp<br>//css_import      |✅|✅|	Supported (imports included in FilesToCompile)|
-|//css_inc<br>//css_include 	|✅|✅|	Supported (imports with preserve_main)|
-|//css_nuget	                |✅|❌|Not supported |
-|//css_co	                    |✅|❌|	Ignored by RoslynEvaluator compile flow|
-|//css_res<br>//css_resource	|✅|❌|	Ignored by RoslynEvaluator compile flow|
-|//css_pc<br>//css_precompiler	|✅|❌|	Ignored by RoslynEvaluator compile flow|
-|//css_args	                    |✅|❌|	Ignored in evaluator|
-|//css_init	                    |✅|❌|	Ignored in evaluator|
-|//css_pre<br>//css_prescript	|✅|❌|	Ignored in evaluator|
-|//css_post<br>//css_postscript	|✅|❌|	Ignored in evaluator|
-|//css_host	                    |✅|❌|	Ignored; Not evaluator directive; defined by the host app environment |
-|//css_engine<br>//css_ng	    |N/A|N/A |	Not evaluator directives (engine selection is host-side via engine)|
-
-
+Directive | Supported by CLI | Supported by RoslynEvaluator | Details
+-- | -- | -- | --
+//css_ref//css_reference | ✅ | ✅ | Supported
+//css_dir//css_searchdir | ✅ | ✅ | Supported (used as probing dirs)
+//css_ignore_ns//css_ignore_namespace | ✅ | ✅ | Supported (namespace probing filter)
+//css_imp//css_import | ✅ | ✅ | Supported
+//css_inc//css_include | ✅ | ✅ | Supported (imports with preserve_main)
+//css_nuget | ✅ | ❌ | Not supported
+//css_co | ✅ | ❌ | Ignored by Evaluator compile flow
+//css_res//css_resource | ✅ | ❌ | Ignored by Evaluator compile flow
+//css_pc//css_precompiler | ✅ | ❌ | Ignored by Evaluator compile flow
+//css_args | ✅ | ❌ | Ignored in evaluator
+//css_init | ✅ | ❌ | Ignored in evaluator
+//css_pre//css_prescript | ✅ | ❌ | Ignored in evaluator
+//css_post//css_postscript | ✅ | ❌ | Ignored in evaluator
+//css_host | ✅ | ❌ | Ignored; Not evaluator directive; defined by the host app environment
+//css_engine//css_ng | ✅ | ❌ | Not evaluator directives (engine selection is host-side via engine)
 
 ---
 
