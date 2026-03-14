@@ -68,19 +68,19 @@ CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 
 #### Evaluator API Naming Convention
 
-| Name  | Action| Context  | 
+| Name |Action| Key Points| 
 |:---|:---|:---|
-|`Compile*`|compiles the script content into an assembly, loads the assembly into the current AppDomain.| Returns the loaded Assembly object.|   
-|`Load*`|compiles the script content into an assembly, loads the assembly into the current AppDomain.| Returns the instance of the type defined in the script assembly| 
-|`*File`|takes the script content as an ordinary C# file (file path),|compiles, loads it and then returns the instance of the type defined in the script.| 
-|`*Code`|takes the script content as an ordinary C# code (string),|compiles, loads it and then returns the instance of the type defined in the script.| 
-|`*Method`|takes the script content fragment (e.g. method body) of C# code (string),|compiles, loads it and then returns the instance of the type defined in the script.|   
-|`*AssemblyFromCode`|takes the script content as a string,|compiles it without loading and returns the assembly file path.|   
-|`*AssemblyFromFile`|takes the script content as a text file,|compiles it without loading and returns the assembly file path.|   
+|`Compile`|**compiles** script content into an assembly, loads the assembly into `AppDomain.Current` and returns the `Assembly` object.| Compiles script and returns the loaded Assembly object.|   
+|`Load`| compiles script content into an assembly, loads the assembly into `AppDomain.Current`,  **loads** (instantiates) the script type, returns script object.| Compiles script and returns the loaded script object (the instance of the type defined in the script assembly)| 
+|`*File`|takes the script content as an ordinary C# file (file path)|The input is a C# code specified by the file path| 
+|`*Code`|takes the script content as an ordinary C# code (string)|The input is a C# code specified as a runtime string| 
+|`*Method`|takes the script content fragment (e.g. method body) of C# code (string)|The input is a C# fragment of a standard C# code class definition|
+|`CompileAssemblyFromCode`|takes the script content as an ordinary C# code (string), compiles it and returns the path to the compiled assembly| Compiles C# content **without loading the assembly** to the AppDomain and returns the assembly file path. Useful for ahead-compilation (caching) of the scripts by the host application.|   
+|`CompileAssemblyFromFile`|takes the script content as an ordinary C# file (file path) compiles it and returns the path to the compiled assembly |Compiles C# content **without loading the assembly** to the AppDomain and returns the assembly file path. Useful for ahead-compilation (caching) of the scripts by the host application.|   
 
 #### Debugging
 
-If you want to debug your script, you will need to indicate that the scripts need to be compiled with debug info available. You can do it via `EvaluatorConfig.DebugBuild`:
+If you want to debug your script, you will need to indicate that the script needs to be compiled with debug info available. You can do it via `EvaluatorConfig.DebugBuild`:
 
 ```C#
 CSScript.EvaluatorConfig.DebugBuild = true;
