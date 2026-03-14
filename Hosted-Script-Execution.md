@@ -75,8 +75,8 @@ CSScript.EvaluatorConfig.Access = EvaluatorAccess.Singleton;
 |`*File`|takes the script content as an ordinary C# file (file path)|The input is a C# code specified by the file path| 
 |`*Code`|takes the script content as an ordinary C# code (string)|The input is a C# code specified as a runtime string| 
 |`*Method`|takes the script content fragment (e.g. method body) of C# code (string)|The input is a C# fragment of a standard C# code class definition|
-|`CompileAssemblyFromCode`|takes the script content as an ordinary C# code (string), compiles it and returns the path to the compiled assembly| Compiles C# content **without loading the assembly** to the AppDomain and returns the assembly file path. Useful for ahead-compilation (caching) of the scripts by the host application.|   
-|`CompileAssemblyFromFile`|takes the script content as an ordinary C# file (file path) compiles it and returns the path to the compiled assembly |Compiles C# content **without loading the assembly** to the AppDomain and returns the assembly file path. Useful for ahead-compilation (caching) of the scripts by the host application.|   
+|`CompileAssemblyFromCode`|takes the script content as an ordinary C# code (string), compiles it and returns the path to the compiled assembly| Compiles C# content **without loading the assembly** into the AppDomain and returns the assembly file path. Useful for ahead-compilation (caching) of the scripts by the host application.|   
+|`CompileAssemblyFromFile`|takes the script content as an ordinary C# file (file path) compiles it and returns the path to the compiled assembly |Compiles C# content **without loading the assembly** into the AppDomain and returns the assembly file path. Useful for ahead-compilation (caching) of the scripts by the host application.|   
 
 #### Debugging
 
