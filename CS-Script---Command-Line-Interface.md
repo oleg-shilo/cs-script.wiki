@@ -116,7 +116,7 @@ Performs script cache operations.
  ls    - lists all cache items.
  trim  - removes all abandoned cache items.
  clear - removes all cache items.
- script - prints location of the cache folder.
+ script - prints location of the cache folder for a given script.
 ```
 
 ---
