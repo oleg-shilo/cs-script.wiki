@@ -90,7 +90,9 @@ Checks script for errors without execution.
 
 ### `-proj`
 Shows script 'project info' - script and all its dependencies.
-An internal-use version of this command '-proj:csproj' can be also useful for troubleshooting.
+ -proj:out - create a Visual Studio project file for building the exe file from the script
+             An internal version of this command -proj:csproj can be also useful for troubleshooting
+             Visual Studio integration (see -vs command).
 
 ---
 

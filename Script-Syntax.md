@@ -41,28 +41,6 @@ The script engine also defines another conditional symbol `NETCORE` to allow use
 
 ---
 
-### Directive Support: CLI vs. Hosted Execution (CSScriptLib)
-
-Directive | Supported by CLI | Supported by RoslynEvaluator | Details
--- | -- | -- | --
-//css_ref<br>//css_reference | ✅ | ✅ | Supported
-//css_dir<br>//css_searchdir | ✅ | ✅ | Supported (used as probing dirs)
-//css_ignore_ns<br>//css_ignore_namespace | ✅ | ✅ | Supported (namespace probing filter)
-//css_imp<br>//css_import | ✅ | ✅ | Supported
-//css_inc<br>//css_include | ✅ | ✅ | Supported (imports with preserve_main)
-//css_nuget | ✅ | ❌ | Not evaluator directive; deploying and referencing packages is the responsibility of the host app
-//css_co | ✅ | ❌ | Ignored by Evaluator compile flow
-//css_res<br>//css_resource | ✅ | ❌ | Ignored by Evaluator compile flow
-//css_pc<br>//css_precompiler | ✅ | ✅ | Supported
-//css_args | ✅ | ❌ | Ignored in evaluator
-//css_init | ✅ | ❌ | Ignored in evaluator
-//css_pre<br>//css_prescript | ✅ | ❌ | Ignored in evaluator
-//css_post<br>//css_postscript | ✅ | ❌ | Ignored in evaluator
-//css_host | ✅ | ❌ | Not evaluator directive; defined by the host app environment
-//css_engine<br>//css_ng | ✅ | ❌ | Not evaluator directives (engine selection is host-side via engine)
-
----
-
 ### Directive `//css_include`
 
 `//css_include <file>;`
