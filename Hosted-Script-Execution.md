@@ -285,7 +285,7 @@ CSScript.Evaluator
 All scripts being executed by Evaluator are processed the same way as any other scripts executed via CLI (with only a few minor exceptions). For example, you can use the [//css_precompiler](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_precompiler) directive with your hosted script. However, in the hosted scenario, you do not have to have the precompiler as an external file (.cs/.dll). Since, as opposed to CLI, you have the power of defining behaviour in the host application, you can add script precompilation (preprocessing) as a lambda expression of your evaluator call:
 
 ```c#
-dynamic script = new_evaluator
+dynamic script = CSScript.Evaluator
     .WithPrecompiler(script =>
                      {
                          script.Content = "#define MY_DEFINE" + NewLine + script.Content;
