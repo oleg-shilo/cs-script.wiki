@@ -58,7 +58,7 @@ CSScript.RoslynEvaluator.LoadMethod(...
 CSScript.CodeDomEvaluator.LoadMethod(...
 ```
 
-You may want to choose one or another engine depending on the scripting scenario. In most cases, `Roslyn` engine (default) is a good choice as it does not require any other dependencies on the hosting environment except .NET 5 runtime (and the CS-Script package itself). Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).
+You may want to choose one or another engine depending on the scripting scenario. In most cases, `Roslyn` engine (default) is a good choice, as it does not require any other dependencies on the hosting environment except .NET 5 runtime (and the CS-Script package itself). Whereas `CodeDom` is more flexible but requires .NET SDK ([read more](https://github.com/oleg-shilo/cs-script/wiki/Choosing-Compiler-Engine#compiler-technology-comparison)).
 
 Every time a `CSScript.*Evaluator` property is accessed, a new instance of the corresponding evaluator is created and returned to the caller. Though this can be changed by re-configuring the evaluator access type to return the reference to the global evaluator object:
 
@@ -281,6 +281,32 @@ CSScript.Evaluator
         .With(eval => eval.DisableReferencingFromCode = true)
         .CompileCode(...)
 ```
+
+All scripts being executed by Evaluator are processed the same way as any other scripts executed via CLI (with only a few minor exceptions). For example, you can use the [//css_precompiler](https://github.com/oleg-shilo/cs-script/wiki/Script-Syntax#directive-css_precompiler) directive with your hosted script. However, in the hosted scenario, you do not have to have the precompiler as an external file (.cs/.dll). Since, as opposed to CLI, you have the power of defining behaviour in the host application, you can add script precompilation (preprocessing) as a lambda expression of your evaluator call:
+
+```c#
+dynamic script = new_evaluator
+    .WithPrecompiler(script =>
+                     {
+                         script.Content = "#define MY_DEFINE" + NewLine + script.Content;
+                         return true;
+                     })
+    .LoadMethod("""
+        string foo()
+        {
+            #if MY_DEFINE
+            return "MY_DEFINE is defined";
+            #else
+            return "MY_DEFINE is not defined";
+            #endif
+        }
+        """);
+
+var result = script.foo();
+``` 
+
+_Note: this feature is available in v4.14.13 and higher._
+
 ##### _Referencing NuGet packages_
 
 In any language that supports package management, provisioning the runtime execution of a routine from the package requires two logical steps:
