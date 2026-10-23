@@ -182,7 +182,7 @@ Alias - `//css_pc`
 
 This directive is used to specify the CS-Script precompilers to be loaded and exercised against script at run time just before compiling it. Precompilers are typically used to alter the script coder before the execution. Thus CS-Script uses built-in precompiler to decorate classless scripts executed
 with -autoclass switch.
-(see http://www.csscript.net/help/precompilers.html)
+(see [src/docs/precompilers.md](https://github.com/oleg-shilo/cs-script/blob/master/src/docs/precompilers.md))
 
 ---
 
